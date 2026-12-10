@@ -269,6 +269,20 @@ html.lk-proj .lk-page .lk-note { display: none !important; }
 .d-ws .ws-word { margin-left: 4px; white-space: nowrap; order: -1; }
 .d-ws .ws-bar:has(.ws-word) > select { order: -2; }
 .d-ws .ufl-dmsg:empty { display: none; }
+/* Notizen wie Word (11.12.2026): Kästchen untereinander ohne Rahmen, unten frei weiterschreiben; Ansicht › «Kästchen» = wie bisher */
+body.ncflow .notes-ed.ncards, body.ncflow .notes.ncards, body.ncflow .lk-plantext .notes.ncards { display: block; background: none; }
+body.ncflow .notes-ed.ncards, body.ncflow .panel.lfull .notes-ed.ncards { padding-bottom: 160px; cursor: text; }
+body.ncflow .ncard, body.ncflow .panel.lfull .ncard, body.ncflow .notes.ncards > .ncard { display: flow-root; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; margin: 0 0 0.9em; }
+body.ncflow .panel.lfull .ncard:hover, body.ncflow .panel.lfull .ncard:focus-within, body.ncflow .ncard:hover, body.ncflow .ncard:focus-within { background: none; border-color: transparent; }
+body.ncflow .ncard > .nct { margin-top: 0.4em; }
+body.ncflow .notes-ed .ncard[data-ref] { margin-top: 1.5em; }
+body.ncflow .notes-ed .ncard[data-ref]::after { top: -1.35em; right: 0; padding-right: 0; background: none; }
+body.ncflow .notes-ed .nfig.p-l ~ :is(ol, ul), body.ncflow .notes-ed .nfig.p-r ~ :is(ol, ul) { display: flow-root; }
+body.ncflow .ncadd { display: none; }
+body.ncflow .ncbar [data-nc^="w"] { display: none; }
+body.ncflow .ncard.nc-moving { opacity: 0.35; }
+.nfig-rs { position: fixed; z-index: 2600; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); cursor: nwse-resize; touch-action: none; }
+.nfig-rs.lft { cursor: nesw-resize; }
 /* Planung ruhiger (10.12.2026, Vorschläge 8–11) */
 :root { --lcw: 136px; }
 .lesson .ph { overflow-wrap: break-word; hyphens: auto; }
@@ -6255,6 +6269,10 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     q(".rv-rail").addEventListener("click", () => { if (root._ptab) root._ptab.set("rail"); });
     q(".rv-ws").addEventListener("click", () => clickEl("#d-wsb"));
     q(".rv-p3").addEventListener("click", () => { if (root._ws && !root._ws.on()) root._ws.set(true, true); if (root._ptab) root._ptab.set("left", true, true); });
+    // Notizen untereinander (wie Word) oder als Kästchen – gilt auf diesem Gerät für alle Lektionen
+    const markF = () => { q(".rv-flow").classList.toggle("act", ncFlow()); q(".rv-cards").classList.toggle("act", !ncFlow()); };
+    const setF = (v) => { try { localStorage.setItem("zp-ncflow", v ? "1" : "0"); } catch (e) {} document.body.classList.toggle("ncflow", v); const n = root.querySelector("#d-notes"); if (n && n._ncMark) n._ncMark(); markF(); };
+    q(".rv-flow").addEventListener("click", () => setF(true)); q(".rv-cards").addEventListener("click", () => setF(false)); markF();
     const nar = q(".rv-nar"), tnar = root.querySelector(".d-tnar");
     if (nar) nar.addEventListener("click", () => { if (tnar) tnar.click(); mark(); });
     const mark = () => {
@@ -6318,6 +6336,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       (opt.plan ? '<div class="rpan" data-rp="ans" hidden>' +
         RG("Ablauf-Tabelle", RB("", "⤒", "Im Blatt oben", "Tabelle oben im Blatt zeigen (wie in Word)", "rv-top") + RB("", "⇤", "Links daneben", "Tabelle als Spalte links neben den Notizen", "rv-left") + RB("", "▸", "Eingeklappt", "Tabelle einklappen (Maus auf die Leiste = kurz zeigen)", "rv-rail")) +
         RG("Rechts", RB("", "◧", "Arbeitsblatt / Übersicht", "Rechts ein Arbeitsblatt oder die Übersichtsseite der Reihe zeigen", "rv-ws") + RB("", "⫴", "Alle drei", "Tabelle links, Notizen und Arbeitsblatt gleichzeitig", "rv-p3")) +
+        RG("Notizen", RB("", "≡", "Untereinander", "Notizen wie in Word: alles untereinander, ohne Kästchen-Rahmen; unter den Text klicken = weiterschreiben", "rv-flow") + RB("", "▦", "Kästchen", "Kästchen mit Rahmen, auch nebeneinander (wie bisher)", "rv-cards")) +
         RG("Blatt", '<div class="rrow"><button type="button" class="nb ffbtn" id="d-sff" title="Grundschrift für das ganze Blatt (gilt für alle Lektionen auf diesem Gerät)" aria-haspopup="menu">Grundschrift: <span class="sffn"></span> ▾</button></div><div class="rrow"><button type="button" class="nb nimg rv-nar" title="Blatt schmaler oder über die ganze Breite"></button></div>') +
         "</div>" : "") +
       "</div>" +
@@ -6525,6 +6544,9 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // und einem Titel (div.nct). Alles bleibt EIN Schreibfeld, damit Lehrerschrift, Abdecken, Tabellen, Bilder usw. wie bisher gehen.
   const NC_W = { 2: "⅓", 3: "½", 4: "⅔", 6: "ganz" };
   const ncWOf = (c) => { const w = +c.dataset.w; return NC_W[w] ? w : 6; };
+  // 11.12.2026 «wie Word»: Kästchen stehen untereinander ohne Rahmen (Daten bleiben gleich, die Breite wird nur nicht angezeigt). Ansicht › «Kästchen» schaltet zurück.
+  const ncFlow = () => document.body.classList.contains("ncflow");
+  { let v = true; try { v = localStorage.getItem("zp-ncflow") !== "0"; } catch (e) {} document.body.classList.toggle("ncflow", v); }
   function ncMark(ned) { const on = !!ned.querySelector(":scope > .ncard"); ned.classList.toggle("ncards", on); ned.querySelectorAll(".nct").forEach((h) => h.classList.toggle("nct-e", !h.textContent.replace(/\u200b/g, "").trim())); return on; }
   function ncNew(w, kind) {
     const c = document.createElement("div"); c.className = "ncard"; c.dataset.w = String(w || 3);
@@ -6592,12 +6614,12 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const caretCard = () => { const sl = getSelection(); return sl.rangeCount ? cardOf(sl.anchorNode) : null; };
     const place = () => {
       if (drag) return;
-      const c = (hov && hov.isConnected && hov) || caretCard();
+      const c = (hov && hov.isConnected && hov) || (ncFlow() ? null : caretCard());
       if (!c || !ncMark(ned)) { bar.hidden = true; dot.hidden = true; cur = null; barFor = null; return; }
       // 21.11.2026: Leiste nicht mehr automatisch oben, sondern erst nach Klick auf den Punkt links am Kästchen
       if (barFor && barFor !== c) barFor = null;
       cur = c; dot.hidden = false; bar.hidden = barFor !== c;
-      const nr = nw.getBoundingClientRect(), r = c.getBoundingClientRect(), my = Math.round(r.top - nr.top + Math.min(r.height / 2, 60));
+      const nr = nw.getBoundingClientRect(), r = c.getBoundingClientRect(), th = ncFlow() && c.querySelector(":scope > .nct"), my = Math.round(th ? th.getBoundingClientRect().top - nr.top + th.offsetHeight / 2 : r.top - nr.top + Math.min(r.height / 2, 60));
       dot.style.top = my - 7 + "px"; dot.style.left = Math.round(r.left - nr.left - 7) + "px";
       dot.setAttribute("aria-expanded", String(!bar.hidden));
       if (!bar.hidden) { bar.style.top = Math.round(my - bar.offsetHeight / 2) + "px"; bar.style.left = Math.round(Math.max(0, Math.min(nr.width - bar.offsetWidth, r.left - nr.left + 12))) + "px"; }
@@ -6610,7 +6632,12 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     ned.querySelectorAll(":scope > .ncard").forEach(ncNorm);
     if (!ned.textContent.trim() && !ned.querySelector("img,figure,table,.nprep")) { ned.innerHTML = ""; ned.appendChild(ncNew(6)); }
     ncMark(ned);
-    ned.addEventListener("mousemove", (e) => { const c = cardOf(e.target); if (c !== hov) { hov = c; place(); } });
+    ned.addEventListener("mousemove", (e) => {
+      // wie Word: der Punkt zum Verschieben erscheint nur beim Titel eines Abschnitts (Rand daneben ändert nichts)
+      if (ncFlow() && e.target === ned) return;
+      const c = ncFlow() ? (e.target.closest && e.target.closest(".nct") ? cardOf(e.target) : null) : cardOf(e.target);
+      if (c !== hov) { hov = c; place(); }
+    });
     nw.addEventListener("mouseleave", () => { hov = null; place(); });
     document.addEventListener("selectionchange", () => { if (!ned.isConnected) return; if (!hov) place(); });
     let it = 0; ned.addEventListener("input", () => { clearTimeout(it); it = setTimeout(() => { ncMark(ned); place(); }, 120); });
@@ -6643,7 +6670,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const dropAt = (x, y, card) => {
       bar.style.visibility = "hidden"; const u = document.elementFromPoint(x, y); bar.style.visibility = "";
       const t = cardOf(u);
-      if (t && t !== card) { const r = t.getBoundingClientRect(), rx = (x - r.left) / r.width, ry = (y - r.top) / r.height; return { t, side: rx < 0.3 ? "l" : rx > 0.7 ? "r" : ry < 0.5 ? "t" : "b" }; }
+      if (t && t !== card) { const r = t.getBoundingClientRect(), rx = (x - r.left) / r.width, ry = (y - r.top) / r.height; return { t, side: !ncFlow() && rx < 0.3 ? "l" : !ncFlow() && rx > 0.7 ? "r" : ry < 0.5 ? "t" : "b" }; }
       const cs = [...ned.querySelectorAll(":scope > .ncard")].filter((c) => c !== card), last = cs[cs.length - 1];
       if (last && y > Math.max(...cs.map((c) => c.getBoundingClientRect().bottom))) return { end: true, t: last };
       return null;
@@ -6739,7 +6766,13 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (e.target !== ned || e.detail !== 1 || !ned.classList.contains("ncards")) return;
       e.stopImmediatePropagation();
       const bottom = Math.max(...[...ned.children].map((k) => k.getBoundingClientRect().bottom));
-      if (e.clientY > bottom + 6) newCard("text");
+      if (e.clientY <= bottom + 6) return;
+      if (!ncFlow()) { newCard("text"); return; }
+      // wie Word: unter dem Text klicken = dort weiterschreiben (neue Zeile am Ende, kein neues Kästchen)
+      let l = ned.lastElementChild;
+      const blank = (k) => k && k.tagName === "DIV" && !k.className && !k.textContent.replace(/\u200b/g, "").trim() && !k.querySelector("img,figure,table");
+      if (!blank(l)) { HIST.brk = true; l = document.createElement("div"); l.innerHTML = "<br>"; ned.appendChild(l); save(); }
+      ned.focus({ preventScroll: true }); caretIn(l);
     }, true);
     ned.addEventListener("dblclick", (e) => { if (e.target === ned && ned.classList.contains("ncards")) e.stopImmediatePropagation(); }, true);
     // Tasten: Enter im Titel = in die erste Zeile; Rücktaste/Entf am Rand eines Kärtchens führt nie zwei Kärtchen zusammen
@@ -6747,6 +6780,20 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (e.isComposing || !/^(Enter|Backspace|Delete)$/.test(e.key)) return;
       const sl = getSelection(); if (!sl.rangeCount) return;
       const r = sl.getRangeAt(0), card = cardOf(r.startContainer); if (!card) return;
+      if (!sl.isCollapsed && ncFlow() && e.key !== "Enter" && cardOf(r.endContainer) !== card) {
+        // wie Word: über mehrere Abschnitte markiert löschen; leer gewordene Abschnitte verschwinden (Rückgängig holt alles zurück)
+        e.preventDefault(); e.stopImmediatePropagation(); HIST.brk = true;
+        r.deleteContents();
+        const hasStuff = (k) => k.textContent.replace(/\u200b/g, "").trim() || k.querySelector("img,figure,table");
+        ned.querySelectorAll(":scope > .ncard").forEach((c) => {
+          if (c === card && hasStuff(c)) { ncNorm(c); if (!c.querySelector(":scope > :not(.nct)")) c.insertAdjacentHTML("beforeend", "<div><br></div>"); return; }
+          if (!hasStuff(c)) { if (c !== card) c.remove(); else c.innerHTML = '<div><br></div>'; return; }
+          ncNorm(c); if (!c.querySelector(":scope > :not(.nct)")) c.insertAdjacentHTML("beforeend", "<div><br></div>");
+        });
+        const at = r.startContainer.isConnected ? r : null;
+        if (at) { const sl2 = getSelection(); sl2.removeAllRanges(); at.collapse(true); sl2.addRange(at); }
+        ncMark(ned); save(); place(); return;
+      }
       if (!sl.isCollapsed) { if (cardOf(r.endContainer) !== card && e.key !== "Enter") { e.preventDefault(); e.stopImmediatePropagation(); $("#d-nmsg").textContent = "Über mehrere Kärtchen hinweg lässt sich nicht löschen. Bitte in einem Kärtchen markieren (ganzes Kärtchen löschen: «⋯»)."; } return; }
       let blk = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement; while (blk && blk.parentElement !== card) blk = blk.parentElement;
       if (!blk) { ncNorm(card); return; }
@@ -6755,7 +6802,14 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (e.key === "Enter" && blk.classList.contains("nct") && !e.shiftKey) { stop(); let nx = blk.nextElementSibling; if (!nx) { nx = document.createElement("div"); nx.innerHTML = "<br>"; blk.after(nx); } caretIn(nx); return; }
       if (e.key === "Backspace" && edge(true)) {
         const pv = blk.previousElementSibling;
-        if (!pv && !/^(UL|OL)$/.test(blk.tagName)) { stop(); return; }
+        if (!pv && !/^(UL|OL)$/.test(blk.tagName)) {
+          stop();
+          // wie Word: am Anfang eines Abschnitts zurück ans Ende des Texts davor (leere Zeile davor verschwindet); nichts wird zusammengeschoben
+          const prev = ncFlow() && card.previousElementSibling;
+          if (prev && prev.tagName === "DIV" && !prev.className && !prev.textContent.replace(/\u200b/g, "").trim() && !prev.querySelector("img,figure,table")) { HIST.brk = true; prev.remove(); save(); place(); }
+          else if (prev && !prev.classList.contains("nprep")) { let t = prev; while (t.lastElementChild && !t.lastElementChild.matches("figure,table,ul,ol,.ncols")) t = t.lastElementChild; caretIn(t, true); }
+          return;
+        }
         if (pv && pv.classList.contains("nct")) { stop(); if (!blk.textContent.trim() && !blk.querySelector("img,table,figure") && blk.nextElementSibling) blk.remove(); caretIn(pv, true); save(); }
         return;
       }
@@ -6783,7 +6837,10 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
             await putFig(fig, at.x, at.y, true); at = { x: at.x, y: at.y + 30 }; continue;
           }
           ned.focus(); const sl = getSelection(); if (sl.rangeCount && ned.contains(sl.anchorNode)) sl.collapseToEnd(); else { const rg = document.createRange(); rg.selectNodeContents(ned); rg.collapse(false); sl.removeAllRanges(); sl.addRange(rg); }
-          document.execCommand("insertHTML", false, '<figure class="nfig" contenteditable="false"><img src="/_blob/' + r.id + '" alt=""></figure><div><br></div>');
+          // wie Word (11.12.2026): neues Bild halb so breit wie das Blatt, kleine Bilder in Originalgrösse
+          let wcss = "";
+          if (ncFlow()) { let nw0 = 0; try { const bm = await createImageBitmap(f); nw0 = bm.width; bm.close && bm.close(); } catch (err) {} const W = ned.clientWidth - 60; const pc = nw0 && W > 0 ? Math.round(Math.min(50, nw0 / W * 100)) : 50; wcss = pc >= 49 ? " w50" : '" style="width:' + Math.max(8, pc) + '%'; }
+          document.execCommand("insertHTML", false, '<figure class="nfig' + wcss + '" contenteditable="false"><img src="/_blob/' + r.id + '" alt=""></figure><div><br></div>');
           figLock(); msg.textContent = "Bild eingefügt. Ein Klick aufs Bild: Grösse, Lage und Quelle."; save();
         } catch (e) { console.error(e); msg.textContent = e && e.code === "too_large" ? "Das Bild ist zu gross (höchstens 20 MB)." : "Das Bild konnte nicht gespeichert werden."; }
       }
@@ -6842,10 +6899,31 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     };
     const putFig = async (fig, x, y, isNew) => {
       const im = fig.querySelector("img"); if (im && !(im.complete && im.naturalWidth)) { try { await im.decode(); } catch (err) {} }
+      const px0 = fig.isConnected ? fig.getBoundingClientRect().width : 0, box0 = fig.parentElement;
       fig.remove();
       const d = mvAt(x, y, fig), side0 = d.side;
       const strip = () => { fig.className = fig.className.replace(/\s*\b(p-[lrc]|w(25|33|50|75|100))\b/g, ""); fig.style.removeProperty("width"); };
       let msg2 = "";
+      if (ncFlow()) {
+        // wie Word: Verschieben ändert die Grösse nie. Neue Bilder kommen halb so breit (kleine in Originalgrösse).
+        // Auf den linken/rechten Rand eines Absatzes gezogen = Text fliesst daneben; sonst steht das Bild allein zwischen den Absätzen.
+        const cs = getComputedStyle(d.box), W = d.box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+        const nat = im && im.naturalWidth ? im.naturalWidth : 0;
+        let pc = px0 > 0 && W > 0 ? px0 / W * 100 : isNew ? (nat && W > 0 ? Math.min(50, nat / W * 100) : 50) : 0;
+        const keepCls = !isNew && px0 > 0 && d.box === box0;
+        const floatIt = d.text && !isNew;
+        if (d.ref) d.box.insertBefore(fig, d.ref); else d.box.appendChild(fig);
+        if (!(keepCls && /\bw(25|33|50|75|100)\b/.test(fig.className))) {
+          fig.className = fig.className.replace(/\s*\bw(25|33|50|75|100)\b/g, ""); fig.style.removeProperty("width");
+          if (pc > 0) { pc = Math.max(8, Math.min(100, Math.round(pc))); const snap = [25, 33, 50, 75, 100].find((v) => Math.abs(v - pc) <= 2); if (snap) fig.classList.add("w" + snap); else fig.style.width = pc + "%"; }
+        }
+        fig.className = fig.className.replace(/\s*\bp-[lrc]\b/g, "");
+        if (floatIt) fig.classList.add("p-" + side0);
+        if (!fig.nextSibling) { const dv = document.createElement("div"); dv.innerHTML = "<br>"; fig.after(dv); }
+        figLock(); dropFill(null); save();
+        $("#d-nmsg").textContent = isNew ? "Bild eingefügt. Ziehen = verschieben, Ecke unten rechts = grösser/kleiner, ein Klick: weitere Einstellungen." : "";
+        return;
+      }
       if (d.box.matches(".ncol") && !d.box.textContent.trim() && !d.box.querySelector("img, table, figure")) {
         // leere Spalte (z. B. rechts bei «Aufgabe | Notizen»): Bild füllt die Spalte, links bleibt alles gleich
         // nicht höher als der Inhalt daneben (mind. etwa 140 px), damit darunter nichts verrutscht
@@ -7123,7 +7201,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
     }, true);
     let fp = null;
-    const fpClose = () => { if (!fp) return; fp.fig.classList.remove("sel"); fp.el.remove(); document.removeEventListener("pointerdown", fp.out, true); document.removeEventListener("keydown", fp.key, true); if (fp.ov) fp.ov.removeEventListener("scroll", fp.place); fp = null; };
+    const fpClose = () => { if (!fp) return; fp.fig.classList.remove("sel"); fp.el.remove(); if (fp.hd) fp.hd.remove(); document.removeEventListener("pointerdown", fp.out, true); document.removeEventListener("keydown", fp.key, true); if (fp.ov) fp.ov.removeEventListener("scroll", fp.place); fp = null; };
     const toFig = (img) => {
       // altes Bild (im Text) wird zum Bildblock; Grösse bleibt
       const w = /\bw(25|33|50|75)\b/.exec(img.className || ""), f = document.createElement("figure");
@@ -7187,7 +7265,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         '<span class="lk-fpl">Verschieben</span><div class="lk-fpg two"><button type="button" class="lk-tb" data-nmv="-1" title="Bild einen Absatz nach oben">↑ Nach oben</button><button type="button" class="lk-tb" data-nmv="1" title="Bild einen Absatz nach unten">↓ Nach unten</button></div>' +
         '<div class="lk-fpg two"><button type="button" class="lk-tb danger" data-ndel>🗑 Entfernen</button><button type="button" class="btn primary" data-nx>Fertig</button></div>';
       document.body.appendChild(el); fig.classList.add("sel");
-      const mark = () => { const w = cls(/\bw(25|33|50|75)\b/), p = cls(/\bp-([lrc])\b/); el.querySelectorAll("[data-nw]").forEach((b) => b.classList.toggle("on", b.dataset.nw === w)); el.querySelectorAll("[data-np]").forEach((b) => b.classList.toggle("on", b.dataset.np === p)); };
+      const mark = () => { const w = fig.style.width ? "x" : cls(/\bw(25|33|50|75)\b/), p = cls(/\bp-([lrc])\b/); el.querySelectorAll("[data-nw]").forEach((b) => b.classList.toggle("on", b.dataset.nw === w)); el.querySelectorAll("[data-np]").forEach((b) => b.classList.toggle("on", b.dataset.np === p)); };
       const place = () => { const r = fig.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight; let x = r.right + 10; if (x + w > innerWidth - 8) x = r.left - w - 10; if (x < 8) x = Math.max(8, Math.min(innerWidth - w - 8, r.left + 10)); el.style.left = x + "px"; el.style.top = Math.max(8, Math.min(Math.max(8, r.top), innerHeight - h - 8)) + "px"; };
       mark(); place();
       const ci = el.querySelector("#nf-cap");
@@ -7202,22 +7280,35 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         if (b.dataset.nx != null) { fpClose(); save(); return; }
         if (b.dataset.nedit != null) { fpClose(); save(); openDoc(fig); return; }
         if (b.dataset.ncrop != null) { fpClose(); cropStart(fig); return; }
-        if (b.dataset.nw != null) { fig.style.removeProperty("width"); fig.className = fig.className.replace(/\s*\bw(25|33|50|75|100)\b/g, "") + (b.dataset.nw ? " w" + b.dataset.nw : ""); mark(); place(); save(); return; }
-        if (b.dataset.np != null) { fig.className = fig.className.replace(/\s*\bp-[lrc]\b/g, "") + (b.dataset.np ? " p-" + b.dataset.np : ""); mark(); place(); save(); return; }
+        if (b.dataset.nw != null) { fig.style.removeProperty("width"); fig.className = fig.className.replace(/\s*\bw(25|33|50|75|100)\b/g, "") + (b.dataset.nw ? " w" + b.dataset.nw : ""); mark(); pl2(); save(); return; }
+        if (b.dataset.np != null) { fig.className = fig.className.replace(/\s*\bp-[lrc]\b/g, "") + (b.dataset.np ? " p-" + b.dataset.np : ""); mark(); pl2(); save(); return; }
         if (b.dataset.nmv) {
           const box = fig.parentElement.closest(".ncol") || ned; let u = fig; while (u.parentElement && u.parentElement !== box) u = u.parentElement;
           const sib = (n, d) => { let k = d < 0 ? n.previousSibling : n.nextSibling; while (k && k.nodeType === 3 && !k.nodeValue.trim()) k = d < 0 ? k.previousSibling : k.nextSibling; return k; };
           if (+b.dataset.nmv < 0) { if (u !== fig) u.before(fig); else { const k = sib(fig, -1); if (k) k.before(fig); } }
           else { if (u !== fig) u.after(fig); else { const k = sib(fig, 1); if (k) k.after(fig); } }
-          place(); save(); fig.scrollIntoView({ block: "nearest" }); return;
+          pl2(); save(); fig.scrollIntoView({ block: "nearest" }); return;
         }
         if (b.dataset.ndel != null) { if (b.dataset.armed) { fpClose(); fig.remove(); save(); } else { b.dataset.armed = "1"; b.textContent = "Wirklich entfernen?"; } }
       });
-      const out = (e) => { if (!el.contains(e.target) && !fig.contains(e.target)) { fpClose(); save(); } };
+      // 11.12.2026 wie Word: Ecke ziehen = grösser/kleiner (bei «Bild rechts» die Ecke links)
+      const hd = document.createElement("div"); hd.className = "nfig-rs"; hd.title = "Ziehen: Bild grösser oder kleiner"; document.body.appendChild(hd);
+      const hplace = () => { const r = fig.getBoundingClientRect(), rt = fig.classList.contains("p-r"); hd.classList.toggle("lft", rt); hd.style.left = Math.round((rt ? r.left : r.right) - 7) + "px"; hd.style.top = Math.round(r.bottom - 7) + "px"; };
+      hplace();
+      hd.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return; e.preventDefault(); e.stopPropagation(); try { hd.setPointerCapture(e.pointerId); } catch (err) {}
+        const box = fig.parentElement, cs = getComputedStyle(box), W = box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0), w0 = fig.getBoundingClientRect().width, x0 = e.clientX;
+        const k = fig.classList.contains("p-r") ? -1 : fig.classList.contains("p-c") ? 2 : 1;
+        const mv = (ev) => { const pc = Math.max(8, Math.min(100, Math.round(Math.max(40, w0 + k * (ev.clientX - x0)) / W * 100))); fig.className = fig.className.replace(/\s*\bw(25|33|50|75|100)\b/g, ""); fig.style.width = pc + "%"; hplace(); place(); };
+        const up = () => { hd.removeEventListener("pointermove", mv); hd.removeEventListener("pointerup", up); hd.removeEventListener("pointercancel", up); HIST.brk = true; mark(); save(); };
+        hd.addEventListener("pointermove", mv); hd.addEventListener("pointerup", up); hd.addEventListener("pointercancel", up);
+      });
+      const out = (e) => { if (!el.contains(e.target) && !fig.contains(e.target) && e.target !== hd) { fpClose(); save(); } };
       const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); fpClose(); save(); } };
       document.addEventListener("pointerdown", out, true); document.addEventListener("keydown", key, true);
-      const ov = document.getElementById("ov"); if (ov) ov.addEventListener("scroll", place);
-      fp = { fig, el, out, key, ov, place };
+      const pl2 = () => { place(); hplace(); };
+      const ov = document.getElementById("ov"); if (ov) ov.addEventListener("scroll", pl2);
+      fp = { fig, el, out, key, ov, place: pl2, hd };
     };
     // Neben ein Bild klicken: dort weiterschreiben (Bild rückt auf die andere Seite, Text fliesst daneben)
     // leere Füllzeilen (vom Klick neben ein Bild) wieder entfernen, wenn darunter nichts geschrieben wurde
