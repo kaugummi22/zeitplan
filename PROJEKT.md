@@ -195,7 +195,14 @@ umfrage/index.html    ← Abstimmungsseite für die Handys der Klasse (eigenstä
 - Entfernt: nie aufgerufene Funktionen (u. a. `openPacked`, `planHtml`, `nsecMenu`, `jpGroups`, `docKeys`, Status-Reste `STATI`/`statusOf`/`r-status`), Kopien-Logik der Masterreihe, ungenutzte Variablen, CSS ohne Verwendung (Status-Farben, alte Nebeneinander-/Übersichts-Klassen) und zehn `@media (max-width: 0px)`-Blöcke (galten nie). Versehentlich eingecheckte Python-Pakete (`*.whl`, 49 MB) gelöscht.
 - `SEC_ON`-Code (Abschnitte) bewusst behalten.
 - Geprüft: 17 Ansichten pixelgleich, 12 Bedienabläufe alt/neu gleich.
-- Gestaltungsvorschläge 1–7 (Bilder in den Projektdateien `app-aufraeumen/`) warten auf Katharinas Auswahl; nur Bestätigtes umsetzen.
+- Gestaltungsvorschläge 1–7 (Bilder in den Projektdateien `app-aufraeumen/`) am 10.12. alle bestätigt und umgesetzt:
+  1. Termine: Anzeigen-Schalter, «Ferien eintragen», «Serie» in «Mehr ▾» (`#t-more`, `tMore()`).
+  2. Kopfzeile: feste Grösse (keine −/+ mehr, `--hs` = 1), 💾 und Code in «⋯» (`#hdrMenu`, `hdrMenu()`; am Handy `#hdrMore`), «✓ gespeichert» neben dem Datum (`#hdrSave`, gesetzt in `cloud.js setBadge`; «Nicht gespeichert» zeigt zusätzlich das Abzeichen unten links).
+  3. Jahresplan: Auge, Reihen/Lit-Filter, Wichtigkeiten in «Ansicht ▾» (`#u-view`, `viewMenu()`); Knopf zeigt aktive Filter.
+  4. Reihe-Kopf: Chips (Jahre, Lektionen, Wichtigkeit, Lit) + «Angaben ▾» (`rSumHtml`, `#r-ang`, offen/zu in `zp-rang`).
+  5. Unterricht: Menüband Start/Einfügen (`.lk-rbn`, `data-lkrt`, `LK.rt`); Menüs darin immer `position: fixed` (`lkPopFit`).
+  6. Klassen-Tagesplan: «+» in leeren Feldern erst beim Darüberfahren (Touch: dezent sichtbar).
+  7. Reihe unten (Unterpunkte bis Fuss) in «Weitere Angaben ▸» (`#r-more`, offen/zu in `zp-rmore`).
 
 ## Testen
 

@@ -154,7 +154,7 @@
     let el = document.getElementById("zl-gate");
     if (!el) {
       const css = document.createElement("style");
-      css.textContent = "#zl-gate{position:fixed;inset:0;z-index:99999;background:#eef2f6;display:flex;align-items:center;justify-content:center;font:16px/1.5 system-ui,sans-serif}#zl-gate .b{background:#fff;color:#1d2733;max-width:440px;margin:16px;padding:26px 26px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.12)}#zl-gate h2{margin:0 0 8px;font-size:1.3rem}#zl-gate p{margin:0 0 14px;color:#4a5866}#zl-gate button{font:inherit;font-weight:700;background:#1f5f8b;color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}#zl-gate small{display:block;margin-top:14px;color:#6b7785}#zl-badge{position:fixed;left:10px;bottom:10px;z-index:9999;font:12px system-ui,sans-serif;background:#e8f1f8;color:#1f5f8b;border:1px solid #c5dbea;border-radius:999px;padding:3px 10px;opacity:.85}#zl-badge.off{background:#fff4e0;color:#8a5a00;border-color:#f0d29a;opacity:1}html.mob #zl-badge:not(.off),html.fit #zl-badge:not(.off){display:none}";
+      css.textContent = "#zl-gate{position:fixed;inset:0;z-index:99999;background:#eef2f6;display:flex;align-items:center;justify-content:center;font:16px/1.5 system-ui,sans-serif}#zl-gate .b{background:#fff;color:#1d2733;max-width:440px;margin:16px;padding:26px 26px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.12)}#zl-gate h2{margin:0 0 8px;font-size:1.3rem}#zl-gate p{margin:0 0 14px;color:#4a5866}#zl-gate button{font:inherit;font-weight:700;background:#1f5f8b;color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}#zl-gate small{display:block;margin-top:14px;color:#6b7785}#zl-badge{position:fixed;left:10px;bottom:10px;z-index:9999;font:12px system-ui,sans-serif;background:#e8f1f8;color:#1f5f8b;border:1px solid #c5dbea;border-radius:999px;padding:3px 10px;opacity:.85}#zl-badge.off{background:#fff4e0;color:#8a5a00;border-color:#f0d29a;opacity:1}html.mob #zl-badge:not(.off),html.fit #zl-badge:not(.off){display:none}html #zl-badge.warn{display:block;background:#fdecec;color:#a33;border-color:#f0b9b9;opacity:1}";
       document.head.appendChild(css);
       el = document.createElement("div"); el.id = "zl-gate"; (document.body || document.documentElement).appendChild(el);
     }
@@ -349,7 +349,13 @@
       timers[c] = setTimeout(() => persist(c), 5000);
     }
   }
-  function setBadge(t) { const b = document.getElementById("zl-badge"); if (b) b.textContent = t; }
+  function setBadge(t) {
+    const b = document.getElementById("zl-badge"); if (b) { b.textContent = t; b.classList.toggle("warn", /^Nicht gespeichert/.test(t)); }
+    // Kopfzeile (10.12.2026): kurzer Hinweis neben dem Datum
+    const h = document.getElementById("hdrSave"); if (!h) return;
+    const st = /^Offline/.test(t) ? ["off", "Offline"] : /^Nicht gespeichert/.test(t) ? ["bad", "Nicht gespeichert"] : /^Speichert/.test(t) ? ["busy", "Speichert …"] : /gespeichert/.test(t) ? ["", "✓ gespeichert"] : ["busy", t];
+    h.className = "hdr-save" + (st[0] ? " " + st[0] : ""); h.textContent = st[1]; h.title = t;
+  }
   window.addEventListener("beforeunload", (e) => { if (!cacheOk && Object.values(timers).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
 
   // ---------- Schnittstelle wie bei claude.ai ----------
@@ -775,6 +781,17 @@ html.lk-proj .lk-page .lk-note { display: none !important; }
 .lk-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .lk-acts .status { font-size: 0.8rem; color: var(--muted); }
 .lk-tbar { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 8px; position: sticky; top: var(--hdr); background: var(--surface); z-index: 5; }
+/* Unterricht: Menüband Start/Einfügen (10.12.2026) */
+.lk-tbar.lk-rbn { display: block; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: visible; }
+.lk-rbn .rtabs { padding-top: 2px; }
+.lk-rbn .rpan { border-radius: 0 0 8px 8px; }
+.lk-rbn .rg { min-height: 0; padding: 2px 6px; }
+.lk-rbn .lk-tb { padding: 4px 7px; }
+.lk-rbn .rg:last-child { border-right: 0; }
+.lk-rbn .lk-tb { border-color: transparent; background: none; }
+.lk-rbn .lk-tb:hover { border-color: var(--line); background: var(--surface); }
+.lk-tbar.lk-rbn { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .lk-tbar.lk-rbn { overflow: visible; } .lk-rbn .rtabs, .lk-rbn .rpan { flex-wrap: nowrap; } .lk-rbn .rpan { overflow-x: auto; scrollbar-width: none; } }
 .lk-tb { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 4px 9px; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--ink); line-height: 1.3; }
 .lk-tb:hover { border-color: var(--accent); }
 .lk-sep { width: 1px; background: var(--line); margin: 2px 3px; }
@@ -1347,6 +1364,10 @@ html.fit body { touch-action: pan-x pan-y; }
 .cmenu button[aria-checked="true"] { font-weight: 700; }
 .cmenu .sq { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); flex: none; }
 .cmenu svg.sq { border: 0; background: none; color: var(--muted); }
+.cmenu.viewmenu { grid-template-columns: auto auto; gap: 0 10px; max-width: calc(100vw - 16px); }
+.viewmenu .vm-col { display: grid; align-content: start; }
+.viewmenu .vm-col + .vm-col { border-left: 1px solid var(--line); padding-left: 10px; }
+@media (max-width: 620px) { .cmenu.viewmenu { grid-template-columns: auto; } .viewmenu .vm-col + .vm-col { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
 .cmenu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 2px; }
 .more { display: flex; justify-content: center; padding: 8px; border-top: 1px solid var(--line); }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 6px; font-weight: 700; }
@@ -1568,6 +1589,21 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 .r-meta input[type="number"] { width: 64px; font-variant-numeric: tabular-nums; }
 .r-meta input[type="text"] { width: 190px; }
 .r-tools { display: flex; gap: 4px; margin-left: auto; }
+.r-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.86rem; }
+.r-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+.r-chip .sq { width: 4px; height: 13px; border-radius: 2px; display: inline-block; }
+.r-sum .r-angtog { font-size: 0.85rem; padding: 2px 8px; }
+.r-sum > .ueb { margin-left: auto; display: inline-flex; align-items: center; }
+.r-ang { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: color-mix(in srgb, var(--bg) 50%, var(--surface)); }
+.r-ang[hidden] { display: none; }
+.r-more { border-top: 1px solid var(--line); padding-top: 8px; }
+.r-more > summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; color: var(--ink); list-style: none; padding: 4px 0; }
+.r-more > summary::-webkit-details-marker { display: none; }
+.r-more > summary::before { content: "▸"; color: var(--muted); }
+.r-more[open] > summary::before { content: "▾"; }
+.r-more > summary b { font-weight: 600; }
+.r-more-sum { color: var(--muted); font-size: 0.88rem; }
+.r-more[open] { display: grid; gap: 14px; }
 .r-field { display: grid; gap: 2px; }
 .r-field .ed { background: var(--bg); }
 .r-field .ed:focus { background: var(--surface); }
@@ -2075,6 +2111,12 @@ mark.hl-y { background: #fff1a6; } mark.hl-g { background: #d3f2c4; } mark.hl-b 
 .k-sec { display: grid; gap: 6px; }
 /* Stundenplan */
 .sp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px; display: grid; gap: 8px; }
+.t-more { position: relative; margin-left: auto; }
+.t-morepop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.16); padding: 6px; min-width: 240px; display: grid; gap: 2px; }
+.t-morepop[hidden] { display: none; }
+.t-morepop .cm-title { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 8px 2px; }
+.t-morepop .sp-show, .t-morepop .btn { padding: 6px 8px; border-radius: 6px; justify-content: flex-start; text-align: left; color: var(--ink); font-size: 0.9rem; font-weight: 500; }
+.t-morepop .sp-show:hover, .t-morepop .btn:hover { background: var(--accent-soft); }
 .sp-show { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); }
 .sp-wrap { overflow-x: auto; }
 .sp { width: 100%; border-collapse: collapse; min-width: 640px; table-layout: fixed; }
@@ -2601,7 +2643,8 @@ textarea.ln-name { display: block; resize: none; hyphens: auto; overflow: hidden
 .dp-c.skip .dp-k { text-decoration: line-through; opacity: 0.6; }
 .dp-c.hol { opacity: 0.55; }
 .dp-c.once { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ink) 35%, transparent); }
-.dp-plus { color: var(--line); font-size: 1.1em; }
+.dp-plus { color: transparent; font-size: 1.1em; }
+@media (hover: none) { .dp-plus { color: var(--line); } }
 .dp-c:hover .dp-plus { color: var(--accent); }
 .dp-more { padding: 8px; text-align: center; }
 .dp-chk { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -2687,6 +2730,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
 /* Handy: Kopfzeile schmal – Semper und Datum in einer Zeile, Reiter darunter über die ganze Breite, übrige Knöpfe hinter ⋯ */
 .hdr-tools { display: contents; }
 .hdr-morebtn { display: none !important; }
+@media (max-width: 700px) { .hdr-save { display: none; } }
 @media (max-width: 700px) {
   .top-inner { padding-block: calc(8px * var(--hs)) calc(6px * var(--hs)); gap: 6px; }
   .brand { width: 100%; align-items: center; }
@@ -2700,6 +2744,9 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   html.hdr-open .hdr-tools { display: flex; align-items: center; gap: 8px; position: absolute; right: 12px; top: calc(100% - 2px); z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
   .top-inner { position: relative; }
 }
+.hdr-save { margin-left: 10px; font-size: 0.8rem; font-weight: 600; color: #3a8f4a; white-space: nowrap; }
+.hdr-save.busy { color: var(--muted); } .hdr-save.off { color: #8a5a00; } .hdr-save.bad { color: var(--danger); }
+.hdrmenu .hm-ic { width: 20px; text-align: center; color: var(--muted); }
 .hdr-size { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
 .hdr-size button { border: 0; background: none; color: var(--muted); font-weight: 700; font-size: calc(14px * var(--hs)); width: calc(28px * var(--hs)); height: calc(32px * var(--hs)); padding: 0; line-height: 1; }
 .hdr-size button + button { border-left: 1px solid var(--line); }
@@ -2870,7 +2917,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
 
 <header class="top" id="hdr">
   <div class="top-inner">
-    <div class="brand"><h1>Semper</h1><span class="today" id="todayLabel"></span><button class="codebtn hdr-morebtn" id="hdrMore" type="button" title="Weitere Knöpfe: Grösse der Kopfzeile, Sicherungen, Code" aria-label="Weitere Knöpfe" aria-expanded="false">⋯</button></div>
+    <div class="brand"><h1>Semper</h1><span class="today" id="todayLabel"></span><span class="hdr-save" id="hdrSave" aria-live="polite"></span><button class="codebtn hdr-morebtn" id="hdrMore" type="button" title="Weitere: Erinnerungen, Sicherungen, Code" aria-label="Weitere Knöpfe" aria-expanded="false">⋯</button></div>
     <div class="top-right">
       <nav class="tabs" role="tablist">
         <button role="tab" aria-selected="true" data-tab="termine">Termine</button>
@@ -2879,10 +2926,10 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         <button role="tab" aria-selected="false" data-tab="lektion">Unterricht</button>
       </nav>
       <div class="hdr-tools" id="hdrTools">
-      <div class="hdr-size" role="group" aria-label="Grösse der Kopfzeile"><button type="button" id="hdrMinus" title="Kopfzeile verkleinern" aria-label="Kopfzeile verkleinern">−</button><button type="button" id="hdrPlus" title="Kopfzeile vergrössern" aria-label="Kopfzeile vergrössern">+</button></div>
       <button class="codebtn tdbtn" id="tdBtn" type="button" title="Erinnerungen aufs Handy (über Microsoft To Do)" aria-label="Erinnerungen aufs Handy" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1 1H3z"/><path d="M6.5 14a1.6 1.6 0 0 0 3 0"/></svg></button>
-      <button class="codebtn savebtn" id="saveBtn" type="button" title="Speicherpunkte und Sicherungen – zu einem früheren Stand zurückkehren" aria-label="Speicherpunkte und Sicherungen">💾</button>
-      <button class="codebtn" id="codeBtn" type="button" title="Code der Seite ansehen und ändern" aria-label="Code der Seite ansehen und ändern"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg></button>
+      <button class="codebtn savebtn" id="saveBtn" type="button" hidden title="Speicherpunkte und Sicherungen – zu einem früheren Stand zurückkehren" aria-label="Speicherpunkte und Sicherungen">💾</button>
+      <button class="codebtn" id="hdrMenu" type="button" title="Weitere: Speicherpunkte und Sicherungen, Code der Seite" aria-label="Weitere Knöpfe" aria-haspopup="menu">⋯</button>
+      <button class="codebtn" id="codeBtn" type="button" hidden title="Code der Seite ansehen und ändern" aria-label="Code der Seite ansehen und ändern"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg></button>
       </div>
     </div>
   </div>
@@ -2896,12 +2943,17 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         <button id="v-archiv" aria-pressed="false">Archiv</button>
         <button id="v-kalender" aria-pressed="false">Kalender</button>
       </div>
-      <label class="sp-show"><input type="checkbox" id="t-show" checked> Klassen anzeigen</label>
-      <label class="sp-show"><input type="checkbox" id="t-showhol" checked> Ferien anzeigen</label>
-      <button type="button" class="btn ghost" id="t-hol">Ferien eintragen</button>
-      <button type="button" class="btn ghost" id="t-ser">↻ Regelmässige Termine</button>
       <button type="button" class="btn ghost" id="t-undo" disabled title="Noch nichts rückgängig zu machen">↶ Rückgängig</button>
       <button type="button" class="btn ghost" id="t-next" hidden title="Offene To-dos von heute (und den letzten Tagen) auf den nächsten Tag schieben">⇢ To-dos weiterschieben</button>
+      <span class="t-more"><button type="button" class="btn ghost" id="t-more" aria-haspopup="menu" aria-expanded="false" title="Klassen und Ferien anzeigen, Ferien und regelmässige Termine eintragen">Mehr ▾</button>
+        <span class="t-morepop" id="t-morepop" role="menu" hidden>
+          <span class="cm-title">Anzeigen</span>
+          <label class="sp-show"><input type="checkbox" id="t-show" checked> Klassen anzeigen</label>
+          <label class="sp-show"><input type="checkbox" id="t-showhol" checked> Ferien anzeigen</label>
+          <span class="cm-title">Eintragen</span>
+          <button type="button" class="btn ghost" id="t-hol">🏖 Ferien eintragen …</button>
+          <button type="button" class="btn ghost" id="t-ser">↻ Regelmässige Termine …</button>
+        </span></span>
       <span class="status" id="status"></span>
     </div>
     <div class="layout">
@@ -2926,6 +2978,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         <button id="u-vorlagen" aria-pressed="false">Vorlagen</button>
       </div>
       <button type="button" class="btn ghost toggle" id="u-eye" aria-pressed="false" title="Ausblenden: bei jeder Reihe erscheint ein Symbol, mit dem Sie sie nach unten zu «ausgeblendet» schieben">⊘ Ausblenden</button>
+      <button type="button" class="btn ghost" id="u-view" aria-haspopup="menu" title="Was der Jahresplan zeigt: Reihen, Lit, Wichtigkeiten, Ausblenden">Ansicht ▾</button>
       <button type="button" class="btn ghost" id="u-show" aria-haspopup="menu" title="Unterpunkte, Mehrfach-Reihen, Fortschritt">Anzeigen ▾</button>
       <button type="button" class="btn ghost toggle u-moved" id="u-subs" aria-pressed="false" title="Unterpunkte aller Reihen aus- oder einklappen">Unterpunkte</button>
       <button type="button" class="btn ghost toggle u-moved" id="u-prio" aria-pressed="true">Wichtigkeiten</button>
@@ -8302,6 +8355,41 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const br = btn.getBoundingClientRect(), mr = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(br.left, innerWidth - mr.width - 8)) + "px"; m.style.top = (br.bottom + 4) + "px";
   }
+  // Jahresplan: ein Menü «Ansicht ▾» statt «Ausblenden», «Anzeigen ▾», «Reihen ▾», «Wichtigkeiten ▾» (10.12.2026)
+  function viewMenu(btn) {
+    if ($("#cmenu") && $("#cmenu").classList.contains("viewmenu")) { closeMenu(); return; }
+    closeMenu();
+    const m = document.createElement("div"); m.className = "cmenu viewmenu"; m.id = "cmenu"; m.setAttribute("role", "menu");
+    const cnt = {}; Object.values(U.reihen).forEach((r) => { if (!r.klasse) cnt[prioOf(r)] = (cnt[prioOf(r)] || 0) + 1; });
+    const CK = (key, l, on) => '<button type="button" role="menuitemcheckbox" aria-checked="' + on + '" data-vm="' + key + '"><span class="ck">' + (on ? "✓" : "") + "</span>" + l + "</button>";
+    const RD = (attr, v, l, on) => '<button type="button" role="menuitemradio" aria-checked="' + on + '" ' + attr + '="' + v + '"><span class="ck">' + (on ? "●" : "") + "</span>" + l + "</button>";
+    const draw = () => {
+      const h = UP.hide || {}, allOpen = YEARS.every((y) => PARK_OPEN[y]);
+      m.innerHTML = '<div class="vm-col"><div class="cm-title">Anzeigen</div>' +
+        CK("kids", "Unterreihen einzeln anzeigen", !!UP.kidCards) + CK("litgrp", "Lit-Reihen unten sammeln", !!UP.litGroup) + CK("cross", "Mehrfach-Reihen anzeigen", !!UP.cross) + CK("bars", "Fortschritt anzeigen", UP.bars !== false) + CK("eqh", "Spalten an die Fensterhöhe anpassen", UP.eqh !== false) +
+        '<div class="cm-sep"></div><div class="cm-title">Ausblenden</div>' + CK("eye", "Reihen ausblenden (Symbol bei jeder Reihe)", !!UP.eye) + CK("park", "Ausgeblendete Reihen anzeigen", allOpen) + "</div>" +
+        '<div class="vm-col"><div class="cm-title">Reihen</div>' + [["", "Alle"], ["samml", "Nur Sammlungen"], ["lekt", "Nur Lektionsreihen"]].map(([v, l]) => RD("data-stk", v, l, (UP.kind || "") === v)).join("") +
+        '<div class="cm-title">Lit</div>' + [["", "Alle"], ["nur", "Nur Lit"], ["ohne", "Ohne Lit"]].map(([v, l]) => RD("data-stlit", v, l, (UP.lit || "") === v)).join("") +
+        '<div class="cm-sep"></div><div class="cm-title">Wichtigkeiten</div>' + CK("prio", "Farbstreifen zeigen", !!UP.prio) +
+        (UP.prio ? PRIOS.map(([v, l]) => '<button type="button" role="menuitemcheckbox" aria-checked="' + !h[v] + '" data-pf="' + v + '"><span class="sq pc-' + v + '"></span>' + l + '<span class="pf-n">' + (cnt[v] || 0) + '</span><span class="pf-ck">' + (h[v] ? "" : "✓") + "</span></button>").join("") : "") + "</div>";
+    };
+    draw();
+    m.addEventListener("mousedown", (ev) => ev.preventDefault());
+    m.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      const k = b.dataset.vm;
+      if (k === "park") { const open = !YEARS.every((y) => PARK_OPEN[y]); YEARS.forEach((y) => { PARK_OPEN[y] = open; }); renderU(); draw(); return; }
+      if (k === "kids") UP.kidCards = !UP.kidCards; else if (k === "litgrp") UP.litGroup = !UP.litGroup; else if (k === "cross") UP.cross = !UP.cross; else if (k === "bars") UP.bars = UP.bars === false; else if (k === "eqh") UP.eqh = UP.eqh === false; else if (k === "eye") UP.eye = !UP.eye; else if (k === "prio") UP.prio = !UP.prio;
+      else if (b.dataset.stk != null) UP.kind = b.dataset.stk || undefined;
+      else if (b.dataset.stlit != null) UP.lit = b.dataset.stlit || undefined;
+      else if (b.dataset.pf) { UP.hide = { ...(UP.hide || {}) }; UP.hide[b.dataset.pf] = !UP.hide[b.dataset.pf]; }
+      else return;
+      saveUP(); renderU(); draw();
+    });
+    document.body.appendChild(m);
+    const br = btn.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    m.style.left = Math.max(8, Math.min(br.left, innerWidth - mr.width - 8)) + "px"; m.style.top = Math.max(8, Math.min(br.bottom + 4, innerHeight - mr.height - 8)) + "px";
+  }
   function statusMenu(btn) {
     closeMenu();
     const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.setAttribute("role", "menu");
@@ -8501,12 +8589,14 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     $("#u-view-reihen").hidden = U.view !== "reihen";
     $("#u-view-vorlagen").hidden = U.view !== "vorlagen";
     ["#u-prio", "#u-show", "#u-stmenu"].forEach((x) => { $(x).hidden = U.view === "vorlagen"; });
-    { const eb = $("#u-eye"); if (eb) eb.hidden = U.view !== "jahresplan"; }
+    { const eb = $("#u-eye"); if (eb) eb.hidden = true; } // Ausblenden steckt seit 10.12.2026 im Menü «Ansicht ▾»
     $("#u-stmenu").textContent = [UP.kind === "samml" ? "Nur Sammlungen" : UP.kind === "lekt" ? "Nur Lektionsreihen" : "", UP.lit === "nur" ? "Nur Lit" : UP.lit === "ohne" ? "Ohne Lit" : ""].filter(Boolean).join(" · ") || "Reihen";
     $("#u-stmenu").textContent += " ▾";
     $("#u-subs").setAttribute("aria-pressed", String(!!UP.subs));
-    $("#u-stmenu").hidden = U.view !== "jahresplan";
-    $("#u-legend").hidden = $("#u-notes").hidden = U.view !== "jahresplan";
+    $("#u-stmenu").hidden = $("#u-legend").hidden = true; // im Jahresplan zusammengefasst unter «Ansicht ▾» (10.12.2026)
+    $("#u-notes").hidden = $("#u-view").hidden = U.view !== "jahresplan";
+    if (U.view === "jahresplan") $("#u-show").hidden = true;
+    { const f = [UP.kind && "Sammlungen", UP.lit && "Lit", UP.prio && Object.values(UP.hide || {}).some(Boolean) && "Wichtigkeit", UP.eye && "Ausblenden"].filter(Boolean); $("#u-view").textContent = "Ansicht" + (f.length ? " · " + f.join(", ") : "") + " ▾"; }
     document.documentElement.classList.toggle("jpw", U.view === "jahresplan");
     if (!U.loaded) { $("#jp-main").innerHTML = '<div class="empty">Lädt …</div>'; return; }
     if (U.view === "vorlagen") { $("#u-legend").hidden = true; renderV(); return; }
@@ -9696,6 +9786,41 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (b.dataset.vdel != null) { if (V.armed !== id) { V.armed = id; vRenderList(); return; } V.armed = null; delete V.items[id]; vSave(id); vSay("„" + x.name + "“ ist aus der Liste entfernt. Die Datei selbst bleibt in den Speicherpunkten erhalten."); vRenderList(); }
     });
   }
+  // Kopf der Reihe (10.12.2026): kurze Zusammenfassung, Angaben einklappbar; unten «Weitere Angaben»
+  const rAngOpen = () => { try { return localStorage.getItem("zp-rang") === "1"; } catch (e) { return false; } };
+  const rMoreOpen = () => { try { return localStorage.getItem("zp-rmore") === "1"; } catch (e) { return false; } };
+  function rSumHtml(r) {
+    const ch = (h, t) => '<span class="r-chip"' + (t ? ' title="' + esc(t) + '"' : "") + ">" + h + "</span>";
+    const p = prioOf(r), pl = (PRIOS.find(([v]) => v === p) || [, ""])[1];
+    const n = r.lektionen ? totalL(r) + " Lektionen" : "Lektionen offen";
+    return '<div class="r-sum" id="r-sum">' +
+      (r.klasse ? "" : ch(esc(yearsOf(r).map((y) => YEAR_SHORT[y]).join(" · ") || "kein Schuljahr"), "Schuljahr")) +
+      ch(esc(n) + (r.ln ? " · " + esc(r.ln) : ""), "Lektionen und Leistungsnachweis") +
+      ch('<span class="sq pc-' + p + '"></span>' + esc(pl), "Wichtigkeit") + (r.lit ? ch("Lit", "Literatur-Reihe") : "") +
+      '<button type="button" class="btn ghost r-angtog" data-rang aria-expanded="' + rAngOpen() + '" title="Lektionen, Leistungsnachweis, Wichtigkeit, Lit, Schuljahr ändern">Angaben ' + (rAngOpen() ? "▴" : "▾") + "</button>" +
+      uebHtml(r, U.sel) + "</div>";
+  }
+  function rMoreSum(r) {
+    const a = [], ns = (Array.isArray(r.subs) ? r.subs : []).length, nr = (r.related || []).filter((id) => U.reihen[id]).length;
+    if (ns) a.push(ns + " Unterpunkt" + (ns > 1 ? "e" : ""));
+    if (filled(r.zusatz || "")) a.push("Zusätzliches");
+    if (nr) a.push(nr + " Verbindung" + (nr > 1 ? "en" : ""));
+    return a.join(" · ");
+  }
+  function rSumRefresh(box) { const el = box.querySelector("#r-sum"), r = U.sel && U.reihen[U.sel]; if (!el || !r) return; const t = document.createElement("div"); t.innerHTML = rSumHtml(r); el.replaceWith(t.firstChild); }
+  function rSumWire(box) {
+    if (box._rsum) return; box._rsum = true;
+    let t = 0; const later = () => { clearTimeout(t); t = setTimeout(() => rSumRefresh(box), 60); };
+    box.addEventListener("input", (e) => { if (e.target.closest(".r-ang")) later(); });
+    box.addEventListener("change", (e) => { if (e.target.closest(".r-ang")) later(); });
+    box.addEventListener("click", (e) => {
+      if (e.target.closest(".r-ang [data-ytoggle]")) later();
+      const b = e.target.closest("[data-rang]"); if (!b) return;
+      const on = !rAngOpen(); try { localStorage.setItem("zp-rang", on ? "1" : "0"); } catch (x) {}
+      const a = box.querySelector("#r-ang"); if (a) a.hidden = !on; rSumRefresh(box);
+    });
+    box.addEventListener("toggle", (e) => { if (e.target.id === "r-more") { try { localStorage.setItem("zp-rmore", e.target.open ? "1" : "0"); } catch (x) {} } }, true);
+  }
   function renderRDetail(target) {
     const box = target || $("#r-detail");
     document.querySelectorAll(".r-editor").forEach((el) => { if (el !== box) el.innerHTML = ""; });
@@ -9706,33 +9831,35 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (!first) { U.sel = null; box.innerHTML = '<div class="empty">Noch keine Reihe hier. Mit „+ Neue Reihe“ legen Sie eine an.</div>'; return; }
       U.sel = first[0]; r = first[1]; renderRSide();
     }
-    rSnapBase(U.sel); setTimeout(rUndoBtn, 0); if (!target) uebLayout(box, r, U.sel);
+    rSnapBase(U.sel); setTimeout(rUndoBtn, 0); if (!target) uebLayout(box, r, U.sel); rSumWire(box);
     box.innerHTML =
       '<div class="r-top">' + (mastersOf(U.sel).length ? '<button type="button" class="ms-up-btn" data-goto="' + mastersOf(U.sel)[0][0] + '" title="Unterreihe von: ' + esc(mastersOf(U.sel).map(([, m]) => m.title || "Reihe").join(", ")) + ' – klicken öffnet die Masterreihe">↳</button>' : "") + '<input class="r-title" id="r-title" data-rf="title" value="' + esc(r.title || "") + '" aria-label="Titel der Reihe" placeholder="Titel der Reihe">' +
-      '<div class="r-tools"><button class="btn ghost" type="button" id="r-undo" disabled title="Noch nichts rückgängig zu machen">↶ Rückgängig</button>' + '<button class="btn ghost' + (r.folder ? " has-folder" : "") + '" type="button" id="r-folder" title="' + (r.folder ? "Ordnerpfad kopieren: " + esc(r.folder) : "Ordner auf dem Computer hinterlegen") + '">📁 Ordner</button>' + (window.ZLOCAL ? '<button class="btn ghost" type="button" id="r-folder-ed" title="Ordner wählen oder ändern" aria-label="Ordner wählen">✎</button>' : "") + '' + (r.klasse ? "" : r.master ? '<button class="btn ghost ms-btn" type="button" id="r-mlist" aria-haspopup="menu" title="Unterreihen dieser Masterreihe">◆ Unterreihen (' + childrenOf(r).length + ') ▾</button>' : '<button class="btn ghost" type="button" id="r-master" title="Diese Reihe zur Masterreihe machen, um Unterreihen hinzuzufügen">◆ Masterreihe</button>') + '<button class="btn ghost" type="button" id="r-print" title="Ganze Reihe als Lektionsplanung drucken">Drucken</button><button class="btn ghost" type="button" data-move="-1" title="Reihe in der Liste nach oben schieben" aria-label="Reihe nach oben">↑</button><button class="btn ghost" type="button" data-move="1" title="Reihe in der Liste nach unten schieben" aria-label="Reihe nach unten">↓</button></div></div>' +
+      '<div class="r-tools"><button class="btn ghost" type="button" id="r-undo" disabled title="Noch nichts rückgängig zu machen" aria-label="Rückgängig">↶</button>' + '<button class="btn ghost' + (r.folder ? " has-folder" : "") + '" type="button" id="r-folder" title="' + (r.folder ? "Ordnerpfad kopieren: " + esc(r.folder) : "Ordner auf dem Computer hinterlegen") + '">📁 Ordner</button>' + (window.ZLOCAL ? '<button class="btn ghost" type="button" id="r-folder-ed" title="Ordner wählen oder ändern" aria-label="Ordner wählen">✎</button>' : "") + '' + (r.klasse ? "" : r.master ? '<button class="btn ghost ms-btn" type="button" id="r-mlist" aria-haspopup="menu" title="Unterreihen dieser Masterreihe">◆ Unterreihen (' + childrenOf(r).length + ') ▾</button>' : '<button class="btn ghost" type="button" id="r-master" title="Diese Reihe zur Masterreihe machen, um Unterreihen hinzuzufügen">◆ Masterreihe</button>') + '<button class="btn ghost" type="button" id="r-print" title="Ganze Reihe als Lektionsplanung drucken" aria-label="Drucken">🖨</button><button class="btn ghost" type="button" data-move="-1" title="Reihe in der Liste nach oben schieben" aria-label="Reihe nach oben">↑</button><button class="btn ghost" type="button" data-move="1" title="Reihe in der Liste nach unten schieben" aria-label="Reihe nach unten">↓</button></div></div>' +
+      rSumHtml(r) + '<div class="r-ang" id="r-ang"' + (rAngOpen() ? "" : " hidden") + '>' +
       '<div class="r-meta"><label>Lektionen <input type="number" min="0" max="60" id="r-lekt" data-rf="lektionen" value="' + (r.lektionen ?? "") + '"></label>' + '<span class="ln-sum" id="r-lnsum">' + lnSumText(r) + "</span>" +
       '<label>Leistungsnachweis <input type="text" id="r-ln" data-rf="ln" list="ln-list" value="' + esc(r.ln || "") + '" placeholder="z. B. Prüfung, Abgabe"></label>' +
       '<datalist id="ln-list">' + LN_SUGGEST.map((s) => '<option value="' + esc(s) + '"></option>').join("") + "</datalist>" +
 
       '<label class="prio-pick">Wichtigkeit <select id="r-prio" class="prio-sel pr-' + prioOf(r) + '" aria-label="Wichtigkeit der Reihe">' + PRIOS.map(([v, l]) => '<option value="' + v + '"' + (prioOf(r) === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
-      '<label class="lit-pick" title="Literatur: Reihe zu einem Buch oder Werk (im Jahresplan mit «Lit», unter «Reihen ▾» filterbar)"><input type="checkbox" id="r-lit"' + (r.lit ? " checked" : "") + "> Lit</label>" + uebHtml(r, U.sel) + "</div>" +
+      '<label class="lit-pick" title="Literatur: Reihe zu einem Buch oder Werk (im Jahresplan mit «Lit», unter «Reihen ▾» filterbar)"><input type="checkbox" id="r-lit"' + (r.lit ? " checked" : "") + "> Lit</label></div>" + (r.klasse ? "</div>" : "") +
       (r.klasse && r.own
         ? '<div class="k-banner">Eigene Lektion dieser Klasse (nicht aus der Planung)' + (r.copiedAt ? ", angelegt am " + fmt(fromKey(r.copiedAt)) : "") + ". Name, Kurzeintrag und Lektionsplanung ändern Sie wie gewohnt – mit «+» bei der Lektion öffnen Sie sie gross. Den Tag ändern Sie beim Datum der Lektion.</div>"
         : r.klasse
         ? '<div class="k-banner">' + (r.partial ? "Ausgewählte Lektionen aus" : "Kopie von") + " „" + esc((U.reihen[r.src] && U.reihen[r.src].title) || r.srcTitle || "Reihe") + "“ aus dem Unterricht" + (r.copiedAt ? ", kopiert am " + fmt(fromKey(r.copiedAt)) : "") + ". Änderungen hier gelten nur für diese Klasse." +
           (canFolders() ? (r.kfolder ? '<br>Die Dokumente sind Kopien im Klassenordner (' + esc(relPath(r.folder)) + '). Die Originale im Unterricht bleiben unverändert. Ein bearbeitetes Dokument können Sie beim Ansehen mit «Als Original übernehmen» zurück in den Unterricht geben.'
             : '<br><b>Achtung:</b> Die Dokumente dieser Kopie sind noch die Originale aus dem Unterricht – wenn Sie sie in Word bearbeiten, ändern sich die Originale. <button type="button" class="btn ghost" data-kcopyfiles="1">In den Klassenordner kopieren</button>') : "") + "</div>"
-        : '<div class="r-years-pick"><span class="lbl">Schuljahr</span><div class="chips" id="r-chips">' + yearChips(r) + '</div><span id="r-homewrap">' + homePick(r) + "</span></div>") +
+        : '<div class="r-years-pick"><span class="lbl">Schuljahr</span><div class="chips" id="r-chips">' + yearChips(r) + '</div><span id="r-homewrap">' + homePick(r) + "</span></div></div>") +
       '<div class="r-field r-lf"><span class="lbl">Leitfrage oder Leitproblem</span>' + cellHtml2('data-rf="leitfrage" id="r-leitfrage" aria-label="Leitfrage"', r.leitfrage) + "</div>" +
       reiheFilesHtml(r) +
       '<div class="lessons" id="r-lessons">' + lessonsHtml(r) + "</div>" +
+      '<details class="r-more" id="r-more"' + (rMoreOpen() ? " open" : "") + '><summary><b>Weitere Angaben</b><span class="r-more-sum">' + esc(rMoreSum(r)) + "</span></summary>" +
       '<div class="r-field r-subs"><span class="lbl">Unterpunkte</span><div class="subs-ed" id="r-subs">' + subsEdHtml(r) + "</div></div>" +
       '<div class="r-field"><span class="lbl">Zusätzliches, Links, Material</span>' + cellHtml2('data-rf="zusatz" id="r-zusatz" aria-label="Zusätzliches"', r.zusatz) + '<div class="links zus-links" id="r-zuslinks">' + zusLinks(r.zusatz) + "</div></div>" +
       (r.klasse ? "" : vInReihe(U.sel)) +
       '<div class="r-years-pick r-rel"><span class="lbl">Verbindungen</span><div class="chips" id="r-relchips">' + relChips(r) + "</div>" +
       '<select id="r-rel-add" aria-label="Andere Reihe verknüpfen"><option value="">+ Reihe verknüpfen …</option>' + relOptions(r) + "</select>" +
       '<input type="text" id="r-relnote" data-rf="relnote" value="' + esc(r.relnote || "") + '" placeholder="Notiz, z. B. baut auf Reihe XY auf"></div>' +
-      '<div class="r-foot"><button class="btn ghost danger" type="button" id="r-del" title="' + (r.klasse ? "Diese Kopie aus der Klasse entfernen" : "Reihe löschen – es wird nochmals nachgefragt") + '">' + (r.klasse ? "Aus Klasse entfernen" : "Reihe löschen") + "</button></div>" +
+      '<div class="r-foot"><button class="btn ghost danger" type="button" id="r-del" title="' + (r.klasse ? "Diese Kopie aus der Klasse entfernen" : "Reihe löschen – es wird nochmals nachgefragt") + '">' + (r.klasse ? "Aus Klasse entfernen" : "Reihe löschen") + "</button></div></details>" +
       '<details class="hint"><summary title="Hilfe anzeigen">ⓘ Hilfe</summary><p class="help">Doppelklick auf ein Feld zum Schreiben, <kbd>Alt</kbd> + <kbd>Enter</kbd> für eine neue Zeile. Beim Schreiben erscheint oben rechts ein Plus für die ausführliche Planung und Dokumente. Die Linie zwischen zwei Lektionen anklicken, um sie als Doppellektion zu verbinden oder zu einem Feld zusammenzulegen. Rechtsklick auf eine angewählte Lektion für die Farbe. Die Phase unter L1, L2 … können Sie direkt anpassen.</p></details>';
   }
 
@@ -10878,6 +11005,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (b.id === "u-bars") { UP.bars = UP.bars === false; saveUP(); renderU(); return; }
     if (b.id === "u-stmenu") { statusMenu(b); return; }
     if (b.id === "u-show") { showMenu(b); return; }
+    if (b.id === "u-view") { viewMenu(b); return; }
     if (b.id === "u-eye") { UP.eye = !UP.eye; saveUP(); renderU(); return; }
     if (b.dataset.pfilter) { UP.hide = { ...(UP.hide || {}) }; UP.hide[b.dataset.pfilter] = !UP.hide[b.dataset.pfilter]; saveUP(); renderU(); return; }
     if (b.dataset.rprio && U.reihen[U.sel]) { U.reihen[U.sel].prio = b.dataset.rprio; saveReihe(U.sel, 0); b.parentNode.querySelectorAll("[data-rprio]").forEach((c) => c.setAttribute("aria-pressed", String(c === b))); return; }
@@ -12453,8 +12581,13 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   ["kommend", "archiv", "kalender"].forEach((x) => $("#v-" + x).setAttribute("aria-pressed", String(state.view === x)));
   $("#t-show").addEventListener("change", (e) => { spSet({ show: e.target.checked }); spSave(0); render(); });
   $("#t-showhol").addEventListener("change", (e) => { spSet({ showHol: e.target.checked }); spSave(0); render(); });
-  $("#t-hol").onclick = () => openHolidays("termine");
-  $("#t-ser").onclick = () => openSeries();
+  $("#t-hol").onclick = () => { tMore(false); openHolidays("termine"); };
+  $("#t-ser").onclick = () => { tMore(false); openSeries(); };
+  // «Mehr ▾» in der Termine-Leiste (10.12.2026): selten Gebrauchtes in einem Menü
+  function tMore(on) { const p = $("#t-morepop"), b = $("#t-more"); p.hidden = !on; b.setAttribute("aria-expanded", String(on)); }
+  $("#t-more").onclick = (e) => { e.stopPropagation(); tMore($("#t-morepop").hidden); };
+  document.addEventListener("click", (e) => { if (!$("#t-morepop").hidden && !e.target.closest(".t-more")) tMore(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#t-morepop").hidden) tMore(false); });
   // ================= Unterricht: eine Seite pro Lektion (zum Zeigen, Projizieren und Weitergeben) =================
   // Gespeichert in «seiten», Schlüssel: Klasse ~ Reihen-Kopie ~ Lektion. Die Unterrichtsplanung selbst kommt hier nicht hinein.
   const LK = { kid: null, sel: null, page: null, pid: null, t: 0, showPast: false, side: true, docs: true, undo: [], redo: [], cur: null };
@@ -12686,6 +12819,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     $("#lk-docs").innerHTML = lkDocsHtml(x);
     const TB = (cmd, arg, label, title) => '<button type="button" class="lk-tb" data-lkcmd="' + cmd + '"' + (arg ? ' data-arg="' + arg + '"' : "") + ' title="' + title + '">' + label + "</button>";
     const SEP = '<span class="lk-sep"></span>';
+    const LG = (label, row1, row2) => '<div class="rg"><div class="rgb"><div class="rrow">' + row1 + "</div>" + (row2 ? '<div class="rrow">' + row2 + "</div>" : "") + '</div><span class="rgl">' + label + "</span></div>";
     const POP = (id, label, title, body) => '<span class="lk-tbw"><button type="button" class="lk-tb" data-lkpop="' + id + '" title="' + title + '">' + label + ' ▾</button><div class="lk-pop" data-pop="' + id + '" hidden>' + body + "</div></span>";
     const SW = (cmd, pre, name) => '<button type="button" class="lk-sw ' + pre + name + '" data-lkcmd="' + cmd + '" data-arg="' + name + '" title="' + (LK_NAMES[name] || name) + '">' + (name === "std" || name === "0" ? "✕" : "") + "</button>";
     const boxPop = '<span class="lbl">Neuer Kasten / Farbe ändern</span><div class="lk-sws">' + LK_BOX.map((c) => SW("box", "c-", c)).join("") + "</div>" + TB("unbox", "", "Kasten auflösen", "Den Kasten entfernen, der Text bleibt");
@@ -12696,16 +12830,22 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const lhPop = TB("lh", "1", "Eng", "Zeilenabstand eng") + TB("lh", "", "Normal", "Zeilenabstand normal") + TB("lh", "3", "Weit", "Zeilenabstand weit") + TB("lh", "4", "Sehr weit", "Zeilenabstand sehr weit");
     main.innerHTML = '<div class="lk-head"><div><div class="lk-meta"><i class="kdot f-' + kColor(LK.kid) + '"></i> ' + esc(k.name || "Klasse") + (d ? " · " + TAGE[d.getDay()] + ", " + fmt(d) + " · " + esc(x.slot.from) : "") + "</div><h2>" + esc(x.u.label) + (x.u.phase ? " · " + esc(x.u.phase) : "") + "</h2><div class=\"lk-meta\">" + esc(r.title || "") + "</div></div>" +
       '<div class="lk-acts" id="lk-acts"></div></div>' +
-      '<div class="lk-tbar"><button type="button" class="lk-tb" data-lkundo="-1" title="Rückgängig (Strg+Z)">↶</button><button type="button" class="lk-tb" data-lkundo="1" title="Wiederholen (Strg+Y)">↷</button>' + SEP + TB("formatBlock", "h2", "Titel", "Grosser Titel – beim Projizieren beginnt hier eine neue Folie") + TB("formatBlock", "h3", "Untertitel", "Untertitel") + TB("formatBlock", "p", "Text", "Normaler Text") + SEP +
-      TB("fs", "-1", "A−", "Schrift kleiner (markierte Zeilen, auch Titel)") + TB("fs", "1", "A+", "Schrift grösser (markierte Zeilen, auch Titel)") + POP("lh", "↕", "Zeilenabstand", lhPop) + SEP +
-      TB("al", "", "⯇≡", "Linksbündig") + TB("al", "al-c", "≡", "Zentriert") + TB("al", "al-r", "≡⯈", "Rechtsbündig") + TB("ind", "-1", "⇤", "Ausrücken (Umschalt+Tab)") + TB("ind", "1", "⇥", "Einrücken – jedes Mal eine Stufe weiter (Tab)") + SEP +
-      TB("bold", "", "<b>F</b>", "Fett") + TB("italic", "", "<i>K</i>", "Kursiv") + TB("underline", "", "<u>U</u>", "Unterstrichen") + POP("col", '<span class="tc-rot">A</span>', "Schriftfarbe und Marker", colPop) + SEP +
-      TB("insertUnorderedList", "", "• Liste", "Aufzählung") + TB("insertOrderedList", "", "1. Liste", "Nummerierte Liste") + POP("check", "☑ Checkliste", "Checkliste zum Abhaken während des Unterrichts", checkPop) + POP("tab", "▦ Tabelle", "Einfache Tabelle", tabPop) + POP("box", "▭ Kasten", "Farbiger Kasten, z. B. für einen Auftrag", boxPop) +
-      TB("ls", "", '<span class="ls">✎ Lehrerschrift</span>', "Lehrerschrift (z. B. Lösungen) – ohne Markierung: ab hier in Lehrerschrift weiterschreiben; mit Markierung: markierten Text umstellen. Nochmals klicken: normale Schrift (Strg+Umschalt+L). Beim Zeigen ausgeblendet") +
-      TB("note", "", "🔒 Notiz", "Notiz nur für Sie: markierte Zeilen werden grau-gelb und sind beim Projizieren, in Folien, im Beamer-Fenster und beim Ausgeben unsichtbar. Nochmals klicken macht wieder normalen Text") +
-      '<span class="lk-split">' + TB("sp", "", "▮ Abdecken", "Markierte Wörter abdecken wie mit einem schwarzen Balken: Sie sehen sie, die Klasse beim Zeigen nicht; Klick auf den Balken deckt auf. Schreibmarke in einem Balken: Abdeckung entfernen") + POP("spm", "", "Weitere: alle wieder abdecken", TB("spall", "", "Alle wieder abdecken", "Alle aufgedeckten Balken dieser Seite wieder schliessen, z. B. für die nächste Klasse")) + "</span>" +
-      TB("dot", "", "·", "Mittelpunkt einfügen, z. B. «L6 · Die Prozesse»") + POP("emo", "💡", "Symbol einfügen", '<div class="lk-emo">' + LK_EMO.map((x) => '<button type="button" class="lk-sw lk-em" data-lkcmd="emo" data-arg="' + x[0] + '" title="' + x[1] + '">' + x[0] + "</button>").join("") + "</div>") + SEP + TB("hr", "", "<b style=\"color:var(--accent)\">━━</b> Abschnitt", "Abschnittslinie: beim Projizieren beginnt hier eine neue Folie (wird nicht gedruckt)") + TB("hr", "lk-step", "<span style=\"color:var(--muted);letter-spacing:-1px\">┅┅</span> Schritt", "Schrittlinie: beim Projizieren erscheint der Teil darunter erst beim Weiterschalten (wird nicht gedruckt)") + TB("hr", "lk-vis", "<span style=\"opacity:.7\">—</span> Visual", "Visual Line: kurze Linie in der Mitte, um die Seite zu gliedern (wird gedruckt)") + SEP +
-      '<label class="lk-tb" title="Bild einfügen">🖼 Bild<input type="file" id="lk-img" accept="image/*" multiple hidden></label></div>' +
+      // Menüband wie in der Lektionsplanung (10.12.2026): Register «Start» und «Einfügen»
+      '<div class="lk-tbar lk-rbn"><div class="rtabs" role="tablist"><button type="button" role="tab" class="rtab' + (LK.rt !== "ein" ? " on" : "") + '" data-lkrt="start">Start</button><button type="button" role="tab" class="rtab' + (LK.rt === "ein" ? " on" : "") + '" data-lkrt="ein">Einfügen</button></div>' +
+      '<div class="rpan" data-lkrp="start"' + (LK.rt === "ein" ? " hidden" : "") + '>' +
+      LG("Rückgängig", '<button type="button" class="lk-tb" data-lkundo="-1" title="Rückgängig (Strg+Z)">↶</button><button type="button" class="lk-tb" data-lkundo="1" title="Wiederholen (Strg+Y)">↷</button>') +
+      LG("Text", TB("formatBlock", "h2", "Titel", "Grosser Titel – beim Projizieren beginnt hier eine neue Folie") + TB("formatBlock", "h3", "Untertitel", "Untertitel") + TB("formatBlock", "p", "Text", "Normaler Text")) +
+      LG("Schrift", TB("fs", "-1", "A−", "Schrift kleiner (markierte Zeilen, auch Titel)") + TB("fs", "1", "A+", "Schrift grösser (markierte Zeilen, auch Titel)") + TB("bold", "", "<b>F</b>", "Fett") + TB("italic", "", "<i>K</i>", "Kursiv") + TB("underline", "", "<u>U</u>", "Unterstrichen") + POP("col", '<span class="tc-rot">A</span>', "Schriftfarbe und Marker", colPop)) +
+      LG("Absatz", TB("al", "", "⯇≡", "Linksbündig") + TB("al", "al-c", "≡", "Zentriert") + TB("al", "al-r", "≡⯈", "Rechtsbündig") + TB("ind", "-1", "⇤", "Ausrücken (Umschalt+Tab)") + TB("ind", "1", "⇥", "Einrücken – jedes Mal eine Stufe weiter (Tab)") +
+        TB("insertUnorderedList", "", "• Liste", "Aufzählung") + TB("insertOrderedList", "", "1. Liste", "Nummerierte Liste") + POP("lh", "↕", "Zeilenabstand", lhPop)) +
+      LG("Unterricht", TB("ls", "", '<span class="ls">✎ Lehrerschrift</span>', "Lehrerschrift (z. B. Lösungen) – ohne Markierung: ab hier in Lehrerschrift weiterschreiben; mit Markierung: markierten Text umstellen. Nochmals klicken: normale Schrift (Strg+Umschalt+L). Beim Zeigen ausgeblendet") +
+        TB("note", "", "🔒 Notiz", "Notiz nur für Sie: markierte Zeilen werden grau-gelb und sind beim Projizieren, in Folien, im Beamer-Fenster und beim Ausgeben unsichtbar. Nochmals klicken macht wieder normalen Text") +
+        '<span class="lk-split">' + TB("sp", "", "▮ Abdecken", "Markierte Wörter abdecken wie mit einem schwarzen Balken: Sie sehen sie, die Klasse beim Zeigen nicht; Klick auf den Balken deckt auf. Schreibmarke in einem Balken: Abdeckung entfernen") + POP("spm", "", "Weitere: alle wieder abdecken", TB("spall", "", "Alle wieder abdecken", "Alle aufgedeckten Balken dieser Seite wieder schliessen, z. B. für die nächste Klasse")) + "</span>") +
+      '</div><div class="rpan" data-lkrp="ein"' + (LK.rt === "ein" ? "" : " hidden") + '>' +
+      LG("Material", '<label class="lk-tb" title="Bild einfügen">🖼 Bild<input type="file" id="lk-img" accept="image/*" multiple hidden></label>' + POP("tab", "▦ Tabelle", "Einfache Tabelle", tabPop) + POP("box", "▭ Kasten", "Farbiger Kasten, z. B. für einen Auftrag", boxPop)) +
+      LG("Aufgaben", POP("check", "☑ Checkliste", "Checkliste zum Abhaken während des Unterrichts", checkPop) + POP("emo", "💡 Symbol", "Symbol einfügen", '<div class="lk-emo">' + LK_EMO.map((x) => '<button type="button" class="lk-sw lk-em" data-lkcmd="emo" data-arg="' + x[0] + '" title="' + x[1] + '">' + x[0] + "</button>").join("") + "</div>") + TB("dot", "", "·", "Mittelpunkt einfügen, z. B. «L6 · Die Prozesse»")) +
+      LG("Linien (für Folien)", TB("hr", "", "<b style=\"color:var(--accent)\">━━</b> Abschnitt", "Abschnittslinie: beim Projizieren beginnt hier eine neue Folie (wird nicht gedruckt)") + TB("hr", "lk-step", "<span style=\"color:var(--muted);letter-spacing:-1px\">┅┅</span> Schritt", "Schrittlinie: beim Projizieren erscheint der Teil darunter erst beim Weiterschalten (wird nicht gedruckt)") + TB("hr", "lk-vis", "<span style=\"opacity:.7\">—</span> Visual", "Visual Line: kurze Linie in der Mitte, um die Seite zu gliedern (wird gedruckt)")) +
+      "</div></div>" +
       '<div class="lk-page" id="lk-page" contenteditable="true" data-ph="Schreiben Sie hier die Seite für diese Lektion: Ablauf für die Klasse, Aufträge, Bilder, Links zu Dokumenten …"></div>';
     const pg = $("#lk-page"); pg.innerHTML = lkSanitize((LK.page || {}).html || ""); lkWrapStray(pg);
     lkTabScale(); if (window.ResizeObserver) { let rt = 0; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(lkTabScale); }).observe(pg); } pg.querySelectorAll(".lk-box").forEach((bx) => lkWrapStray(bx)); lkBlank();
@@ -14203,7 +14343,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     p.style.position = p.style.left = p.style.right = p.style.top = p.style.maxWidth = "";
     const W = document.documentElement.clientWidth || innerWidth;
     if (W < 700 || b.closest(".lk-tbar")) {
-      if (W >= 700) { const r0 = p.getBoundingClientRect(); if (r0.left >= 8 && r0.right <= W - 8) return; }
+      if (W >= 700 && !b.closest(".lk-rbn")) { const r0 = p.getBoundingClientRect(); if (r0.left >= 8 && r0.right <= W - 8) return; }
       const br = b.getBoundingClientRect();
       p.style.position = "fixed"; p.style.right = "auto"; p.style.maxWidth = (W - 16) + "px";
       p.style.top = Math.round(br.bottom + 4) + "px";
@@ -14302,6 +14442,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (b.id === "lk-print") { lkPrint(); return; }
     if (b.id === "lk-out") { lkOutput(); return; }
     if (b.dataset.lkopen) { const f = lkAllDocs()[b.dataset.lkopen]; if (f) openViewer(f); return; }
+    if (b.dataset.lkrt) { LK.rt = b.dataset.lkrt; const rb = b.closest(".lk-rbn"); lkPopsClose(); rb.querySelectorAll("[data-lkrt]").forEach((t) => t.classList.toggle("on", t === b)); rb.querySelectorAll("[data-lkrp]").forEach((p) => { p.hidden = p.dataset.lkrp !== LK.rt; }); return; }
     if (b.dataset.lkpop) { const p = b.parentNode.querySelector(".lk-pop"); lkPopsClose(p); p.hidden = !p.hidden; if (!p.hidden) lkPopFit(p, b); return; }
     const pg = $("#lk-page");
     if (b.dataset.lkins && pg) { const f = lkAllDocs()[b.dataset.lkins]; if (!f) return; if (!pg.contains(getSelection().anchorNode)) pg.focus(); document.execCommand("insertHTML", false, '<a class="lk-doc" data-doc="' + esc(f.id) + '" contenteditable="false">📄 ' + esc(f.name) + "</a>&nbsp;"); lkSave(); return; }
@@ -14432,21 +14573,27 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // Höhe der Kopfzeile für die klebende Spaltenüberschrift
   try { new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", $("#hdr").offsetHeight + "px")).observe($("#hdr")); } catch (e) {}
   // Grösse der Kopfzeile in Stufen (− / +), auf diesem Gerät gemerkt
-  (function hdrSize() {
-    const ST = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
-    let i = 1; try { const v = localStorage.getItem("zeitplan-hdrsize2"); if (v != null && ST[+v] != null) i = +v; } catch (e) {}
-    const set = (n) => {
-      i = Math.max(0, Math.min(ST.length - 1, n));
-      document.documentElement.style.setProperty("--hs", String(ST[i]));
-      $("#hdrMinus").disabled = i === 0; $("#hdrPlus").disabled = i === ST.length - 1;
-      try { localStorage.setItem("zeitplan-hdrsize2", String(i)); } catch (e) {}
+  // Kopfzeile in einer festen Grösse (10.12.2026); selten Gebrauchtes im Menü «⋯» (am Handy auch die Erinnerungen)
+  (function hdrMenu() {
+    document.documentElement.style.setProperty("--hs", "1");
+    const close = () => { const m = $("#hdrmenu"); if (m) m.remove(); };
+    const open = (btn, withTd) => {
+      if ($("#hdrmenu")) { close(); return; }
+      const td = $("#tdBtn"), items = [];
+      if (withTd && td && !td.hidden) items.push(["td", "🔔", "Erinnerungen aufs Handy"]);
+      items.push(["save", "💾", "Speicherpunkte und Sicherungen"], ["code", "‹›", "Code der Seite"]);
+      const m = document.createElement("div"); m.className = "cmenu hdrmenu"; m.id = "hdrmenu"; m.setAttribute("role", "menu");
+      m.innerHTML = items.map(([k, ic, l]) => '<button type="button" role="menuitem" data-hm="' + k + '"><span class="hm-ic">' + ic + "</span>" + l + "</button>").join("");
+      document.body.appendChild(m);
+      const br = btn.getBoundingClientRect();
+      m.style.top = br.bottom + 6 + "px"; m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, br.right - m.offsetWidth)) + "px";
+      const TGT = { td: "#tdBtn", save: "#saveBtn", code: "#codeBtn" };
+      m.addEventListener("click", (e) => { const b = e.target.closest("[data-hm]"); if (!b) return; close(); $(TGT[b.dataset.hm]).click(); });
     };
-    $("#hdrMinus").onclick = () => set(i - 1); $("#hdrPlus").onclick = () => set(i + 1); set(i);
-    // Handy: ⋯ klappt die übrigen Knöpfe auf
-    const R = document.documentElement, more = $("#hdrMore");
-    const openMore = (on) => { R.classList.toggle("hdr-open", on); more.setAttribute("aria-expanded", String(on)); };
-    more.onclick = (e) => { e.stopPropagation(); openMore(!R.classList.contains("hdr-open")); };
-    document.addEventListener("click", (e) => { if (R.classList.contains("hdr-open") && !e.target.closest("#hdrTools #hdrMinus, #hdrTools #hdrPlus")) openMore(false); });
+    $("#hdrMenu").onclick = (e) => { e.stopPropagation(); open(e.currentTarget, false); };
+    $("#hdrMore").onclick = (e) => { e.stopPropagation(); open(e.currentTarget, true); };
+    document.addEventListener("click", (e) => { if (!e.target.closest("#hdrmenu")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   })();
   // Handy: Seite in Computerbreite zeigen und auf den Bildschirm einpassen; Zwei-Finger-Geste vergrössert
   (function fitMode() {
