@@ -608,7 +608,6 @@ nav.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { backgr
 .status.warn { color: var(--danger); }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
-@media (max-width: 0px) and (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { order: -1; } }
 
 /* Tagesliste */
 .list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -728,7 +727,6 @@ html.phone .k-vbar { flex-wrap: wrap; gap: 8px; }
 .lk-plantext th.pab-ph::after { content: "§"; }
 .lk-plantext .psec { position: relative; border-radius: 6px; padding: 2px 4px; scroll-margin-top: 8px; }
 .lk-plantext .psec h4 { margin: 6px 0 3px; font-size: 0.95rem; color: var(--accent); border-bottom: 1px solid var(--line); padding-right: 9em; }
-.lk-plantext .psec > .lk-psect { position: absolute; top: 2px; right: 2px; }
 .lk-plantext .psec.flash { animation: lkflash 1.6s ease-out; }
 @keyframes lkflash { from { background: #fff3b0; } to { background: transparent; } }
 .lk-plantext .psec-ref { color: var(--muted); font-size: 0.85rem; }
@@ -969,7 +967,6 @@ html.lk-presenting .lk-page > .pr-on:not(hr) { box-shadow: -14px 0 0 -10px var(-
 body:has(.lk-inkov) #zl-badge, body:has(.lk-cropov) #zl-badge, html.lk-pen #zl-badge { display: none !important; }
 .ink-off > .lk-iopen { display: block; }
 .lk-inkbar .lk-sw.ink { border-radius: 999px; }
-.lk-isz { display: inline-flex; gap: 4px; align-items: center; font-size: 0.85rem; color: var(--muted); }
 .lk-inkov { position: fixed; inset: 0; z-index: 2000; background: #2b2f36; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
 .lk-inkov > .lk-inkbar { grid-row: 1 / 3; grid-column: 1; border-right: 1px solid var(--line); }
 .lk-inkov > .lk-stage, .lk-inkov > .lk-ihint { grid-column: 2; }
@@ -1372,22 +1369,6 @@ details.hint[open] > summary { color: var(--accent); background: var(--accent-so
 details.hint > .help { margin-top: 6px; }
 kbd { font-family: inherit; font-size: 0.75rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--surface); }
 
-@media (max-width: 0px) and (max-width: 760px) {
-  .slots { display: contents; }
-  .slots > .cell { width: auto !important; }
-  .head { display: none; }
-  .row { grid-template-columns: 1fr; }
-  .row > * + * { border-left: 0; }
-  .daytitle { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px 2px; }
-  .daytitle > div { padding: 0; }
-  .day.we .daytitle { background: var(--weekend); }
-  .day.we .cell-date, .day.we .cell-day { background: none; }
-  .day.is-today .cell-date { box-shadow: none; }
-  .day.is-today .cell-day::after { display: inline; margin-left: 6px; }
-  .cell-date .kw { display: inline; margin-left: 6px; }
-  .cell { align-items: flex-start; }
-  .slot-label { display: block; flex: 0 0 82px; padding: 7px 0 0 8px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-}
 @media (min-width: 0px) {
   .daytitle { display: contents; } .daytitle > .cell-day { border-left: 1px solid var(--line); }
   .slots { grid-column: span 3; display: flex; min-width: 0; }
@@ -1403,7 +1384,6 @@ kbd { font-family: inherit; font-size: 0.75rem; border: 1px solid var(--line); b
 
 /* Seitenspalte */
 .side { display: grid; gap: 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr) + 8px); }
-@media (max-width: 0px) and (max-width: 1000px) { .side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .notes-head { display: flex; justify-content: space-between; align-items: center; }
 .notes-head h2 { font-family: var(--font-display); font-size: 1rem; margin: 0; }
 .notes { display: grid; gap: 8px; }
@@ -1436,15 +1416,12 @@ kbd { font-family: inherit; font-size: 0.75rem; border: 1px solid var(--line); b
 .ed:hover { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
 .ed:focus { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
 .ed:empty::before, .rtfield:empty::before { content: attr(data-ph); color: var(--muted); opacity: 0.7; }
-.jp-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; margin-bottom: 12px; color: var(--muted); }
 .jp-scroll { overflow-x: auto; padding-bottom: 4px; }
 .jp-layout { grid-template-columns: minmax(0, 1fr) 220px; }
 .jp-layout.no-notes { grid-template-columns: minmax(0, 1fr) !important; }
 .jp-layout.no-notes > aside.side { display: none; }
 .notes-head .notes-fold { margin-left: 4px; padding: 2px 8px; }
-@media (max-width: 0px) and (max-width: 1000px) { .jp-layout { grid-template-columns: minmax(0, 1fr); } }
 .jp-grid { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 8px; align-items: start; }
-@media (max-width: 0px) and (max-width: 760px) { .jp-grid { grid-template-columns: minmax(0, 1fr); } }
 .jp-other { border-style: dashed; }
 .sub-car { display: inline-block; width: 14px; margin-right: 2px; color: var(--muted); cursor: pointer; font-size: 0.8rem; text-align: center; border-radius: 3px; }
 .sub-car:hover { color: var(--accent); background: var(--accent-soft); }
@@ -1479,9 +1456,6 @@ kbd { font-family: inherit; font-size: 0.75rem; border: 1px solid var(--line); b
 .jp-head .sub { color: var(--muted); font-size: 0.78rem; }
 .jp-head .sum { font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--jp-meta); font-weight: 600; white-space: nowrap; }
 .jp-items { display: grid; grid-template-columns: minmax(0, 1fr); padding: 6px; gap: 4px; }
-.jp-multi { margin: 6px 8px 2px; padding-top: 6px; border-top: 1px dashed var(--line); }
-.jp-multi .lbl { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px 2px; }
-.jp-multi .jp-items { padding: 0; }
 .jp-item.dragging { opacity: 0.4; }
 .jp-item.drop-before { box-shadow: inset 0 3px 0 var(--accent); }
 .jp-item.drop-after { box-shadow: inset 0 -3px 0 var(--accent); }
@@ -1555,8 +1529,6 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 .jp-stack { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .jp-grid.eqh .jp-col { align-self: start; }
 .jp-rt { display: inline-flex; align-items: center; gap: 4px; justify-self: end; }
-.jp-car { cursor: pointer; color: var(--muted); padding: 0 3px; border-radius: 4px; font-size: 0.85rem; }
-.jp-car:hover { background: var(--accent-soft); color: var(--accent); }
 .jp-eye { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 1px; font-size: 0.72rem !important; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.8rem; cursor: pointer; vertical-align: middle; }
 .jp-eye:hover { border-color: var(--danger); color: var(--danger); }
 .jp-parked .jp-eye:hover { border-color: var(--accent); color: var(--accent); }
@@ -1565,9 +1537,7 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 
 /* Unterricht: Reihen */
 .r-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; align-items: start; }
-@media (max-width: 0px) and (max-width: 860px) { .r-layout { grid-template-columns: minmax(0, 1fr); } }
 .r-side { display: grid; gap: 8px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr) + 8px); max-height: calc(100vh - var(--hdr) - 24px); overflow: auto; }
-@media (max-width: 0px) and (max-width: 860px) { .r-side { position: static; max-height: none; } }
 .seg.r-years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 10px; }
 .seg.r-years button { padding: 4px 0; border-radius: 8px; }
 .r-list { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px; }
@@ -1620,7 +1590,6 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 /* Materialsammlung mit kleinem Notizteil: Dokumente in Spalten über die ganze Breite */
 .lesson.mat-slim .cell { display: none; }
 .lesson.mat-slim .ldocs { grid-column: 2 / -1; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 3px 8px; }
-.mat-slim-tog { justify-self: start; font-size: 0.78rem; margin-top: 2px; }
 .mat-fold-tog { justify-self: start; font-size: 0.78rem; margin-top: 2px; font-weight: 700; }
 .mat-foldsum { display: none; }
 /* offene Materialsammlung: Notiz und Dokumente nebeneinander, Breite ziehbar (gemerkt auf dem Gerät) */
@@ -1841,14 +1810,11 @@ table.tt-moving { opacity: 0.45; }
 .lk-figpop input.nf-cap { width: 100%; font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; background: var(--bg); color: var(--ink); }
 .lk-fpg.four { grid-template-columns: repeat(5, 1fr); }
 /* Lektion: Lektionsplanung links, Notizen rechts */
-.d-toggles .d-side { margin-left: 0; }
 .file-drop { outline: 2px dashed var(--accent) !important; outline-offset: 2px; background: color-mix(in srgb, var(--accent) 8%, transparent) !important; }
 .d-ur { margin-left: auto; display: inline-flex; gap: 4px; }
 .d-ur button { font: inherit; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .d-ur button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
 .d-ur button:disabled { opacity: 0.4; cursor: default; }
-.d-toggles .d-side::before { content: "◫ "; }
-.d-toggles .d-side[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .panel.wide.side { width: min(1760px, 100%); }
 @media (min-width: 900px) {
   .d-split.on { display: grid; grid-template-columns: minmax(0, calc(var(--dl, 55) * 1%)) 14px minmax(0, 1fr); align-items: start; }
@@ -1953,7 +1919,7 @@ table.tt-moving { opacity: 0.45; }
 .pm-help { margin: 6px 12px; font-size: 0.8rem; max-width: 300px; }
 .pm-act { display: flex; justify-content: flex-end; gap: 6px; padding: 4px 12px 0; }
 .d-cmtab:hover { opacity: 1; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-@media (max-width: 899px) { .d-toggles .d-side { display: none; } .d-split.on > .d-gut { display: none; } .d-split.on, .d-split.on > .d-sl, .d-split.on > .d-sr { display: grid; gap: 12px; } }
+@media (max-width: 899px) { .d-split.on > .d-gut { display: none; } .d-split.on, .d-split.on > .d-sl, .d-split.on > .d-sr { display: grid; gap: 12px; } }
 /* Lektionsplanung im Lektionsfenster: links eingeklappte Leiste (kurz zeigen beim Darüberfahren), Spalte links oder oben */
 .d-phead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .d-pbtns { display: flex; gap: 4px; } .d-pbtns .btn { padding: 2px 10px; font-size: 0.85rem; }
@@ -2096,7 +2062,6 @@ mark.hl-y { background: #fff1a6; } mark.hl-g { background: #d3f2c4; } mark.hl-b 
 .tlessons { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px 6px 0; }
 .tl { display: inline-flex; gap: 4px; align-items: baseline; max-width: 100%; border: 0; border-radius: 4px; padding: 1px 6px; font-size: 0.74rem; color: var(--ink); text-align: left; cursor: pointer; }
 .tl b { font-variant-numeric: tabular-nums; }
-.tl .tl-u { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .tl.skip { text-decoration: line-through; opacity: 0.6; }
 .tl:hover { box-shadow: inset 0 0 0 1px var(--accent); }
 /* Ein- und Ausklappen */
@@ -2166,7 +2131,6 @@ mark.hl-y { background: #fff1a6; } mark.hl-g { background: #d3f2c4; } mark.hl-b 
 .ks-line .ks-title { flex: 1; min-width: 60px; margin-left: 0; }
 .ks-title { width: 100%; border: 1px solid transparent; border-radius: 5px; padding: 2px 5px; margin-left: -5px; background: none; font-weight: 700; color: var(--ink); }
 .ks-title:hover, .ks-title:focus { border-color: var(--line); background: var(--bg); }
-.ks-unit .ks-ph { margin-left: 0; }
 .ks-unit.hol { color: var(--accent); font-style: normal; font-weight: 700; }
 .ks-special { display: block; font-size: 0.7rem; font-weight: 700; color: var(--accent); }
 .ks-act { display: inline-flex; gap: 2px; justify-content: flex-end; }
@@ -2206,7 +2170,6 @@ mark.hl-y { background: #fff1a6; } mark.hl-g { background: #d3f2c4; } mark.hl-b 
 .ks-unit { text-align: left; border: 0; background: none; padding: 2px 0; color: var(--ink); min-width: 0; }
 button.ks-unit:hover b { color: var(--accent); text-decoration: underline; }
 .ks-unit.none { color: var(--muted); font-style: italic; }
-.ks-ph { display: block; font-size: 0.74rem; color: var(--muted); }
 .ks-note { border: 1px solid transparent; border-radius: 5px; padding: 3px 6px; background: none; min-width: 0; }
 /* Handy: Zeitplan der Klasse in zwei Zeilen statt sechs schmalen Spalten */
 @media (max-width: 700px) {
@@ -2216,8 +2179,6 @@ button.ks-unit:hover b { color: var(--accent); text-decoration: underline; }
   .ks-rt { max-width: 50%; }
 }
 .ks-note:hover, .ks-note:focus { border-color: var(--line); background: var(--bg); }
-.ks-skip { font-size: 0.8rem; color: var(--muted); display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
-@media (max-width: 0px) and (max-width: 760px) { .ks-row, .k-sched.no-kind .ks-row { grid-template-columns: 70px minmax(0, 1fr); } .ks-note, .ks-skip { grid-column: 1 / -1; } .ks-time { grid-column: 2; grid-row: 1; justify-self: end; } }
 .sec-tog.title { font-family: var(--font-display); font-size: 1.15rem; text-transform: none; letter-spacing: 0; color: var(--ink); gap: 8px; }
 .sec-tog.title .caret { border-left-width: 6px; border-right-width: 6px; border-top-width: 8px; }
 .sp-sem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: auto; }
@@ -2244,7 +2205,6 @@ aside.side { position: sticky; }
 .side-rz { position: absolute; left: -11px; top: 0; bottom: 0; width: 10px; cursor: col-resize; touch-action: none; z-index: 3; }
 .side-rz:hover, .side-rz.active { background: linear-gradient(to right, transparent 4px, var(--accent) 4px, var(--accent) 6px, transparent 6px); }
 body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-select: none; }
-@media (max-width: 0px) and (max-width: 1000px) { .side-rz { display: none; } .layout { grid-template-columns: minmax(0, 1fr) !important; } aside.side { position: static; grid-template-columns: minmax(0, 1fr); } }
 .btn.toggle[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
 .prio-legend { display: inline-flex; align-items: center; gap: 4px 6px; font-size: 0.78rem; color: var(--muted); }
 .prio-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-left: 4px; }
@@ -2258,7 +2218,7 @@ body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-sel
 .jp-grid.show-prio .jp-item.prio-wenig { border-left-color: var(--p-wenig); }
 .jp-grid.show-prio .jp-item.prio-offen { border-left-color: var(--p-offen); }
 .jp-grid.show-prio .jp-item.prio-keine { border-left-color: var(--p-keine); }
-.sq.pc-essentiell, .lg-sw.pc-essentiell { background: var(--p-ess); } .sq.pc-wichtig, .lg-sw.pc-wichtig { background: var(--p-wich); } .sq.pc-wenig, .lg-sw.pc-wenig { background: var(--p-wenig); } .sq.pc-offen, .lg-sw.pc-offen { background: var(--p-offen); } .sq.pc-keine, .lg-sw.pc-keine { background: var(--p-keine); }
+.sq.pc-essentiell { background: var(--p-ess); } .sq.pc-wichtig { background: var(--p-wich); } .sq.pc-wenig { background: var(--p-wenig); } .sq.pc-offen { background: var(--p-offen); } .sq.pc-keine { background: var(--p-keine); }
 .cmenu .sq[class*="pc-"] { width: 5px; height: 18px; border: 0; border-radius: 3px; margin: 0 5px 0 5px; }
 .cmenu .pf-n { color: var(--muted); font-size: 0.8rem; font-weight: 400; font-variant-numeric: tabular-nums; margin-left: auto; padding-left: 14px; }
 .cmenu .pf-n + .pf-ck { margin-left: 0; width: 22px; text-align: right; }
@@ -2275,7 +2235,6 @@ body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-sel
 .jp-items.jp-parked .jp-item:hover { opacity: 1; }
 .jp-items[data-zone="act"]:empty { min-height: 26px; }
 .jp-items.drop-into { outline: 2px dashed var(--accent); outline-offset: -3px; border-radius: 6px; }
-.sq.sq-white { background: var(--surface); border: 1px solid var(--line); }
 .prio-sel { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .prio-sel { box-shadow: inset 4px 0 0 var(--p-keine); padding-left: 12px; }
 .prio-sel.pr-essentiell { box-shadow: inset 4px 0 0 var(--p-ess); } .prio-sel.pr-wichtig { box-shadow: inset 4px 0 0 var(--p-wich); } .prio-sel.pr-wenig { box-shadow: inset 4px 0 0 var(--p-wenig); } .prio-sel.pr-offen { box-shadow: inset 4px 0 0 var(--p-offen); }
@@ -2284,7 +2243,6 @@ body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-sel
 .chip.prio-chip[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; background-color: var(--surface); color: var(--ink); border-color: var(--line); }
 .chip.prio-chip.f-rost[aria-pressed="true"] { background: var(--c-rost); } .chip.prio-chip.f-gelb[aria-pressed="true"] { background: var(--c-gelb); } .chip.prio-chip.f-gruen[aria-pressed="true"] { background: var(--c-gruen); }
 .chip.prio-chip:not([aria-pressed="true"]) { background: var(--surface); }
-#jp-note .jp-note { margin-bottom: 4px; }
 /* Dokument-Ansicht */
 .vw-ov { z-index: 65; }
 .panel.viewer { width: min(1000px, 100%); max-height: 92vh; grid-template-rows: auto minmax(0, 1fr); padding: 14px; gap: 10px; }
@@ -2312,23 +2270,11 @@ body.p-rowdrag, body.p-rowdrag * { cursor: grabbing !important; user-select: non
 .pcell { min-height: 34px; padding: 6px 8px; outline: none; overflow-wrap: anywhere; }
 .pcell:focus { box-shadow: inset 0 0 0 2px var(--accent); background: var(--surface); }
 .ptools { display: flex; align-items: center; gap: 10px; } .ptools > .btn { white-space: nowrap; flex: none; }
-@media (max-width: 0px) and (max-width: 760px) { .lesson, .lessons-head { grid-template-columns: 110px minmax(0, 1fr); } .ldocs { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } .ldocs:empty { display: none; } .lessons-head span:last-child { display: none; } }
 .lesson:first-child { border-top: 0; }
 .lesson .lh { padding: 8px 10px; background: var(--bg); border-right: 1px solid var(--line); display: grid; align-content: start; gap: 2px; }
 .lesson .lh b { font-family: var(--font-display); font-size: 1rem; }
 .st { display: inline-block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
-.st-todo { background: color-mix(in srgb, var(--danger) 12%, transparent); color: color-mix(in srgb, var(--danger) 80%, var(--ink)); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-.st-done { background: color-mix(in srgb, #3a8f4a 12%, transparent); color: color-mix(in srgb, #2f7a3a 85%, var(--ink)); border: 1px solid color-mix(in srgb, #3a8f4a 30%, transparent); }
 .cmenu .ck { display: inline-block; width: 14px; color: var(--accent); font-weight: 700; }
-.jp-item.stat-done .t { opacity: 0.65; }
-.jp-item.stat-todo { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--danger) 55%, transparent); }
-.st-sq-todo { background: var(--danger); } .st-sq-done { background: #6bbf7a; } .st-sq-progress { background: var(--accent); } .st-sq-none { background: var(--surface); border: 1px solid var(--line); }
-.st-sel.st-progress { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: color-mix(in srgb, var(--accent) 70%, var(--ink)); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.st-sel.st-none { background: var(--surface); color: var(--muted); font-weight: 500; }
-.st-sel { font: inherit; font-size: 0.82rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-right: 6px; }
-.st-sel { font-weight: 600; color: var(--muted); }
-.st-sel.st-todo { background: color-mix(in srgb, var(--danger) 8%, var(--surface)); color: color-mix(in srgb, var(--danger) 75%, var(--ink)); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
-.st-sel.st-done { background: color-mix(in srgb, #3a8f4a 8%, var(--surface)); color: color-mix(in srgb, #2f7a3a 80%, var(--ink)); border-color: color-mix(in srgb, #3a8f4a 25%, transparent); }
 .ln-row .lh .ln-name { width: 100%; border: 1px solid transparent; border-radius: 4px; background: none; font: inherit; font-size: 0.8rem; color: var(--muted); padding: 1px 3px; margin-left: -3px; }
 .ln-row .lh .ln-name:hover, .ln-row .lh .ln-name:focus { border-color: var(--line); background: var(--surface); color: var(--ink); }
 .ln-rm { margin-left: auto; border: 0; background: none; color: var(--danger); cursor: pointer; font-size: 0.95rem; padding: 0 4px; }
@@ -2443,7 +2389,6 @@ html.phone .r-lf { grid-template-columns: 1fr; } html.phone .r-lf > .lbl { width
 .lesson.mat-row .lh, .lesson.mat-row > .lh { background: color-mix(in srgb, var(--c-blau) 55%, var(--surface)) !important; }
 .mat-link .x { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 0 4px; }
 .mat-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; font-size: 0.82rem; }
-.mat-pick { margin-top: 4px; font-size: 0.8rem; }
 .ln-add { display: flex; gap: 6px; flex-wrap: wrap; }
 .sub-link { cursor: pointer; color: var(--accent); }
 .sub-link:hover { text-decoration: underline; }
@@ -2452,7 +2397,6 @@ html.phone .r-lf { grid-template-columns: 1fr; } html.phone .r-lf > .lbl { width
 /* Übersichtsseite der Reihe: freie Fläche links neben der Reihe */
 .rf-hrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .rf-hrow > .v-inr-tog { flex-basis: auto; }
-.ueb-new { padding-top: 1px; padding-bottom: 1px; font-size: 0.85rem; }
 .r-meta > .ueb { margin-left: auto; display: inline-flex; align-items: center; }
 .ueb-open { padding-top: 2px; padding-bottom: 2px; font-weight: 400; color: var(--muted); }
 .ueb-open.has { font-weight: 700; color: var(--accent); }
@@ -2619,7 +2563,6 @@ textarea.ln-name { display: block; resize: none; hyphens: auto; overflow: hidden
 .lesson.ms-head.ms-slim .doc { padding-top: 0; padding-bottom: 0; }
 .lesson.ms-first { border-top: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .lesson.ms-slim + .lesson.ms-first { border-top: 1px solid var(--line); }
-.lesson.ms-l .ro-txt { padding: 6px 10px; color: color-mix(in srgb, var(--ink) 85%, transparent); }
 .lesson.ms-l .ph.ro { font-size: 0.78rem; color: var(--muted); }
 .ms-up { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); cursor: pointer; border-radius: 3px; }
 .ms-up:hover { background: var(--accent-soft); }
@@ -2628,13 +2571,8 @@ textarea.ln-name { display: block; resize: none; hyphens: auto; overflow: hidden
 .sub-car-r { margin-left: 4px; width: auto; padding: 0 3px; }
 .lesson.ms-moved .lh { background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
 .ms-from { display: block; font-size: 0.72rem; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
-.ms-ovtag { display: inline-flex; align-items: center; gap: 2px; margin-top: 3px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
 .ms-reset { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 0.85rem; padding: 0 3px; text-transform: none; }
-.cv-note { margin-top: 4px; font-size: 0.75rem; color: color-mix(in srgb, var(--danger) 70%, var(--ink)); display: flex; flex-direction: column; gap: 2px; }
-.cv-note button { font: inherit; font-size: 0.75rem; border: 1px solid var(--line); background: var(--surface); border-radius: 5px; padding: 1px 6px; cursor: pointer; text-align: left; }
-.lesson.ms-ov .lh { box-shadow: inset 3px 0 0 var(--accent); }
 .ms-mark { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
-.ms-of { color: color-mix(in srgb, var(--accent) 70%, var(--ink)) !important; }
 .lesson.m-drop-before { box-shadow: inset 0 3px 0 var(--accent); }
 .ln-add.l-drop-after { box-shadow: inset 0 -3px 0 var(--accent); }
 .ms-matadd { margin-left: 10px; font-size: 0.8rem; }
@@ -2672,7 +2610,6 @@ textarea.ln-name { display: block; resize: none; hyphens: auto; overflow: hidden
 .jp-grp:first-child { margin-top: 0; }
 .jp-grp::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .jp-grp i { font-style: normal; font-weight: 600; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
-.jp-grp-fertig span { color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
 .jp-grid:not(.show-prio) .jp-item .bar-mini i { background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
 .rf-folder .tag { background: color-mix(in srgb, var(--c-gelb) 80%, var(--surface)); }
 .rf-folder .rf-path { display: block; font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
@@ -3061,7 +2998,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
   const FARBEN = [["", "Keine Farbe"], ["gelb","Erledigt"], ["gruen","Offen"], ["rost","Wichtig"], ["apricot","Apricot"], ["blau","Blau"], ["rosa","Rosa"], ["lila","Lila"], ["grau","Grau"]];
   const SLOTS = [["morgen","Morgen"],["nachmittag","Nachmittag"],["abend","Abend"],["notiz","Notizen"]];
-  const ICON_EXP = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
 
   const $ = (s) => document.querySelector(s);
   const pad = (n) => String(n).padStart(2, "0");
@@ -4683,7 +4619,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (onPick) onPick(b.dataset.color);
     }));
   }
-  const pickedColor = (root, name) => root.querySelector('.swatches[data-for="' + name + '"] .sw[aria-pressed="true"]')?.dataset.color || "";
 
   let onClose = null;
   // zweite Ebene über einem offenen Fenster (z. B. über dem Lektionsfenster), ohne dieses zu schliessen
@@ -4731,21 +4666,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   const DL_EXT = ["docx", "xlsx", "pptx", "zip", "epub"]; // werden verpackt gespeichert und zum Öffnen heruntergeladen
   function blobToB64(blob) {
     return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(blob); });
-  }
-  async function openPacked(f, msgEl) {
-    const msg = msgEl || { set className(v) { this._w = /warn/.test(v); }, set textContent(t) { uStatus(t, this._w); } };
-    if (!state.downloads) { if (msg) { msg.className = "msg warn"; msg.textContent = "Öffnen ist in dieser Ansicht nicht möglich."; } return; }
-    try {
-      if (msg) { msg.className = "msg"; msg.textContent = "Bereitet „" + f.name + "“ vor …"; }
-      const b64 = await (await fetch("/_blob/" + f.id)).text();
-      const bin = atob(b64.trim()), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      await state.downloads.save({ filename: f.name, data: new Blob([bytes]) });
-      if (msg) msg.textContent = "„" + f.name + "“ wurde gespeichert. Öffnen Sie es aus Ihrem Download-Ordner.";
-    } catch (err) {
-      console.error(err);
-      if (msg) { msg.className = "msg" + (err && err.code === "declined" ? "" : " warn"); msg.textContent = err && err.code === "declined" ? "Nicht gespeichert." : "„" + f.name + "“ konnte nicht geöffnet werden."; }
-    }
   }
   // Lektionsplanung (nur im grossen Feld der Lektionen): Lernziele und eine Tabelle wann / was / wie
   // Ablauf kurz (18.11.2026): Sozialform usw. schreibt Katharina direkt in «Wie»; was sonst dazugehört, steht im Feld «Notizen zum Ablauf» unter der Tabelle (p.note)
@@ -4823,12 +4743,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       (j < p.cols.length - 1 ? '<span class="crz" data-crz="' + j + '" title="Ziehen, um die Spalte breiter oder schmaler zu machen"></span>' : "") + "</th>").join("") + (PAB ? '<th class="pab-h" title="Abschnitte aus den Notizen, die zu dieser Phase gehören (Farbpunkt: Klick springt hin). Text in den Notizen markieren und «§ Als Abschnitt» wählen, dann hier mit + zuordnen">§</th>' : "") + '<th class="rm"></th></tr></thead><tbody>' +
       p.rows.map((row, ri) => "<tr" + (PAB ? ' style="--pc:' + rowCol(ri) + '"' : "") + ">" + p.cols.map((c, j) => '<td><div class="rich pcell" contenteditable="true" data-pr="' + ri + '" data-pj="' + j + '" aria-label="' + esc(c) + '">' + sanitize(row[j] || "") + "</div></td>").join("") + abCell(p, ri) +
         '<td class="rm">' + (PAB || !SEC_ON ? pclCell(p, ri) : '<button type="button" class="psec" data-psec="' + ri + '" title="Abschnitt in den Notizen zu dieser Zeile: hinspringen bzw. anlegen" aria-label="Abschnitt in den Notizen">§</button>') + '<span class="pgrip" data-pgrip="' + ri + '" title="Ziehen: Zeile nach oben oder unten verschieben. Rechtsklick: Zeile einfügen, löschen …" aria-label="Zeile verschieben">⠿</span></td></tr>').join("") + "</tbody>";
-  }
-  function planHtml(p) {
-    ensurePlan(p);
-    return '<div class="field"><span class="lbl">Lernziele</span><div class="rich rtfield" contenteditable="true" role="textbox" aria-multiline="true" id="p-ziele" data-ph="Die Lernenden können …">' + sanitize(p.ziele || "") + "</div></div>" +
-      '<div class="field"><span class="lbl">Lektionsplanung</span><div class="ptable-wrap"><table class="ptable' + (p.wman ? " wman" : "") + '" id="p-table">' + planTableInner(p) + "</table></div>" +
-      '<div class="ptools"><button class="btn ghost" type="button" id="p-addrow">+ Zeile</button><span class="msg">Spaltentitel lassen sich anklicken und umbenennen. Die Trennlinie zwischen zwei Titeln ziehen, um die Breite zu ändern. Zeilen am Griff ⠿ rechts nach oben oder unten ziehen, Rechtsklick auf den Griff: Zeile einfügen oder löschen. Rechtsklick auf eine Zelle (Tablet: lange drücken auf den Titel): Spalten und Zeilen verschieben, einfügen, löschen.</span></div></div>';
   }
   function bindPlan(root, p, changed) {
     const tbl = $("#p-table");
@@ -5230,7 +5144,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   const extOf = (f) => (String(f.name || "").split(".").pop() || "").toLowerCase();
   let viewerDirty = false;
   function closeViewer(force) {
-    window.__vctx = null;
     if (viewerDirty && !force) { const bar = $("#vw-ask"); if (bar) { bar.hidden = false; return; } }
     viewerDirty = false;
     const r = document.getElementById("viewerRoot"); if (r) r.innerHTML = "";
@@ -5895,11 +5808,9 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   }
   // ----- Datei holen und speichern (dieselbe Datei: im Ordner bzw. in der App) -----
   const WD_CACHE = {};
-  // Welche Datei wird bearbeitet? Normalerweise die verknüpfte Datei im Ordner; in einer Unterreihe der Masterreihe deren eigene Kopie (wie «In Word öffnen»)
+  // Welche Datei wird bearbeitet? Immer die verknüpfte Datei im Ordner (auch bei Unterreihen in der Masterreihe)
   function wdTarget(f) {
-    const cx = window.__vctx && window.__vctx.orig && window.__vctx.orig.id === f.id ? window.__vctx : null;
     const base = typeof zlFolder === "function" ? zlFolder() : "";
-    if (cx) return { path: (cx.view && cx.view.path) || "", folder: base ? base.replace(/\\+$/, "") + "\\" + cx.sub : "", name: cx.prefix + f.name, link: (p) => { cx.view.path = p; cx.onCopied(p); } };
     return { path: f.path || "", folder: base, name: f.name, link: (p) => { f.path = p; try { linkFilePath(f.id, p); } catch (e) {} } };
   }
   const wdShort = (p) => { const r = (window.ZLOCAL && window.ZLOCAL.root) || ""; return (p.startsWith(r) ? p.slice(r.length + 1) : p).split("\\").filter(Boolean).slice(-4).join(" › "); };
@@ -6189,18 +6100,15 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (vw) vw.onclick = async () => {
       msg.className = "msg";
       try {
-        if (!window.__vctx && window.__vctxRid && U.reihen[U.sel] && U.reihen[U.sel].master) setCopyCtx(U.sel, window.__vctxRid, f);
-        const cx = window.__vctx && window.__vctx.orig && window.__vctx.orig.id === f.id ? window.__vctx : null;
-        const openPath = cx ? cx.view.path : f.path;
+        const openPath = f.path;
         if (openPath) { msg.textContent = "Öffnet …"; await window.ZLOCAL.open(openPath); }
         else {
           const base = zlFolder();
           if (!base) { msg.className = "msg warn"; msg.textContent = "Bitte zuerst oben bei der Reihe über 📁 ✎ den Ordner wählen."; return; }
-          const folder = cx ? base.replace(/\\+$/, "") + "\\" + cx.sub : base;
-          vw.disabled = true; msg.textContent = cx ? "Legt eine eigene Kopie " + cx.prefix + f.name + " im Ordner der Masterreihe ab …" : "Legt das Dokument im Ordner ab …";
-          bytes = bytes || await fileBytes(cx ? cx.orig : f);
-          const j = await window.ZLOCAL.place(folder, (cx ? cx.prefix : "") + f.name, new Blob([bytes]), true);
-          if (cx) { cx.view.path = j.path; cx.onCopied(j.path); } else { f.path = j.path; linkFilePath(f.id, j.path); }
+          vw.disabled = true; msg.textContent = "Legt das Dokument im Ordner ab …";
+          bytes = bytes || await fileBytes(f);
+          const j = await window.ZLOCAL.place(base, f.name, new Blob([bytes]), true);
+          f.path = j.path; linkFilePath(f.id, j.path);
         }
         msg.textContent = "In Word geöffnet. Dort ganz normal speichern (Strg+S) – die App zeigt beim nächsten Öffnen den neuen Stand.";
       } catch (err) { console.error(err); msg.className = "msg warn"; msg.textContent = "Das hat nicht geklappt: " + (err.message || err); }
@@ -6273,7 +6181,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // Lage der Lektionsplanung im Lektionsfenster: "left" = Spalte links (Standard am Computer), "rail" = links eingeklappt, "top" = oben (am Handy immer)
   const pTab = () => { try { const v = localStorage.getItem("zp-ptab2"); return v === "top" || v === "rail" ? v : "left"; } catch (e) { return "left"; } };
   const dSide = () => pTab() === "left";
-  const pFold = () => { try { return localStorage.getItem("zp-pfold") === "1"; } catch (e) { return false; } };
   const dWs = () => { try { return localStorage.getItem("zp-dws") !== "0"; } catch (e) { return true; } };
   const dWsW = () => { let v = 40; try { v = +localStorage.getItem("zp-dwsw") || 40; } catch (e) {} return Math.max(22, Math.min(65, v)); };
   const dCm = (has) => { try { const v = localStorage.getItem("zp-dcm"); return v == null ? !!has : v === "1"; } catch (e) { return !!has; } };
@@ -6826,7 +6733,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const openSet = window.__dopen;
       const secs = [["ziele", "Lernziele", '<div class="field"><span class="lbl">Lernziele</span><div class="rich rtfield" contenteditable="true" role="textbox" aria-multiline="true" id="p-ziele" data-ph="Die Lernenden können …">' + sanitize(opt.plan.ziele || "") + "</div></div>", filled(opt.plan.ziele)],
         ["kurz", "Kurzeintrag", textF, filled(richOf(x, 1))], ["farbe", "Farbe", colorF, !!x.color], ["docs", "Dokumente" + (x.files.length ? " (" + x.files.length + ")" : ""), docsF, x.files.length > 0]].concat(rfl.length ? [["rdocs", "Dokumente der Reihe (" + rfl.length + ")", rdocsF, true]] : []);
-      const side = dSide();
       // Arbeitsblatt rechts (Dokumente der Lektion und der Reihe), Spalte «Abschnitt», Kommentarecke
       const wsHas = [...x.files, ...rfl].length > 0 || !!(opt.rid && U.reihen[opt.rid]), wsOn = wsHas && dWs(), pt = wsOn && pTab() === "left" ? "top" : pTab(); // immer nur eines offen: Arbeitsblatt offen = Tabelle eingeklappt
       PAB = !SEC_ON ? null : { secs: () => { const nd = document.getElementById("d-notes"); if (nd && nd._secs) return nd._secs(); const t = document.createElement("template"); t.innerHTML = x.notesHtml || ""; return [...t.content.children].filter((d) => d.classList.contains("nsec") && d.getAttribute("data-id")).map((d) => ({ id: d.getAttribute("data-id"), t: d.textContent.trim() })); },
@@ -7491,42 +7397,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       d.scrollIntoView({ block: "center", behavior: "smooth" }); d.classList.add("flash"); setTimeout(() => d.classList.remove("flash"), 1400);
       const nx = d.nextElementSibling; if (nx && !nx.classList.contains("nsec")) { ned.focus(); putCaret(nx); }
     };
-    const nsecMenu = (anchor, d) => {
-      const old = document.getElementById("nsecmenu"); if (old) { old.remove(); if (old._for === (d || anchor)) return; }
-      const ph = nopt.phases ? nopt.phases() : [];
-      const m = document.createElement("div"); m.className = "cmenu ffmenu nsecmenu"; m.id = "nsecmenu"; m.setAttribute("role", "menu"); m._for = d || anchor;
-      const at = d ? null : (caretTop() || (lastTop && lastTop.isConnected ? lastTop : null));
-      const cur = d ? (d.querySelector(".nsec-t") || d).textContent.trim() : "";
-      m.innerHTML = (d ? '<div class="cm-title">Abschnitt</div><button type="button" role="menuitem" data-sm="fold">' + (d.dataset.c === "1" ? "▾ Aufklappen" : "▸ Zuklappen") + "</button><hr>" : '<div class="cm-title">Abschnitt einfügen</div>') +
-        (ph.length ? '<span class="help ndoc-mh">' + (d ? "Titel aus der Lektionsplanung" : "Aus der Lektionsplanung") + "</span>" + ph.map((q, i) => '<button type="button" role="menuitem" data-sp="' + i + '">' + esc(q.label) + "</button>").join("") + "<hr>" : "") +
-        '<div class="nsm-own"><input type="text" id="nsm-in" maxlength="120" placeholder="Eigener Titel, z. B. Aufgabe 1" value="' + esc(cur) + '" aria-label="Titel des Abschnitts"><button type="button" class="btn primary" data-sm="own">' + (d ? "OK" : "Einfügen") + "</button></div>" +
-        (d ? '<hr><button type="button" role="menuitem" data-sm="up">↑ Nach oben (mit Inhalt)</button><button type="button" role="menuitem" data-sm="down">↓ Nach unten (mit Inhalt)</button><button type="button" role="menuitem" class="cm-danger" data-sm="del">🗑 Trennstrich entfernen (Text bleibt)</button>' : "");
-      document.body.appendChild(m);
-      const r = anchor.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + "px"; m.style.top = Math.max(8, Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 4)) + "px";
-      const close = () => { m.remove(); document.removeEventListener("pointerdown", out, true); document.removeEventListener("keydown", key, true); };
-      const out = (e) => { if (!m.contains(e.target) && e.target !== anchor && !anchor.contains(e.target)) close(); };
-      const key = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } else if (e.key === "Enter" && e.target.id === "nsm-in") { e.preventDefault(); m.querySelector('[data-sm="own"]').click(); } };
-      document.addEventListener("pointerdown", out, true); document.addEventListener("keydown", key, true);
-      const setT = (t) => { HIST.brk = true; d.querySelector(".nsec-t").textContent = t; save(); };
-      // ein Abschnitt = Trennstrich bis zum nächsten Trennstrich
-      const span = (x) => { const a = [x]; let n = x.nextElementSibling; while (n && !n.classList.contains("nsec")) { a.push(n); if (n.classList.contains("nend")) break; n = n.nextElementSibling; } return a; };
-      m.addEventListener("click", (e) => {
-        const b = e.target.closest("button"); if (!b) return;
-        if (b.dataset.sp != null) { const q = ph[+b.dataset.sp]; close(); if (d) setT(q.label); else nsecInsert(q.label, !at, at); return; }
-        const k = b.dataset.sm; if (!k) return;
-        if (k === "own") { const v = m.querySelector("#nsm-in").value.replace(/\s+/g, " ").trim(); if (!v) { m.querySelector("#nsm-in").focus(); return; } close(); if (d) setT(v); else nsecInsert(v, !at, at); return; }
-        close(); HIST.brk = true;
-        if (k === "fold") { if (d.dataset.c === "1") delete d.dataset.c; else d.dataset.c = "1"; nsecDeco(ned); save(); return; }
-        if (k === "del") { if (!confirm("Trennstrich «" + cur + "» entfernen? Der Text darunter bleibt stehen.")) return; const ne = span(d).pop(); if (ne && ne.classList.contains("nend")) ne.remove(); d.remove(); nsecDeco(ned); save(); if (nopt.onSecs) nopt.onSecs(); return; }
-        if (k === "up" || k === "down") {
-          const mine = span(d);
-          if (k === "up") { let p = d.previousElementSibling; while (p && !p.classList.contains("nsec")) p = p.previousElementSibling; if (!p) return; mine.forEach((n) => p.before(n)); }
-          else { const nx = mine[mine.length - 1].nextElementSibling; if (!nx) return; const theirs = span(nx); const end = theirs[theirs.length - 1]; mine.slice().reverse().forEach((n) => end.after(n)); }
-          nsecDeco(ned); d.scrollIntoView({ block: "nearest" }); save();
-        }
-      });
-      setTimeout(() => { if (!ph.length || d) m.querySelector("#nsm-in").focus(); }, 0);
-    };
     $("#d-ntask").addEventListener("click", () => { const sel = $("#d-ncols"); sel.value = "t"; sel.dispatchEvent(new Event("change")); });
     // Aufteilung (Aufgabe | Notizen, Spalten) aufheben: Inhalt bleibt, links zuerst, dann rechts; leere Spalten fallen weg
     const ncUnwrap = (block) => {
@@ -8052,7 +7922,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const markSec = () => {
       const sl = getSelection();
       if (!sl.rangeCount || sl.isCollapsed || !ned.contains(sl.anchorNode) || !ned.contains(sl.focusNode)) { $("#d-nmsg").textContent = "Zuerst Text in den Notizen markieren, dann «§ Als Abschnitt»."; return null; }
-      const all = sl.toString().replace(/\s+/g, " ").trim();
       flatTop();
       const rg = sl.getRangeAt(0);
       const nodeAt = (c, o, end) => c === ned ? ned.childNodes[end ? Math.max(0, o - 1) : Math.min(o, ned.childNodes.length - 1)] : c;
@@ -8259,7 +8128,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   if (Math.min(innerWidth, screen.width || innerWidth) < 700) U.view = "reihen";
   const YEARS = [0, 1, 2, 3, 4, 5, 6];
   const YEAR_SHORT = ["LZG", "1. SJ", "2. SJ", "3. SJ", "4. SJ", "Anderes", "Einzellektionen"];
-  const DEFAULT_LABELS = ["LZG-Teil", "1. Schuljahr", "2. Schuljahr", "3. Schuljahr", "4. Schuljahr / Maturajahr", "Anderes oder mehrfach möglich", "Einzellektionen – noch nicht zugeordnet"];
   const LN_SUGGEST = ["Prüfung", "Abgabe", "Vortrag", "Dossier", "Kein Leistungsnachweis"];
   const uEl = document.querySelector("main"); // Unterricht und Klassen teilen sich den Reihen-Editor
   const uTimers = {}, dirtyU = new Set();
@@ -8291,15 +8159,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   const filled = (h) => !!(h && htmlToPlain(h).trim());
   const lastFilled = (r) => { for (let i = (r.lessons || []).length - 1; i >= 0; i--) if (filled(r.lessons[i])) return i + 1; return 0; };
   // Ohne Wichtigkeiten: Spalte in «In Arbeit», «Fertig geplant» und «Sammlungen» gliedern
-  function jpGroups(list, itemHtml) {
-    const g = { arbeit: [], fertig: [], samml: [] };
-    list.forEach((e) => { const r = e[1], n = lessonCount(r), pl = planned(r); (isSamml(r) && !n ? g.samml : n && pl >= n ? g.fertig : g.arbeit).push(e); });
-    return [["arbeit", "In Arbeit"], ["fertig", "Fertig geplant"], ["samml", "Sammlungen"]].filter(([k]) => g[k].length)
-      .map(([k, l]) => '<div class="jp-grp jp-grp-' + k + '"><span>' + l + "</span><i>" + g[k].length + "</i></div>" + g[k].map(itemHtml).join("")).join("");
-  }
   const lessonCount = (r) => (Number(r.lektionen) > 0 ? Math.min(60, Math.floor(Number(r.lektionen))) : lastFilled(r));
   const planned = (r) => { const n = lessonCount(r); let c = 0; for (let i = 0; i < n; i++) if (filled(r.lessons[i])) { const sp = Math.max(1, Number((r.spans || {})[i]) || 1); c += Math.min(sp, n - i); i += sp - 1; } return Math.min(c, n); };
-  const labelOf = (y) => (U.plan && U.plan.labels && U.plan.labels[y]) || DEFAULT_LABELS[y];
   const nextOrder = () => Object.values(U.reihen).reduce((m, r) => Math.max(m, (r.order ?? 0) + 1), 0);
   const edHtml = (attrs, html, ph) => '<div class="ed rich" contenteditable="true" role="textbox" aria-multiline="true" ' + attrs + ' data-ph="' + esc(ph || "") + '">' + sanitize(html || "") + "</div>";
   // Feld wie bei den Terminen: Klick wählt aus, Doppelklick schreibt
@@ -8356,16 +8217,14 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // Unterreihe so, wie sie in der Masterreihe erscheint (für Kopie und Druck) – immer die Unterreihe selbst
   function childEff(c) { return U.reihen[c.rid]; }
   // Dokumente einer Unterreihe werden auch in der Masterreihe direkt bearbeitet (keine eigene Kopie mehr)
-  function setCopyCtx() { window.__vctx = null; }
   function openChildLessonDetail(rid, i) {
     const mid = U.sel, mr = U.reihen[mid], ch = U.reihen[rid]; if (!mr || !ch) return;
     const c = (mr.children || []).find((q) => q.rid === rid); if (!c) return;
     const x = chLessonX(c, i), L = chLetterOf(mr, rid), s = Number((ch.spans || {})[i]) || 1;
     dirtyU.add(mid);
-    window.__vctxRid = rid;
     openDetailBox({ editDocs: true, rid: mid, title: mr.title || "Masterreihe", sub: L + "·" + lessonLabel(i, s) + " · aus «" + (ch.title || "Unterreihe") + "» – Änderungen gelten auch in der Unterreihe", x, textLabel: "Kurzeintrag in der Tabelle", plan: x.plan, reiheFiles: [...(mr.mainFiles || []), ...(ch.mainFiles || [])],
       changed: () => { putChOv(mid, rid, i, x, 900); },
-      onClose: () => { window.__vctx = null; window.__vctxRid = null; uFlush("r:" + rid); uFlush("r:" + mid); renderU(); } });
+      onClose: () => { uFlush("r:" + rid); uFlush("r:" + mid); renderU(); } });
   }
   const chLetterOf = (r, rid) => { const n = chOrdered(r).findIndex((c) => c.rid === rid); return n < 0 ? "" : CH_LET(n); };
   const CH_LET = (n) => String.fromCharCode(65 + (n % 26));
@@ -8411,8 +8270,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // Wichtigkeit einer Reihe (Anzeige im Jahresplan, per Rechtsklick änderbar)
   const PRIOS = [["essentiell", "Essentiell", "rost"], ["wichtig", "Wichtig", "gelb"], ["wenig", "Nicht wichtig", "gruen"], ["offen", "Unentschieden", "blau"], ["keine", "Ohne Angabe", ""]];
   const prioOf = (r) => r.prio || "essentiell";
-  const STATI = [["none", "Kein Status"], ["todo", "To do"], ["progress", "In progress"], ["done", "Done"]];
-  const statusOf = (r) => r.status || "progress";
   // Sammlung: ausdrücklich 0 Lektionen oder Materialsammlungs-Einträge
   const isSamml = (r) => (r.lnItems || []).some((m) => m && m.mat) || ((r.lektionen === 0 || r.lektionen === "0") && lessonCount(r) === 0);
   const stVisible = (r) => (UP.kind === "samml" ? isSamml(r) : UP.kind === "lekt" ? isLekt(r) : true) && (UP.lit === "nur" ? !!r.lit : UP.lit === "ohne" ? !r.lit : true);
@@ -8449,7 +8306,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     closeMenu();
     const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.setAttribute("role", "menu");
     const draw = () => {
-      const hide = UP.stHide || {};
       m.innerHTML = '<div class="cm-title">Reihen</div>' + [["", "Alle"], ["samml", "Nur Sammlungen"], ["lekt", "Nur Lektionsreihen"]].map(([v, l]) => '<button type="button" role="menuitemradio" aria-checked="' + ((UP.kind || "") === v) + '" data-stk="' + v + '"><span class="ck">' + ((UP.kind || "") === v ? "●" : "") + "</span>" + l + "</button>").join("") +
         '<div class="cm-sep"></div><div class="cm-title">Lit</div>' + [["", "Alle"], ["nur", "Nur Lit"], ["ohne", "Ohne Lit"]].map(([v, l]) => '<button type="button" role="menuitemradio" aria-checked="' + ((UP.lit || "") === v) + '" data-stlit="' + v + '"><span class="ck">' + ((UP.lit || "") === v ? "●" : "") + "</span>" + l + "</button>").join("");
     };
@@ -8459,9 +8315,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const b = ev.target.closest("button"); if (!b) return;
       if (b.dataset.stlit != null) UP.lit = b.dataset.stlit || undefined;
       else if (b.dataset.stk != null) UP.kind = b.dataset.stk || undefined;
-      else if (b.dataset.stv) { UP.stHide = { ...(UP.stHide || {}) }; UP.stHide[b.dataset.stv] = !UP.stHide[b.dataset.stv]; }
-      else if (b.dataset.stl != null) UP.stLabels = !UP.stLabels;
-      else if (b.dataset.stq) { const q = b.dataset.stq; if (q.startsWith("all")) { UP.stHide = {}; UP.stLabels = q === "all1"; } else { UP.stHide = { todo: q !== "todo", progress: q !== "progress", done: q !== "done" }; UP.stLabels = true; } }
       saveUP(); draw(); renderU();
     });
     document.body.appendChild(m);
@@ -9212,7 +9065,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const ms = UP.cross ? vis.filter(([, r]) => multi(r) && homeOf(r) !== y) : [];
       const inc0 = new Set([...ms, ...rs].map(([id]) => id));
       const inc = new Set(dropKids(vis.filter(([id]) => inc0.has(id))).map(([id]) => id)), all = vis.filter(([id]) => inc.has(id)), act = all.filter(([, r]) => !isParked(r, y)), pk = all.filter(([, r]) => isParked(r, y));
-      const inCol = new Set(all.map(([id]) => id));
       // Unterreihen nicht doppelt zählen, wenn ihre Masterreihe (mit eingeschalteter Unterreihe) in derselben Spalte steht
       // Jede Reihe nur einmal zählen: Reihen der Spalte plus die in Masterreihen gezeigten Unterreihen (auch über mehrere Stufen)
       const cnt = new Set(), addC = (id) => { if (cnt.has(id) || !U.reihen[id]) return; cnt.add(id); shownChildren(U.reihen[id]).forEach((c) => addC(c.rid)); };
@@ -9277,12 +9129,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     return files.map((f) => '<button type="button" class="doc" data-open-file="' + esc(f.id) + '"' + dk + ' title="' + (dk ? "Ansehen – zum Verschieben ziehen" : "Ansehen") + '"><span class="tag">' + typeTag(f) + "</span><span>" + esc(f.name) + "</span></button>").join("");
   }
   // ---------- Dokumente verschieben: innerhalb einer Liste, zwischen Lektionen, LN und Reihe ----------
-  function docKeys(r) {
-    const out = [["main", "Hauptdokumente"], ["reihe", "Dokumente der ganzen Reihe"]];
-    blocksOf(r).forEach(([i, s]) => out.push([String(i), lessonLabel(i, s) + (phaseOf(r, i) ? " · " + phaseOf(r, i) : "")]));
-    (r.lnItems || []).forEach((m, k) => out.push(["ln" + k, lnLabel(r, "ln" + k)]));
-    return out;
-  }
   const grpOk = (r, g) => !!(g && (r.fgroups || []).some((x) => x.id === g));
   const stripGrp = (f) => { if (!f || !f.grp) return f; const y = { ...f }; delete y.grp; return y; };
   function docsAt(r, key) {
@@ -9377,7 +9223,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   function childMatHtml(r, it) {
     const rid = it.c.rid, ch = U.reihen[rid], k = it.k, m = (ch.lnItems || [])[k] || {}, key = "ln" + k, ro = !!r.klasse;
     const more = !!(m.details || filled(m.notesHtml) || (m.files && m.files.length) || hasPlan(m.plan)), lk = m.rid && U.reihen[m.rid];
-    const slim = typeof m.slim === "boolean" ? m.slim : (m.files || []).length > 0;
     return '<div class="lesson ln-row mat-row ms-mat' + (matFolded(m) ? " mat-fold" : "") + '" data-crid="' + esc(rid) + '" data-mrid="' + esc(rid) + '" data-cmat="' + k + '"><div class="lh"><div class="lh-top"><b' + (ro ? "" : ' data-cmatm="' + k + '" title="Rechtsklick: Materialsammlung löschen"') + ">" + it.L + "·M" + matNo(ch, k) + "</b>" +
       '<button type="button" class="lexp' + (more ? " on" : "") + '" data-lexp="' + key + '" title="Gross öffnen: Kommentare, Notizen, Dokumente (gilt für die Unterreihe)" aria-label="Materialsammlung gross öffnen">+</button>' +
       "</div>" +
@@ -9439,7 +9284,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const key = "ln" + k, more = !!(m.details || filled(m.notesHtml) || (m.files && m.files.length) || hasPlan(m.plan));
         const lk = m.rid && U.reihen[m.rid];
         // Notizteil klein: Dokumente nutzen die ganze Breite und stehen in Spalten (ohne eigene Wahl ab 7 Dokumenten)
-        const slim = typeof m.slim === "boolean" ? m.slim : (m.files || []).length > 0;
         return '<div class="lesson ln-row mat-row' + (matFolded(m) ? " mat-fold" : "") + '" data-li="' + key + '"><div class="lh"><div class="lh-top"><b' + (' class="l-drag" draggable="true" data-mdrag="' + k + '" data-mnum="' + k + '" title="Ziehen = verschieben (zwischen Lektionen oder andere Materialsammlungen) · Klick = Nummer ändern"') + ">M" + matNo(r, k) + "</b>" + '<button type="button" class="lexp' + (more ? " on" : "") + '" data-lexp="' + key + '" title="Gross öffnen: Kommentare, Notizen, Dokumente" aria-label="Materialsammlung gross öffnen">+</button>' +
           "</div>" +
           '<textarea rows="1" class="ln-name" data-lnname="' + k + '" placeholder="Name, z. B. Bilder" aria-label="Name der Materialsammlung">' + esc(m.name || "") + "</textarea>" +
@@ -9688,7 +9532,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   }
   // Schuljahr und Reihe aus dem Ordnerpfad erraten, z. B. "Deutsch/2. SJ/Thema/AB.docx"
   function vGuess(path) {
-    const segs = String(path).split("/"), dirs = segs.slice(0, -1).map(normTxt), all = dirs.join(" / ");
+    const segs = String(path).split("/"), dirs = segs.slice(0, -1).map(normTxt);
     let year = null;
     for (const d of dirs) {
       if (/\blzg\b/.test(d)) year = 0;
@@ -10252,7 +10096,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (t.id === "r-lit") { const r = U.reihen[U.sel]; if (!r) return; if (t.checked) r.lit = true; else delete r.lit; saveReihe(U.sel, 0); renderRSide(); return; }
     if (t.id === "r-prio") { const r = U.reihen[U.sel]; if (!r) return; r.prio = t.value; t.className = "prio-sel pr-" + t.value; saveReihe(U.sel, 0); renderRSide(); return; }
     if (t.id === "r-home") { const r = U.reihen[U.sel]; if (!r) return; r.home = +t.value; saveReihe(U.sel, 0); U.year = r.home; renderU(); return; }
-    if (t.id === "r-status") { const r = U.reihen[U.sel]; if (!r) return; if (t.value === "progress") delete r.status; else r.status = t.value; t.className = "st-sel st-" + t.value; saveReihe(U.sel, 0); t.blur(); renderRSide(); return; }
     if (t.dataset && t.dataset.lnlekt != null) { const r = U.reihen[U.sel]; if (!r) return; const k = +t.dataset.lnlekt; r.lnItems = (r.lnItems || []).slice(); r.lnItems[k] = { ...(r.lnItems[k] || {}), lekt: +t.value || 0 }; if (!r.lnItems[k].lekt) delete r.lnItems[k].lekt; saveReihe(U.sel, 0); t.blur(); const ls = $("#r-lnsum"); if (ls) ls.textContent = lnSumText(r); renderRSide(); return; }
     if (t.dataset && t.dataset.lnname != null) { const id = mrOf(t), r = U.reihen[id]; if (!r) return; const k = +t.dataset.lnname; r.lnItems = (r.lnItems || []).slice(); r.lnItems[k] = { ...(r.lnItems[k] || {}), name: t.value.replace(/\s+/g, " ").trim() }; saveReihe(id, 0); t.blur(); return; }
     if (t.dataset && t.dataset.rflink) { const r = U.reihen[U.sel]; if (!r) return; const v = t.value.trim(); if (v && !/^https?:\/\//.test(v)) { t.value = ""; return; } r.files = (r.files || []).map((f) => (f.id === t.dataset.rflink ? { ...f, link: v || undefined } : f)); if (r.mainFiles) r.mainFiles = r.mainFiles.map((f) => (f.id === t.dataset.rflink ? { ...f, link: v || undefined } : f)); saveReihe(U.sel, 0); t.blur(); renderU(); return; }
@@ -10663,7 +10506,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (d == null) return; const tb = uEl.querySelector(".m-drop-before"), ta = uEl.querySelector(".m-drop-after"); clear();
       const k = d; d = null; const r = U.reihen[U.sel]; if (!r) return; const t = tb || ta; if (!t) return; e.preventDefault();
       const it = r.lnItems && r.lnItems[k]; if (!it) return;
-      const bl = blocksOf(r), rows = [...uEl.querySelectorAll("#r-lessons .lesson, .lesson")].filter((x) => x.closest("#r-detail") || true);
       const after = dropAfter(r, t, !!tb); if (after === null) return;
       r.lnItems = r.lnItems.slice(); const n = { ...it }; if (after === undefined) delete n.after; else n.after = after; r.lnItems[k] = n;
       // auf eine andere Materialsammlung: direkt davor bzw. dahinter einreihen (die Nummern ergeben sich aus der Reihenfolge)
@@ -11054,7 +10896,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const [rid, fid, ci] = b.dataset.openCfile.split("|"), ch = U.reihen[rid]; if (!ch) return;
       const c = (r0 && (r0.children || []).find((q) => q.rid === rid)) || {}, x = ci != null ? chLessonX(c, +ci) : null;
       const f = [...(x ? x.files : []), ...Object.values(ch.meta || {}).flatMap((m) => m.files || []), ...(ch.mainFiles || []), ...(ch.files || []), ...(ch.lnItems || []).flatMap((m) => (m && m.files) || [])].find((ff) => ff.id === fid);
-      if (f) { setCopyCtx(U.sel, rid, f); openViewer(window.__vctx ? window.__vctx.view : f); } return;
+      if (f) openViewer(f); return;
     }
     if (b.dataset.openFile && r0) {
       const f = [...Object.values(r0.meta || {}).flatMap((m) => m.files || []), ...(r0.mainFiles || []), ...(r0.files || []), ...(r0.lnItems || []).flatMap((m) => m.files || [])].find((ff) => ff.id === b.dataset.openFile);
@@ -11095,7 +10937,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (b.dataset.sublink != null) { const sid = U.sel; if (!U.reihen[sid]) return; reihePicker(sid, (rid) => { const r = U.reihen[sid]; if (!r) return; r.subs = [...(Array.isArray(r.subs) ? r.subs : []), "@" + rid]; saveReihe(U.sel, 0); $("#r-subs").innerHTML = subsEdHtml(r); renderRSide(); }); return; }
     if (b.dataset.lnadd != null && r0) { r0.lnItems = [...(r0.lnItems || []), { name: (r0.lnItems || []).length ? "" : r0.ln || "", html: "" }]; saveReihe(U.sel, 0); renderLessonsOnly(r0); return; }
     if (b.dataset.lnrm != null && m0) {
-      const k = +b.dataset.lnrm, it = (m0.lnItems || [])[k] || {}, used = filled(it.html) || hasPlan(it.plan) || filled(it.notesHtml) || (it.files || []).length;
+      const k = +b.dataset.lnrm;
       if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Wirklich?"; b.classList.add("armed"); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = "×"; b.classList.remove("armed"); } }, 4000); return; }
       m0.lnItems = m0.lnItems.filter((_, j) => j !== k); saveReihe(mid0, 0); renderLessonsOnly(r0); return;
     }
@@ -11172,7 +11014,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   function semPatch(patch) { const sp = spGet(); spSet({ semesters: sp.semesters.map((s) => (s.id === curSem().id ? { ...s, ...patch } : s)) }); }
   function nextSemester(last) {
     const m = /^(HS|FS)\s*(\d{4})$/.exec(last.name || "");
-    let y = +(last.to || "2027").slice(0, 4);
     if (m && m[1] === "HS") return { id: "fs" + (+m[2] + 1), name: "FS " + (+m[2] + 1), from: (+m[2] + 1) + "-02-01", to: (+m[2] + 1) + "-07-31" };
     if (m && m[1] === "FS") return { id: "hs" + m[2], name: "HS " + m[2], from: m[2] + "-08-01", to: (+m[2] + 1) + "-01-31" };
     return { id: "s" + Date.now().toString(36), name: "Neues Semester", from: keyOf(addDays(fromKey(last.to), 1)), to: keyOf(addDays(fromKey(last.to), 182)) };
@@ -11416,8 +11257,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     let body;
     if (s) {
       const k = K.klassen[s.kid] || {};
-      const orig = s.sk.split("|"), osem = semOf(orig[0]) || sem, ot = osem.times[+orig[1]] || ["", ""], meta = (k.slots || {})[s.sk] || {};
-      const lessonTxt = s.unit ? s.unit.title + " · " + s.unit.label + (s.unit.s > 1 ? " (" + (s.unit.part + 1) + "/" + s.unit.s + ")" : "") : "";
+      const orig = s.sk.split("|"), osem = semOf(orig[0]) || sem, ot = osem.times[+orig[1]] || ["", ""];
       body = '<p class="msg"><span class="sq f-' + kColor(s.kid) + '"></span> <b>' + esc(k.name || "Klasse") + "</b>" + (s.moved ? " · verschoben, eigentlich " + esc(TAGE[fromKey(orig[0]).getDay()] + ", " + fmt(fromKey(orig[0])) + " · " + ot[0] + "–" + ot[1]) : " laut Stundenplan") + "</p>" +
         (s.unit || s.ins != null ? '<label class="field"><span class="lbl">Thema im Tagesplan <small>(Ihr eigener Text; leer = Reihe und Lektion)</small></span><input type="text" id="dp-short" value="' + esc(s.dp || "") + '" placeholder="' + esc(unitText(s)) + '"></label>' : "") +
         (s.unit ? '<label class="field"><span class="lbl">Name der Lektion <small>(gleich wie im Zeitplan der Klasse und in der Reihe' + (s.unit.own ? "" : "; leer = " + esc(typeof s.unit.i === "number" ? lessonLabel(s.unit.i, s.unit.s) : unitPart(s.unit))) + ")</small></span><input type=\"text\" id=\"dp-label\" value=\"" + esc(unitName(s).replace(partRx, "")) + '" placeholder="' + esc(typeof s.unit.i === "number" ? lessonLabel(s.unit.i, s.unit.s) : unitPart(s.unit)) + '"></label>' : "") +
@@ -11526,7 +11366,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
 
   // ---------- Darstellung: Zeitplan der Klasse ----------
   const VIEW_MODES = [["4w", "Nächste 4 Wochen"], ["week", "Woche"], ["month", "Monat"], ["sem", "Semester"], ["all", "Alles"], ["custom", "Eigener Zeitraum"]];
-  const MONATE_KURZ = ["Jan.", "Feb.", "März", "April", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
   function viewRange(kid) {
     const v = K.view[kid] = K.view[kid] || { mode: "4w", off: 0 };
     const t = today();
