@@ -241,6 +241,34 @@ html.lk-proj .lk-page .lk-note { display: none !important; }
 .lk-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .lk-acts .status { font-size: 0.8rem; color: var(--muted); }
 .lk-tbar { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 8px; position: sticky; top: var(--hdr); background: var(--surface); z-index: 5; }
+/* Lektionsseite ruhiger (10.12.2026, Vorschlag 13/14) */
+.d-tbar .d-hid { display: none !important; }
+.d-tbar .d-tmore { font-size: 1.1rem; line-height: 1; }
+.panel.lfull:has(.rtop .nur:not([hidden]) #d-nundo) .d-tbar .d-ur { display: none; }
+.ptable td.rm .pcl, .ptable td.rm .pgrip { opacity: 0; transition: opacity 0.12s; }
+.ptable tr:hover td.rm .pcl, .ptable tr:hover td.rm .pgrip, .ptable tr:focus-within td.rm .pcl, .ptable tr:focus-within td.rm .pgrip { opacity: 1; }
+.ptable tr:hover > td { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
+@media (hover: none) { .ptable td.rm .pcl, .ptable td.rm .pgrip { opacity: 1; } }
+/* Übersichtsseite rechts: ein Menüband (oben); hier nur noch eine schmale Leiste mit Frei schreiben, Abschnitt, Bild, Zeilenabstand */
+.d-ws .ueb-rbn .rtabs, .d-ws .ueb-rbn [data-urp="start"] { display: none !important; }
+.d-ws .ueb-rbn [data-urp="ein"] { display: flex !important; padding: 3px 4px; }
+.d-ws .ueb-rbn { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; }
+.d-ws .ueb-rbn .rg { min-height: 0; padding: 0 6px; flex-direction: row; align-items: center; }
+.d-ws .ueb-rbn .rgl { display: none; }
+.d-ws .ueb-rbn .rgb, .d-ws .ueb-rbn .rgb:has(> .rrow) { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+.d-ws .ueb-rbn [data-urp="ein"] .rg + .rg { border-left: 1px solid var(--line); }
+.d-ws .ueb-rbn [data-urp="ein"] .rg { border-right: 0; }
+.d-ws #ueb-msg.hint-n { display: none; }
+/* Ränder und gut lesbare Grösse auf der Seite rechts */
+.panel.lfull .d-ws .ueb-page.notes-ed { padding: 20px 28px 28px; padding-right: calc(var(--cmw) + 28px); font-size: 1.02rem; line-height: 1.55; max-width: none; }
+.panel.lfull .d-ws .ueb-cm.notes-ed { padding-top: 20px; }
+.d-ws .ueb-top { padding: 6px 12px; }
+.d-ws .ws-bar { gap: 4px; flex-wrap: nowrap; }
+.d-ws .ws-bar > select { flex: 1 1 auto; min-width: 90px; }
+.d-ws .ws-bar > .btn { flex: none; padding-left: 8px; padding-right: 8px; }
+.d-ws .ws-word { margin-left: 4px; white-space: nowrap; order: -1; }
+.d-ws .ws-bar:has(.ws-word) > select { order: -2; }
+.d-ws .ufl-dmsg:empty { display: none; }
 /* Planung ruhiger (10.12.2026, Vorschläge 8–11) */
 :root { --lcw: 136px; }
 .lesson .ph { overflow-wrap: break-word; hyphens: auto; }
@@ -5940,9 +5968,11 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       dp.innerHTML = '<div class="ufl-dbar ws-bar"><select class="ufl-dsel" aria-label="Dokument oder Übersichtsseite wählen">' + (uOk ? '<optgroup label="Notizblock"><option value="' + UEB + '">📖 Übersichtsseite der Reihe</option></optgroup>' : "") + (a.length ? '<optgroup label="Dokumente der Lektion">' + a.map(opt1).join("") + "</optgroup>" : "") + (b.length ? '<optgroup label="Dokumente der Reihe">' + b.map(opt1).join("") + "</optgroup>" : "") + "</select>" +
         '<button type="button" class="btn ghost" data-wnav="-1" title="Vorheriges Dokument" aria-label="Vorheriges Dokument">‹</button><button type="button" class="btn ghost" data-wnav="1" title="Nächstes Dokument" aria-label="Nächstes Dokument">›</button>' +
         (docPages(f).length ? '<button type="button" class="btn ghost" data-wnp aria-pressed="' + !!npSel + '" title="Die Notizseite zu diesem Blatt aus der Materialsammlung hier anzeigen (Text markieren und in die Notizen ziehen oder kopieren)">📖 Notizseite' + (docPages(f).length > 1 ? " ▾" : "") + "</button>" : "") +
-        '<button type="button" class="btn ghost" data-wpin title="Dieses Arbeitsblatt einem oder mehreren Abschnitten der Notizen zuordnen">📌 Abschnitt ▾</button>' +
-        '<button type="button" class="btn ghost" data-wcut aria-pressed="' + cutting + '" title="Ausschnitt wählen: Rahmen über das Blatt ziehen, dann in die Notizen ziehen">✂ Ausschnitt</button>' +
-        ('<button type="button" class="btn ghost" data-wedit title="Word-Datei hier bearbeiten; gespeichert wird in dieselbe Datei"' + (/^docx$/.test(extW(f)) && window.ZLOCAL && window.ZLOCAL.readEx ? "" : " hidden") + ">✎</button>") +
+        '<button type="button" class="btn ghost" data-wpin title="Abschnitt: dieses Arbeitsblatt einem oder mehreren Abschnitten der Notizen zuordnen" aria-label="Abschnitt zuordnen">📌 ▾</button>' +
+        '<button type="button" class="btn ghost" data-wcut aria-pressed="' + cutting + '" title="Ausschnitt wählen: Rahmen über das Blatt ziehen, dann in die Notizen ziehen" aria-label="Ausschnitt">✂</button>' +
+        // Bearbeiten in Semper ausgeblendet (10.12.2026): Arbeitsblätter werden in Word bearbeitet
+        '<button type="button" class="btn ghost" data-wedit title="Word-Datei hier bearbeiten; gespeichert wird in dieselbe Datei" hidden>✎</button>' +
+        (window.ZLOCAL && /^(docx?|xlsx?|pptx?|pptm|odt)$/i.test(extW(f)) ? '<button type="button" class="btn primary ws-word" data-wword title="Das Dokument im Programm bearbeiten. Nach dem Speichern dort hierher zurückkommen: die Vorschau zeigt den neuen Stand.">✎ ' + ({ xls: "In Excel bearbeiten", xlsx: "In Excel bearbeiten", ppt: "In PowerPoint bearbeiten", pptx: "In PowerPoint bearbeiten", pptm: "In PowerPoint bearbeiten" }[extW(f).toLowerCase()] || "In Word bearbeiten") + "</button>" : "") +
         '<button type="button" class="btn ghost" data-wbig title="Gross ansehen">⤢</button><button type="button" class="btn ghost" data-wclose title="Arbeitsblatt ausblenden" aria-label="Arbeitsblatt ausblenden">✕</button></div>' +
         '<div class="ufl-dmsg msg"></div><div class="ufl-dbody ws-body' + (cutting ? " cutting" : "") + '"></div>';
       try { localStorage.setItem("zp-dwsdoc", cur); } catch (e) {}
@@ -5969,6 +5999,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         (filled(pg.cm || "") ? '<div class="ws-nph">Kommentare</div><div class="notes-ed ws-npb ws-npc">' + sanitizeNotes(pg.cm) + "</div>" : "") + "</div>";
       body.querySelectorAll(".ws-npb").forEach((b) => ndocFill(b, m.files || []));
     }
+    // Zurück aus Word: Vorschau neu laden (die Datei im Ordner ist dann gespeichert)
+    { const back = () => { if (!dp.isConnected) { window.removeEventListener("focus", back); return; } if (dp._wword && dp._wword === cur) { delete WD_CACHE[cur]; render(); } }; window.addEventListener("focus", back); }
     async function show(f) {
       const body = dp.querySelector(".ws-body"), m = dp.querySelector(".ufl-dmsg"); band = null;
       if (/^docx$/.test(extW(f))) {
@@ -5990,6 +6022,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const b = e.target.closest("button"); if (!b) return; const fs = files(), f = fs.find((y) => y.id === cur);
       if (b.dataset.wnav) { const l = wsList(), j = l.indexOf(cur), n = j + +b.dataset.wnav; if (n >= 0 && n < l.length) { cur = l[n]; render(); } return; }
       if (b.dataset.wclose != null) { set(false); return; }
+      if (b.dataset.wword != null && f) { wsOpenInWord(f, b, dp.querySelector(".ufl-dmsg")); dp._wword = f.id; return; }
       if (b.dataset.wnp != null) {
         const dps = docPages(f), key = (y) => y.rid + "|" + y.k + "|" + y.pid;
         if (npSel) { npSel = null; render(); return; }
@@ -6098,11 +6131,23 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const sp = document.createElement("span"); sp.className = "d-tsp"; bar.appendChild(sp);
     const ur = tg.querySelector(".d-ur"); if (ur) { bar.appendChild(ur); const u = ur.querySelector("#d-undo"); if (u) { u.textContent = "↶"; u.setAttribute("aria-label", "Rückgängig"); } }
     const ws = tg.querySelector("#d-wsb"); if (ws) { ws.classList.add("d-tb"); bar.appendChild(ws); }
-    const pr = root.querySelector("#d-print"); if (pr) { const b = document.createElement("button"); b.type = "button"; b.className = "d-tb"; b.textContent = "🖨"; b.title = "Drucken"; b.setAttribute("aria-label", "Drucken"); b.addEventListener("click", () => { pr._anchor = b; pr.click(); pr._anchor = null; }); bar.appendChild(b); }
+    const pr = root.querySelector("#d-print"); if (pr) { const b = document.createElement("button"); b.type = "button"; b.className = "d-tb"; b.textContent = "🖨"; b.title = "Drucken"; b.setAttribute("aria-label", "Drucken"); b.classList.add("d-hid"); b.addEventListener("click", () => { pr._anchor = b._anchor || b; pr.click(); pr._anchor = null; }); bar.appendChild(b); }
     const nw = document.createElement("button"); nw.type = "button"; nw.className = "d-tb d-tnar";
     const nwSet = (v) => { pn.classList.toggle("lnarrow", v); nw.textContent = v ? "↔ Breit" : "→← Schmal"; nw.title = v ? "Lektionsfenster wieder über die ganze Breite" : "Lektionsfenster schmaler darstellen (besser lesbar; mit Arbeitsblatt immer breit)"; try { localStorage.setItem("zp-lnar", v ? "1" : "0"); } catch (e) {} };
     let nv = false; try { nv = localStorage.getItem("zp-lnar") === "1"; } catch (e) {}
-    nwSet(nv); nw.addEventListener("click", () => nwSet(!pn.classList.contains("lnarrow"))); bar.appendChild(nw);
+    nwSet(nv); nw.addEventListener("click", () => nwSet(!pn.classList.contains("lnarrow"))); nw.classList.add("d-hid"); bar.appendChild(nw);
+    // Drucken und Schmal/Breit im «⋯» (10.12.2026)
+    { const mo = document.createElement("button"); mo.type = "button"; mo.className = "d-tb d-tmore"; mo.textContent = "⋯"; mo.title = "Weitere: Drucken, schmal/breit"; mo.setAttribute("aria-label", "Weitere"); mo.setAttribute("aria-haspopup", "menu");
+      mo.addEventListener("click", () => {
+        if ($("#cmenu") && $("#cmenu").dataset.k === "dtm") { closeMenu(); return; }
+        closeMenu(); const pb = bar.querySelector('.d-hid[title="Drucken"]');
+        const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.dataset.k = "dtm"; m.setAttribute("role", "menu"); m.style.zIndex = 10000;
+        m.innerHTML = (pb ? '<button type="button" role="menuitem" data-dm="p"><span class="ck">🖨</span>Drucken …</button>' : "") + '<button type="button" role="menuitem" data-dm="n"><span class="ck">' + (pn.classList.contains("lnarrow") ? "↔" : "→←") + "</span>" + (pn.classList.contains("lnarrow") ? "Breit darstellen" : "Schmal darstellen (besser lesbar)") + "</button>";
+        m.addEventListener("click", (ev) => { const it = ev.target.closest("[data-dm]"); if (!it) return; closeMenu(); if (it.dataset.dm === "p" && pb) { pb._anchor = mo; pb.click(); pb._anchor = null; } else nw.click(); });
+        document.body.appendChild(m); const r = mo.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 4) + "px"; m.style.left = Math.round(Math.max(8, r.right - m.offsetWidth)) + "px";
+        setTimeout(() => { const off = (ev) => { if (!m.isConnected) { document.removeEventListener("mousedown", off, true); return; } if (!m.contains(ev.target) && ev.target !== mo) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
+      });
+      bar.appendChild(mo); }
     const x = document.createElement("button"); x.type = "button"; x.className = "d-tb d-tx"; x.textContent = "✕"; x.title = "Schliessen (alles ist schon gespeichert)"; x.setAttribute("aria-label", "Schliessen");
     x.addEventListener("click", () => { const c = root.querySelector("#d-close"); if (c) c.click(); }); bar.appendChild(x);
     tt.appendChild(bar);
@@ -7446,6 +7491,9 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     });
     bar.addEventListener("click", (e) => {
       const b = e.target.closest("[data-ncmd]"); if (!b) return;
+      // Schreibmarke in der Übersichtsseite rechts: dort formatieren (ein Menüband für beide Seiten, 10.12.2026)
+      { const s0 = getSelection(), an = s0.anchorNode && (s0.anchorNode.nodeType === 1 ? s0.anchorNode : s0.anchorNode.parentElement), ue = an && an.closest ? an.closest("#d-ws .ueb-page, #d-ws .ueb-cm, #d-ws .ueb-txt") : null;
+        if (ue) { wsRoute(b, ue); return; } }
       { const oh = hostOf(), c = b.dataset.ncmd, a = b.dataset.narg;
         if (oh && /^(bold|italic|underline|hl|ls)$/.test(c)) {
           if (c === "ls") lsToggle(oh);
@@ -8204,6 +8252,19 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const f = pane.querySelector("#ueb-free"); if (f) f.setAttribute("aria-pressed", String(!!UEBS.free));
     const u = pane.querySelector("#ueb-undo"), rb = $("#r-undo"); if (u) u.disabled = !rb || rb.disabled;
   }
+  // Befehl aus dem oberen Menüband an die Übersichtsseite rechts weitergeben
+  function wsRoute(b, ue) {
+    const pane = ue.closest(".ueb-pane"); if (!pane) return;
+    const c = b.dataset.ncmd, a = b.dataset.narg || "";
+    const map = { bold: "bold", italic: "italic", underline: "underline", insertUnorderedList: "insertUnorderedList", ls: "ls", justifyLeft: "al:", justifyCenter: "al:al-c", justifyRight: "al:al-r", justifyFull: "al:al-j" };
+    const k = c === "size" ? "size:" + a : c === "hl" ? (a === "y" ? "hl" : a ? "" : "hlx") : map[c];
+    const t = k && pane.querySelector('[data-ucmd="' + k + '"]');
+    if (t) { if (document.activeElement !== ue) ue.focus(); t.click(); return; }
+    if (c === "hl" && a) { try { document.execCommand("styleWithCSS", false, true); } catch (err) {} document.execCommand("hiliteColor", false, HL[a]); try { document.execCommand("styleWithCSS", false, false); } catch (err) {} }
+    else if (c === "insertOrderedList") document.execCommand(c);
+    else return;
+    ue.dispatchEvent(new Event("input", { bubbles: true }));
+  }
   function uebMount(pane, rid, ctx) {
     const r = U.reihen[rid]; if (!r && !ctx) return;
     const R = () => U.reihen[rid], pgKey = ctx ? rid + "|" + (ctx.key || "") : rid;
@@ -8229,13 +8290,14 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       '<div class="ueb-hint" id="ueb-msg"></div></div>';
     if (ctx && ctx.onPage) ctx.onPage(u0);
     // Register «Start» / «Einfügen» wie im Menüband der Lektion (21.11.2026)
+    if (pane.closest("#d-ws")) { const lh = pane.querySelector("#ueb-lh"), ein = pane.querySelector('[data-urp="ein"] .rg:last-child .rgb'); if (lh && ein) ein.appendChild(lh); }
     { const rb = pane.querySelector(".ueb-rbn"); if (rb) { const show = (k) => { rb.querySelectorAll("[data-urt]").forEach((b) => b.classList.toggle("on", b.dataset.urt === k)); rb.querySelectorAll("[data-urp]").forEach((x) => { x.hidden = x.dataset.urp !== k; }); }; rb.addEventListener("mousedown", (e) => { if (e.target.closest("[data-urt]")) e.preventDefault(); }); rb.querySelectorAll("[data-urt]").forEach((b) => b.addEventListener("click", () => show(b.dataset.urt))); } }
     const root = pane.firstElementChild; // Ereignisse hier anhängen: das Feld selbst bleibt beim Neuaufbau bestehen
     const sheet = pane.querySelector(".ueb-sheet"), page = pane.querySelector(".ueb-page"), sc = pane.querySelector(".ueb-scroll"), msg = pane.querySelector("#ueb-msg");
     const HINT_N = "Normale Seite: einfach schreiben. «✥ Frei schreiben» einschalten, um irgendwo daneben, dazwischen oder darunter zu schreiben.";
     const HINT_F = "Frei schreiben: irgendwo hinklicken und schreiben, Screenshot = Stelle anklicken, dann Strg+V. Grauer Rand oben = verschieben, Ecke = Grösse.";
     let last = null, saveT = null, kText = {};
-    const say = (t) => { msg.textContent = t; };
+    const say = (t) => { msg.textContent = t; msg.classList.toggle("hint-n", t === HINT_N); };
     const U_ = () => { const b = box(); return b ? uebCurOf(b, pgKey) : null; };
     const itemOf = (el) => { const u = U_(); return u && u.items.find((q) => q.id === el.dataset.id); };
     const blocks = () => [...page.children];
@@ -8737,7 +8799,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     m.innerHTML = YEARS.map((y) => '<button type="button" role="menuitemradio" aria-checked="' + (y === U.year) + '" data-ym="' + y + '"><span class="ck">' + (y === U.year ? "●" : "") + "</span>" + YEAR_SHORT[y] + "</button>").join("");
     m.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ym]"); if (!b) return; closeMenu(); U.year = +b.dataset.ym; U.sel = null; renderU(); });
     document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.left = Math.round(r.left) + "px"; m.style.top = Math.round(r.bottom + 4) + "px";
-    setTimeout(() => { const off = (ev) => { if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
+    setTimeout(() => { const off = (ev) => { if (!m.isConnected) { document.removeEventListener("mousedown", off, true); return; } if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
   }
   // Reihe oben: weitere Werkzeuge im «⋯»
   function rToolsMenu(btn) {
@@ -8748,7 +8810,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     m.innerHTML = items.map((x, k) => (x ? '<button type="button" role="menuitem" data-rt="' + k + '"><span class="ck">' + x[1] + "</span>" + x[2] + "</button>" : '<div class="cm-sep"></div>')).join("");
     m.addEventListener("click", (ev) => { const b = ev.target.closest("[data-rt]"); if (!b) return; const x = items[+b.dataset.rt]; closeMenu(); const t = btn.parentNode.querySelector(x[0]); if (t) t.click(); });
     document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 4) + "px"; m.style.left = Math.round(Math.max(8, r.right - m.offsetWidth)) + "px";
-    setTimeout(() => { const off = (ev) => { if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
+    setTimeout(() => { const off = (ev) => { if (!m.isConnected) { document.removeEventListener("mousedown", off, true); return; } if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
   }
   function renderRSide() {
     $("#r-years").innerHTML = '<button type="button" class="r-yp" id="r-yp" aria-haspopup="menu" title="Schuljahr wählen">' + YEAR_SHORT[U.year] + ' ▾</button><small id="r-ycount"></small>';
@@ -10314,6 +10376,23 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (sc && normTxt(parts[1]) === yr) sc += 1;
       return [d, sc];
     }).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
+  }
+  // Dokument in Word (bzw. Excel/PowerPoint) öffnen, wie im Dokument-Fenster «In Word bearbeiten»
+  async function wsOpenInWord(f, btn, msg) {
+    const say = (t, w) => { if (msg) { msg.className = "ufl-dmsg msg" + (w ? " warn" : ""); msg.textContent = t; } };
+    try {
+      if (f.path) { say("Öffnet …"); await window.ZLOCAL.open(f.path); }
+      else {
+        const base = zlFolder();
+        if (!base) { say("Bitte zuerst oben bei der Reihe über 📁 den Ordner wählen – dann kann das Dokument in Word geöffnet werden.", true); return; }
+        btn.disabled = true; say("Legt das Dokument im Ordner ab …");
+        const bytes = await fileBytes(f);
+        const j = await window.ZLOCAL.place(base, f.name, new Blob([bytes]), true);
+        f.path = j.path; linkFilePath(f.id, j.path);
+      }
+      say("In Word geöffnet. Dort speichern (Strg+S) und hierher zurückkommen – die Vorschau zeigt dann den neuen Stand.");
+    } catch (err) { console.error(err); say("Das hat nicht geklappt: " + (err.message || err), true); }
+    finally { btn.disabled = false; }
   }
   function zlFolder() {
     const r = U.reihen[U.view === "vorlagen" ? window.__zlRid : U.sel];
