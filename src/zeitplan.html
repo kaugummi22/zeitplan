@@ -241,6 +241,52 @@ html.lk-proj .lk-page .lk-note { display: none !important; }
 .lk-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .lk-acts .status { font-size: 0.8rem; color: var(--muted); }
 .lk-tbar { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 8px; position: sticky; top: var(--hdr); background: var(--surface); z-index: 5; }
+/* Planung ruhiger (10.12.2026, Vorschläge 8–11) */
+:root { --lcw: 136px; }
+.lesson .ph { overflow-wrap: break-word; hyphens: auto; }
+/* Speicher-Hinweis unten links nur noch bei «Offline» oder «Nicht gespeichert» (sonst steht «✓ gespeichert» in der Kopfzeile) */
+#zl-badge { display: none; position: fixed; left: 10px; bottom: 10px; z-index: 9999; font: 12px system-ui, sans-serif; border: 1px solid; border-radius: 999px; padding: 3px 10px; }
+#zl-badge.off { display: block; background: #fff4e0; color: #8a5a00; border-color: #f0d29a; }
+#zl-badge.warn { display: block; background: #fdecec; color: #a33; border-color: #f0b9b9; }
+/* 8 Jahresplan-Karten */
+.jp-item .home-yr { display: none !important; }
+.jp-item.jp-foreign { background: transparent; border-style: dashed; border-left-style: solid; }
+.jp-item.jp-foreign .t { font-weight: 500; color: var(--jp-meta); }
+.jp-item .jp-mf { color: var(--jp-meta); font-weight: 400; }
+body .jp-item .jp-kids, body #r-list .jp-kids { display: block; }
+body .jp-item .jp-kids { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--jp-meta); }
+body .jp-item .jp-kids::before, body #r-list .jp-kids::before { content: "↳ "; }
+body .jp-item .jp-kids > span, body #r-list .jp-kids > span { display: inline; }
+body .jp-item .jp-kids > span::before, body #r-list .jp-kids > span::before { content: none; }
+body .jp-item .jp-kids > span + span::before, body #r-list .jp-kids > span + span::before { content: " · "; color: var(--muted); }
+.jp-item .bar-mini { height: 2px; }
+/* 9 Reihen-Liste */
+.r-ypick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 0 2px; }
+.r-ypick .r-yp { font: inherit; font-weight: 700; font-size: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; color: var(--ink); cursor: pointer; }
+.r-ypick .r-yp:hover { border-color: var(--accent); }
+.r-ypick small { color: var(--muted); font-size: 0.8rem; }
+#r-list { border: 0; background: none; padding: 0; gap: 1px; align-content: start; grid-auto-rows: max-content; }
+#r-list button[data-rid] { padding: 7px 10px; border-radius: 6px; }
+#r-list button[aria-current="true"] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+#r-list button[aria-current="true"] .n { color: var(--muted); }
+#r-list button[aria-current="true"] .jp-kids .sub-link { color: var(--accent); }
+#r-list .jp-kids { font-size: 11.5px; color: var(--muted); margin-left: 2px; }
+/* 10 Reihe oben */
+.r-tools .r-tx { display: none; }
+.r-lf:not(:has(.inp:empty)) { grid-template-columns: minmax(0, 1fr); }
+.r-lf:not(:has(.inp:empty)) > .lbl { display: none; }
+.rf-main:not(.empty) { border: 0; background: none; padding: 0; }
+.rf-main:not(.empty) > .lbl { font-size: 0; letter-spacing: 0; }
+.rf-main:not(.empty) > .lbl::before { content: "📎"; font-size: 1rem; color: var(--muted); }
+/* 11 Lektionen-Tabelle */
+.lessons-head { background: none; }
+.lesson .ph.dup { display: none; }
+.lesson .lh .l-menu, .lesson .lh .lexp { opacity: 0; transition: opacity 0.12s; }
+.lesson:hover .lh .l-menu, .lesson:hover .lh .lexp, .lesson:focus-within .lh .l-menu, .lesson:focus-within .lh .lexp, .lesson .lh .lexp:focus-visible { opacity: 1; }
+@media (hover: none) { .lesson .lh .l-menu, .lesson .lh .lexp { opacity: 1; } }
+.inp.lz .lz-t { display: block; font-weight: 600; }
+.inp.lz .lz-p { display: block; }
+.inp.lz .lz-d { font-style: normal; color: var(--muted); }
 /* Unterricht: Menüband Start/Einfügen (10.12.2026) */
 .lk-tbar.lk-rbn { display: block; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: visible; }
 .lk-rbn .rtabs { padding-top: 2px; }
@@ -1068,8 +1114,8 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 .r-field .ed { background: var(--bg); }
 .r-field .ed:focus { background: var(--surface); }
 .lessons { display: grid; border: 1px solid var(--line); border-radius: var(--radius); }
-.lesson { display: grid; grid-template-columns: 170px minmax(0, 1fr) 180px; border-top: 1px solid var(--line); position: relative; }
-.lessons-head { display: grid; grid-template-columns: 170px minmax(0, 1fr) 180px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); border-radius: var(--radius) var(--radius) 0 0; }
+.lesson { display: grid; grid-template-columns: var(--lcw) minmax(0, 1fr) 180px; border-top: 1px solid var(--line); position: relative; }
+.lessons-head { display: grid; grid-template-columns: var(--lcw) minmax(0, 1fr) 180px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--bg); border-radius: var(--radius) var(--radius) 0 0; }
 .lessons-head span { padding: 6px 10px; }
 .lessons-head span + span { border-left: 1px solid var(--line); }
 .lessons-head + .lesson { border-top: 1px solid var(--line); }
@@ -1089,7 +1135,7 @@ html.jpw main.wrap:has(#view-unterricht:not([hidden])) { max-width: none; }
 .mat-fold-tog { justify-self: start; font-size: 0.78rem; margin-top: 2px; font-weight: 700; }
 .mat-foldsum { display: none; }
 /* offene Materialsammlung: Notiz und Dokumente nebeneinander, Breite ziehbar (gemerkt auf dem Gerät) */
-.lesson.mat-row:not(.mat-fold) { grid-template-columns: 170px minmax(140px, 1fr) var(--mdw, 46%); }
+.lesson.mat-row:not(.mat-fold) { grid-template-columns: var(--lcw) minmax(140px, 1fr) var(--mdw, 46%); }
 .lesson.mat-row:not(.mat-fold) .ldocs { position: relative; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 3px 8px; align-content: start; }
 .mat-gut { display: none; }
 .lesson.mat-row:not(.mat-fold) .mat-gut { display: block; position: absolute; left: -5px; top: 0; bottom: 0; width: 9px; cursor: col-resize; z-index: 3; touch-action: none; }
@@ -2464,7 +2510,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     <div id="u-view-reihen" hidden>
       <div class="r-layout">
         <aside class="r-side">
-          <div class="seg r-years" id="r-years" role="group" aria-label="Schuljahr"></div>
+          <div class="r-years r-ypick" id="r-years" role="group" aria-label="Schuljahr"></div>
           <div class="r-list" id="r-list"></div>
           <button class="btn ghost" id="r-add" type="button">+ Neue Reihe</button>
         </aside>
@@ -7680,10 +7726,35 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   const cellHtml2 = (attrs, html, opts) => {
     const o = opts || {};
     return '<div class="cell ucell' + (o.color ? " f-" + o.color : "") + (o.more ? " has-more" : "") + '"' + (o.cellAttrs || "") + '>' + (o.head || "") +
-      '<div class="inp rich" tabindex="0" role="textbox" aria-multiline="true" title="Doppelklick zum Schreiben" ' + attrs + ">" + sanitize(html || "") + "</div>" +
+      '<div class="inp rich' + (o.lz ? " lz" : "") + '" tabindex="0" role="textbox" aria-multiline="true" title="Doppelklick zum Schreiben' + (o.lz ? " · erste Zeile = Titel, jede weitere Zeile = ein Punkt" : "") + '" ' + attrs + ">" + (o.lz ? lzShow(html) : sanitize(html || "")) + "</div>" +
       (o.more ? '<span class="dot" aria-hidden="true"></span>' : "") +
       (o.corner ? '<button class="exp" type="button" title="Gross öffnen" aria-label="Gross öffnen"></button>' : "") + "</div>";
   };
+  // Kurznotiz einer Lektion (10.12.2026): erste Zeile = Titel (fett), jede weitere Zeile = ein Punkt, angezeigt mit « · » dazwischen.
+  // Gespeichert wird weiterhin der Text, wie er geschrieben ist; nur die Anzeige ist einheitlich.
+  function lzParts(html) {
+    const h = sanitize(html || "");
+    if (!h.trim() || /<(ul|ol|li|div|p|table|tr|td|h\d|blockquote|figure|img|hr|pre)\b/i.test(h)) return null;
+    const d = document.createElement("div"); d.innerHTML = h;
+    if ([...d.querySelectorAll("br")].some((b) => b.parentNode !== d)) return null;
+    const lines = [[]]; [...d.childNodes].forEach((n) => { if (n.nodeName === "BR") lines.push([]); else lines[lines.length - 1].push(n); });
+    const ser = (ns) => { const c = document.createElement("div"); ns.forEach((n) => c.appendChild(n.cloneNode(true))); return c.innerHTML.trim(); };
+    const real = (x) => !!x.replace(/&nbsp;|\s|\u00a0/g, "");
+    const filledL = lines.filter((ns) => real(ser(ns)));
+    if (!filledL.length) return null;
+    const pts = [];
+    filledL.slice(1).forEach((ns) => {
+      const parts = [[]];
+      ns.forEach((n) => { if (n.nodeType === 3) n.data.split(/\s+·\s+|^\s*·\s+|\s+·\s*$/).forEach((x, k) => { if (k) parts.push([]); if (x) parts[parts.length - 1].push(document.createTextNode(x)); }); else parts[parts.length - 1].push(n); });
+      parts.map(ser).filter(real).forEach((x) => pts.push(x));
+    });
+    return { t: ser(filledL[0]), p: pts };
+  }
+  const lzShow = (html) => { const x = lzParts(html); return x ? '<span class="lz-t">' + x.t + "</span>" + (x.p.length ? '<span class="lz-p">' + x.p.map((q) => "<span>" + q + "</span>").join('<i class="lz-d"> · </i>') + "</span>" : "") : sanitize(html || ""); };
+  // Zum Schreiben: Titel, dann jeder Punkt auf einer eigenen Zeile
+  const lzEditHtml = (t) => { const tt = t.querySelector(":scope > .lz-t"); return tt ? [tt.innerHTML, ...[...t.querySelectorAll(":scope > .lz-p > span")].map((q) => q.innerHTML)].join("<br>") : t.innerHTML; };
+  const lzFirst = (html) => htmlToPlain(html || "").split("\n").map((x) => x.trim()).find(Boolean) || "";
+  const phDup = (ph, html) => !!ph && lzFirst(html).replace(/\s+/g, " ") === String(ph).replace(/\s+/g, " ").trim();
   function defaultPhase(i) {
     const raster = (U.plan && U.plan.raster) || [];
     return ((raster[i] || "").split("\n")[0] || "").replace(/^L\d+\s*:?\s*/, "").trim();
@@ -8623,10 +8694,10 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const pOpen = !!PARK_OPEN[y];
       const itemHtml = ([id, r]) => {
           const pl = planned(r), n = lessonCount(r), also = yearsOf(r).filter((z) => z !== y), foreign = homeOf(r) !== y;
-          return '<button type="button" draggable="true" class="jp-item prio-' + prioOf(r) + (foreign ? " jp-foreign" : "") + (isLoose(r) ? " jp-loose" : "") + (JSEL.has(id) ? " jp-sel" : "") + '" data-open="' + id + '" data-from="' + y + '" title="' + (isLoose(r) ? "Einzellektion öffnen · Strg+Klick: auswählen zum Gruppieren" : "Reihe öffnen") + (foreign ? " · Mehrfach-Reihe aus " + YEAR_SHORT[homeOf(r)] : (also.length ? " · auch in " + also.map((z) => YEAR_SHORT[z]).join(", ") : "")) + (isLoose(r) ? " · Ziehen: verschieben oder auf eine Reihe legen" : " · Ziehen zum Verschieben") + ' · Rechtsklick (lange drücken): Menü"><span class="t">' + (isLoose(r) ? '<span class="lo-mark" aria-hidden="true">L</span>' : "") + statusBadge(r) + msArrow(id) + (r.master ? '<span class="ms-mark" title="Masterreihe mit ' + childrenOf(r).length + ' Unterreihen">◆ </span>' : "") + litMark(r) + esc(r.title || "Ohne Titel") + subsHtml(id, r).after + (foreign ? '<span class="home-yr">Mehrfach-Reihe aus ' + YEAR_SHORT[homeOf(r)] + "</span>" : "") + subsHtml(id, r).list + (isLoose(r) && r.from ? '<span class="lo-from">aus ' + esc(r.from) + "</span>" : "") + '</span><span class="jp-rt"><span class="n">' +
+          return '<button type="button" draggable="true" class="jp-item prio-' + prioOf(r) + (foreign ? " jp-foreign" : "") + (isLoose(r) ? " jp-loose" : "") + (JSEL.has(id) ? " jp-sel" : "") + '" data-open="' + id + '" data-from="' + y + '" title="' + (isLoose(r) ? "Einzellektion öffnen · Strg+Klick: auswählen zum Gruppieren" : "Reihe öffnen") + (foreign ? " · Mehrfach-Reihe aus " + YEAR_SHORT[homeOf(r)] : (also.length ? " · auch in " + also.map((z) => YEAR_SHORT[z]).join(", ") : "")) + (isLoose(r) ? " · Ziehen: verschieben oder auf eine Reihe legen" : " · Ziehen zum Verschieben") + ' · Rechtsklick (lange drücken): Menü"><span class="t">' + (foreign ? '<span class="jp-mf" aria-hidden="true">⧉ </span>' : "") + (isLoose(r) ? '<span class="lo-mark" aria-hidden="true">L</span>' : "") + statusBadge(r) + msArrow(id) + (r.master ? '<span class="ms-mark" title="Masterreihe mit ' + childrenOf(r).length + ' Unterreihen">◆ </span>' : "") + litMark(r) + esc(r.title || "Ohne Titel") + subsHtml(id, r).after + (foreign ? '<span class="home-yr">Mehrfach-Reihe aus ' + YEAR_SHORT[homeOf(r)] + "</span>" : "") + subsHtml(id, r).list + (isLoose(r) && r.from ? '<span class="lo-from">aus ' + esc(r.from) + "</span>" : "") + '</span><span class="jp-rt"><span class="n">' +
             (effL(r) ? effL(r) + " L" : esc(htmlToPlain(r.hinweis || ""))) + "</span>" +
             (UP.eye ? '<span class="jp-eye" role="button" tabindex="0" data-jpeye="' + id + '" data-y="' + y + '" title="' + (isParked(r, y) ? "Wieder einblenden" : "Ausblenden (nach unten)") + '">' + (isParked(r, y) ? "👁" : "⊘") + "</span>" : "") + "</span>" +
-            kidsLinks(r) + (pl && n && UP.bars !== false ? '<span class="bar-mini" title="' + pl + " von " + n + ' Lektionen ausgearbeitet"><i style="width:' + Math.round(pl / n * 100) + '%"></i></span>' : !n && UP.bars !== false ? (() => { const f = reiheFill(r); return '<span class="bar-mini bar-fill" title="' + (f.pc ? "Füllstand: " + f.nd + (f.nd === 1 ? " Dokument" : " Dokumente") + (f.nm ? " in " + f.nm + (f.nm === 1 ? " Materialsammlung" : " Materialsammlungen") : "") + (f.im ? ", " + f.im + " Bilder/Ausschnitte" : "") + (f.tx ? ", Notizen" : "") : "Leer – noch kein Material") + '"><i style="width:' + f.pc + '%"></i></span>'; })() : "") + "</button>";
+            kidsLinks(r) + (pl && n && UP.bars !== false ? '<span class="bar-mini" title="' + pl + " von " + n + ' Lektionen ausgearbeitet"><i style="width:' + Math.round(pl / n * 100) + '%"></i></span>' : !n && UP.bars !== false ? (() => { const f = reiheFill(r); if (!f.pc) return ""; return '<span class="bar-mini bar-fill" title="' + (f.pc ? "Füllstand: " + f.nd + (f.nd === 1 ? " Dokument" : " Dokumente") + (f.nm ? " in " + f.nm + (f.nm === 1 ? " Materialsammlung" : " Materialsammlungen") : "") + (f.im ? ", " + f.im + " Bilder/Ausschnitte" : "") + (f.tx ? ", Notizen" : "") : "Leer – noch kein Material") + '"><i style="width:' + f.pc + '%"></i></span>'; })() : "") + "</button>";
       };
       let sec = '<section class="jp-col' + (y >= 5 ? " jp-other" : "") + '" data-col="' + y + '"><div class="jp-head"><span class="yr">' + YEAR_SHORT[y] + '</span><span class="sum" title="' + sum + ' Lektionen">· ' + sum + " L</span></div><div class=\"jp-box\" data-box=\"" + y + "\"><div class=\"jp-items\" data-zone=\"act\" data-year=\"" + y + "\">" +
         litSplit(act, itemHtml) + "</div>" +
@@ -8658,11 +8729,33 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     nb.setAttribute("aria-pressed", String(on)); nb.textContent = !on && nn ? "Notizen (" + nn + ")" : "Notizen"; lay.classList.toggle("no-notes", !on);
   }
 
+  // Reihen-Liste: Schuljahr wählen (10.12.2026)
+  function yearMenu(btn) {
+    if ($("#cmenu") && $("#cmenu").dataset.k === "yp") { closeMenu(); return; }
+    closeMenu();
+    const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.dataset.k = "yp"; m.setAttribute("role", "menu");
+    m.innerHTML = YEARS.map((y) => '<button type="button" role="menuitemradio" aria-checked="' + (y === U.year) + '" data-ym="' + y + '"><span class="ck">' + (y === U.year ? "●" : "") + "</span>" + YEAR_SHORT[y] + "</button>").join("");
+    m.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ym]"); if (!b) return; closeMenu(); U.year = +b.dataset.ym; U.sel = null; renderU(); });
+    document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.left = Math.round(r.left) + "px"; m.style.top = Math.round(r.bottom + 4) + "px";
+    setTimeout(() => { const off = (ev) => { if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
+  }
+  // Reihe oben: weitere Werkzeuge im «⋯»
+  function rToolsMenu(btn) {
+    if ($("#cmenu") && $("#cmenu").dataset.k === "rt") { closeMenu(); return; }
+    closeMenu();
+    const items = [["#r-folder-ed", "✎", "Ordner wählen …"], ["#r-master", "◆", "Zur Masterreihe machen"], ["#r-print", "🖨", "Ganze Reihe drucken"], null, ['[data-move="-1"]', "↑", "In der Liste nach oben"], ['[data-move="1"]', "↓", "In der Liste nach unten"]].filter((x) => !x || btn.parentNode.querySelector(x[0]));
+    const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.dataset.k = "rt"; m.setAttribute("role", "menu");
+    m.innerHTML = items.map((x, k) => (x ? '<button type="button" role="menuitem" data-rt="' + k + '"><span class="ck">' + x[1] + "</span>" + x[2] + "</button>" : '<div class="cm-sep"></div>')).join("");
+    m.addEventListener("click", (ev) => { const b = ev.target.closest("[data-rt]"); if (!b) return; const x = items[+b.dataset.rt]; closeMenu(); const t = btn.parentNode.querySelector(x[0]); if (t) t.click(); });
+    document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 4) + "px"; m.style.left = Math.round(Math.max(8, r.right - m.offsetWidth)) + "px";
+    setTimeout(() => { const off = (ev) => { if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
+  }
   function renderRSide() {
-    $("#r-years").innerHTML = YEARS.map((y) => '<button type="button" data-year="' + y + '" aria-pressed="' + (y === U.year) + '">' + YEAR_SHORT[y] + "</button>").join("");
+    $("#r-years").innerHTML = '<button type="button" class="r-yp" id="r-yp" aria-haspopup="menu" title="Schuljahr wählen">' + YEAR_SHORT[U.year] + ' ▾</button><small id="r-ycount"></small>';
     $("#u-cross").setAttribute("aria-pressed", String(UP.cross));
     const y = U.year, rs = dropKids(sideList(y)), act = rs.filter(([, r]) => !isParked(r, y)), pk = rs.filter(([, r]) => isParked(r, y)), pOpen = !!PARK_OPEN[y];
     const row = ([id, r]) => { const sh = subsHtml(id, r); return '<button type="button" draggable="true" data-sel="' + id + '" data-rid="' + id + '" aria-current="' + (id === U.sel) + '" title="Öffnen · Ziehen zum Anordnen"><span>' + msArrow(id) + (r.master ? '<span class="ms-mark">◆ </span>' : "") + litMark(r) + esc(r.title || "Ohne Titel") + sh.after + sh.list + kidsLinks(r) + '</span><span class="n">' + (effL(r) ? effL(r) + " L" : "") + "</span></button>"; };
+    { const c = $("#r-ycount"); if (c) c.textContent = rs.length ? rs.length + (rs.length === 1 ? " Reihe" : " Reihen") : ""; }
     $("#r-list").innerHTML = rs.length
       ? '<div class="rl-zone" data-zone="act">' + litSplit(act, row) + "</div>" +
         '<button type="button" class="jp-park-tog' + (pk.length ? "" : " empty") + '" data-parktog="' + y + '" aria-expanded="' + pOpen + '" title="' + (pk.length ? (pOpen ? "Ausgeblendete Reihen einklappen" : "Ausgeblendete Reihen zeigen") + " · Reihen hierher ziehen zum Ausblenden" : "Reihen hierher ziehen, um sie auszublenden") + '"><span class="pk-in">✿' + (pk.length ? " " + pk.length + " ausgeblendet " + (pOpen ? "▾" : "▸") : "") + "</span></button>" +
@@ -8765,8 +8858,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const mainDocs = it.head ? (ch.mainFiles || []).map((f) => '<button type="button" class="doc" data-open-cfile="' + esc(c.rid) + "|" + esc(f.id) + '" title="Hauptdokument der Unterreihe ansehen"><span class="tag">' + typeTag(f) + "</span><span>" + esc(f.name) + "</span></button>").join("") : "";
     return (it.head ? strip("Unterreihe · " + totalL(ch) + " L") : "") + '<div class="lesson ms-l' + (it.head ? " ms-first" : "") + (it.moved ? " ms-moved" : "") + '" data-crid="' + esc(c.rid) + '" data-clid="' + i + '"' + (it.moved ? ' data-cmoved="1"' : "") + '><div class="lh"><div class="lh-top"><b' + (r.klasse ? "" : ' class="l-drag" draggable="true" data-cldrag="' + esc(c.rid) + "|" + i + '" title="Ziehen: an eine andere Stelle, in eine andere Unterreihe oder zwischen die Lektionen der Masterreihe (dann gehört sie zur Masterreihe) · Rechtsklick (lange drücken): Menü"') + ">" + it.L + "·" + lessonLabel(i, it.s) + "</b>" +
       '<button type="button" class="lexp' + (more ? " on" : "") + '" data-clexp="' + esc(c.rid) + "|" + i + '" title="Gross öffnen – Änderungen gelten auch in der Unterreihe" aria-label="Lektion gross öffnen">+</button></div>' +
-      '<div class="ph ro">' + esc(phaseOf(ch, i)) + "" + "</div></div>" +
-      cellHtml2('data-rf="cov.' + esc(c.rid) + "." + i + '" aria-label="' + it.L + "·" + lessonLabel(i, it.s) + '"', x.html, { color: x.color, more, head: cap }) +
+      '<div class="ph ro' + (phDup(phaseOf(ch, i), x.html) ? " dup" : "") + '">' + esc(phaseOf(ch, i)) + "" + "</div></div>" +
+      cellHtml2('data-rf="cov.' + esc(c.rid) + "." + i + '" aria-label="' + it.L + "·" + lessonLabel(i, it.s) + '"', x.html, { color: x.color, more, lz: true, head: cap }) +
       '<div class="ldocs">' + mainDocs + (x.files || []).map((f) => '<button type="button" class="doc" data-open-cfile="' + esc(c.rid) + "|" + esc(f.id) + "|" + i + '"><span class="tag">' + typeTag(f) + "</span><span>" + esc(f.name) + "</span></button>").join("") + "</div></div>";
   }
   // Materialsammlung einer Unterreihe in der Masterreihe: wird direkt in der Unterreihe gespeichert
@@ -8808,8 +8901,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         (dates ? '<div class="ldates">' + Array.from({ length: s }, (_, part) => { const key = U.sel + "|" + i + "|" + part, sl = dates.map[key], om = dates.omit.has(key), pin = dates.pins[key];
           return '<button type="button" class="ldate' + (om || !sl ? " none" : "") + (pin && sl ? " pin" : "") + '" data-ldate="' + i + "|" + part + '" title="Datum ändern oder Lektion herausnehmen">' + (om ? "ohne Datum" : sl ? esc(WD[fromKey(sl.date).getDay()] + " " + fmt(fromKey(sl.date)).slice(0, 6) + " " + sl.from) : "noch kein Datum") + "</button>"; }).join("") + "</div>" : "") +
         (s > 1 ? '<button type="button" class="split-btn" data-unmerge="' + i + '" title="L' + (i + s) + ' wieder als eigenes Feld abtrennen">trennen</button>' : "") +
-        '<div class="ph" contenteditable="true" role="textbox" data-phase="' + i + '" data-ph="Phase …" aria-label="Phase ' + esc(lname(r, i, s)) + '">' + esc(phaseOf(r, i)) + "</div></div>" +
-        cellHtml2('data-rf="lessons.' + i + '" id="l-' + i + '" aria-label="' + lessonLabel(i, s) + '"', r.lessons[i], { color: m.color, more, cellAttrs: ' data-lesson="' + i + '"' }) +
+        '<div class="ph' + (phDup(phaseOf(r, i), r.lessons[i]) ? " dup" : "") + '" contenteditable="true" role="textbox" data-phase="' + i + '" data-ph="Phase …" aria-label="Phase ' + esc(lname(r, i, s)) + '">' + esc(phaseOf(r, i)) + "</div></div>" +
+        cellHtml2('data-rf="lessons.' + i + '" id="l-' + i + '" aria-label="' + lessonLabel(i, s) + '"', r.lessons[i], { color: m.color, more, lz: true, cellAttrs: ' data-lesson="' + i + '"' }) +
         '<div class="ldocs">' + filesHtml(m.files, i) + "</div></div>" + matAt(i);
     }).join("") + chAt(1e9) + lnRowHtml(r, mp.placed) + hiddenNote(r);
   }
@@ -9294,7 +9387,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     rSnapBase(U.sel); setTimeout(rUndoBtn, 0); if (!target) uebLayout(box, r, U.sel); rSumWire(box);
     box.innerHTML =
       '<div class="r-top">' + (mastersOf(U.sel).length ? '<button type="button" class="ms-up-btn" data-goto="' + mastersOf(U.sel)[0][0] + '" title="Unterreihe von: ' + esc(mastersOf(U.sel).map(([, m]) => m.title || "Reihe").join(", ")) + ' – klicken öffnet die Masterreihe">↳</button>' : "") + '<input class="r-title" id="r-title" data-rf="title" value="' + esc(r.title || "") + '" aria-label="Titel der Reihe" placeholder="Titel der Reihe">' +
-      '<div class="r-tools"><button class="btn ghost" type="button" id="r-undo" disabled title="Noch nichts rückgängig zu machen" aria-label="Rückgängig">↶</button>' + '<button class="btn ghost' + (r.folder ? " has-folder" : "") + '" type="button" id="r-folder" title="' + (r.folder ? "Ordnerpfad kopieren: " + esc(r.folder) : "Ordner auf dem Computer hinterlegen") + '">📁 Ordner</button>' + (window.ZLOCAL ? '<button class="btn ghost" type="button" id="r-folder-ed" title="Ordner wählen oder ändern" aria-label="Ordner wählen">✎</button>' : "") + '' + (r.klasse ? "" : r.master ? '<button class="btn ghost ms-btn" type="button" id="r-mlist" aria-haspopup="menu" title="Unterreihen dieser Masterreihe">◆ Unterreihen (' + childrenOf(r).length + ') ▾</button>' : '<button class="btn ghost" type="button" id="r-master" title="Diese Reihe zur Masterreihe machen, um Unterreihen hinzuzufügen">◆ Masterreihe</button>') + '<button class="btn ghost" type="button" id="r-print" title="Ganze Reihe als Lektionsplanung drucken" aria-label="Drucken">🖨</button><button class="btn ghost" type="button" data-move="-1" title="Reihe in der Liste nach oben schieben" aria-label="Reihe nach oben">↑</button><button class="btn ghost" type="button" data-move="1" title="Reihe in der Liste nach unten schieben" aria-label="Reihe nach unten">↓</button></div></div>' +
+      '<div class="r-tools"><button class="btn ghost" type="button" id="r-undo" disabled title="Noch nichts rückgängig zu machen" aria-label="Rückgängig">↶</button>' + '<button class="btn ghost' + (r.folder ? " has-folder" : "") + '" type="button" id="r-folder" title="' + (r.folder ? "Ordnerpfad kopieren: " + esc(r.folder) : "Ordner auf dem Computer hinterlegen") + '">📁 Ordner</button>' + (window.ZLOCAL ? '<button class="btn ghost r-tx" type="button" id="r-folder-ed" title="Ordner wählen oder ändern" aria-label="Ordner wählen">✎</button>' : "") + '' + (r.klasse ? "" : r.master ? '<button class="btn ghost ms-btn" type="button" id="r-mlist" aria-haspopup="menu" title="Unterreihen dieser Masterreihe">◆ Unterreihen (' + childrenOf(r).length + ') ▾</button>' : '<button class="btn ghost r-tx" type="button" id="r-master" title="Diese Reihe zur Masterreihe machen, um Unterreihen hinzuzufügen">◆ Masterreihe</button>') + '<button class="btn ghost r-tx" type="button" id="r-print" title="Ganze Reihe als Lektionsplanung drucken" aria-label="Drucken">🖨</button><button class="btn ghost r-tx" type="button" data-move="-1" title="Reihe in der Liste nach oben schieben" aria-label="Reihe nach oben">↑</button><button class="btn ghost r-tx" type="button" data-move="1" title="Reihe in der Liste nach unten schieben" aria-label="Reihe nach unten">↓</button><button class="btn ghost r-tmore" type="button" id="r-tmore" aria-haspopup="menu" title="Weitere: Ordner wählen, Masterreihe, Drucken, Verschieben" aria-label="Weitere">⋯</button></div></div>' +
       rSumHtml(r) + '<div class="r-ang" id="r-ang"' + (rAngOpen() ? "" : " hidden") + '>' +
       '<div class="r-meta"><label>Lektionen <input type="number" min="0" max="60" id="r-lekt" data-rf="lektionen" value="' + (r.lektionen ?? "") + '"></label>' + '<span class="ln-sum" id="r-lnsum">' + lnSumText(r) + "</span>" +
       '<label>Leistungsnachweis <input type="text" id="r-ln" data-rf="ln" list="ln-list" value="' + esc(r.ln || "") + '" placeholder="z. B. Prüfung, Abgabe"></label>' +
@@ -9320,7 +9413,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       '<select id="r-rel-add" aria-label="Andere Reihe verknüpfen"><option value="">+ Reihe verknüpfen …</option>' + relOptions(r) + "</select>" +
       '<input type="text" id="r-relnote" data-rf="relnote" value="' + esc(r.relnote || "") + '" placeholder="Notiz, z. B. baut auf Reihe XY auf"></div>' +
       '<div class="r-foot"><button class="btn ghost danger" type="button" id="r-del" title="' + (r.klasse ? "Diese Kopie aus der Klasse entfernen" : "Reihe löschen – es wird nochmals nachgefragt") + '">' + (r.klasse ? "Aus Klasse entfernen" : "Reihe löschen") + "</button></div></details>" +
-      '<details class="hint"><summary title="Hilfe anzeigen">ⓘ Hilfe</summary><p class="help">Doppelklick auf ein Feld zum Schreiben, <kbd>Alt</kbd> + <kbd>Enter</kbd> für eine neue Zeile. Beim Schreiben erscheint oben rechts ein Plus für die ausführliche Planung und Dokumente. Die Linie zwischen zwei Lektionen anklicken, um sie als Doppellektion zu verbinden oder zu einem Feld zusammenzulegen. Rechtsklick auf eine angewählte Lektion für die Farbe. Die Phase unter L1, L2 … können Sie direkt anpassen.</p></details>';
+      '<details class="hint"><summary title="Hilfe anzeigen">ⓘ Hilfe</summary><p class="help">Doppelklick auf ein Feld zum Schreiben, <kbd>Alt</kbd> + <kbd>Enter</kbd> für eine neue Zeile. Bei den Lektionen: erste Zeile = Titel, jede weitere Zeile = ein Punkt (angezeigt mit « · » dazwischen); <kbd>Enter</kbd> beginnt einen neuen Punkt, zweimal <kbd>Enter</kbd> beendet das Schreiben. Beim Schreiben erscheint oben rechts ein Plus für die ausführliche Planung und Dokumente. Die Linie zwischen zwei Lektionen anklicken, um sie als Doppellektion zu verbinden oder zu einem Feld zusammenzulegen. Rechtsklick auf eine angewählte Lektion für die Farbe. Die Phase unter L1, L2 … können Sie direkt anpassen.</p></details>';
   }
 
   function saveReihe(id, delay) {
@@ -9506,6 +9599,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // --- Felder in den Reihen: auswählen, Doppelklick zum Schreiben ---
   function uStart(t, ev) {
     if (t.isContentEditable) return;
+    if (t.classList.contains("lz")) { t.innerHTML = lzEditHtml(t); t._lzEnter = false; ev = null; }
     t.contentEditable = "true"; t.closest(".cell").classList.add("editing"); t.focus({ preventScroll: true });
     if (!(ev && caretAtPoint(t, ev.clientX, ev.clientY))) caretToEnd(t);
   }
@@ -9515,6 +9609,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const s = getSelection(); if (s.anchorNode && t.contains(s.anchorNode)) s.removeAllRanges();
     hideFmt();
     if (U.sel) uFlush("r:" + U.sel);
+    if (t.classList.contains("lz")) t.innerHTML = lzShow(t.innerHTML);
   }
   function uNeighbour(t, dir) {
     const all = [...t.closest(".r-editor").querySelectorAll(".ucell .inp")];
@@ -9541,9 +9636,11 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       return;
     }
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); uStop(t); return; }
-    if (e.key !== "Enter") return;
+    if (e.key !== "Enter") { t._lzEnter = false; return; }
     e.preventDefault();
     if (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) { lineBreak(); return; }
+    if (t.classList.contains("lz") && !t._lzEnter) { lineBreak(); t._lzEnter = true; return; }
+    if (t._lzEnter) { document.execCommand("delete"); t._lzEnter = false; }
     uStop(t);
     const n = uNeighbour(t, 1); (n || t).focus();
   });
@@ -9560,7 +9657,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   uEl.addEventListener("pointerdown", (e) => {
     const g = e.target.closest && e.target.closest(".mat-gut"); if (!g || e.button !== 0) return;
     e.preventDefault(); e.stopPropagation(); g.setPointerCapture(e.pointerId); g.classList.add("on"); const row = g.closest(".lesson");
-    const mv = (ev) => { const rc = row.getBoundingClientRect(), w = Math.max(200, Math.min(rc.width - 170 - 140, rc.right - ev.clientX)); document.documentElement.style.setProperty("--mdw", w + "px"); };
+    const mv = (ev) => { const rc = row.getBoundingClientRect(), w = Math.max(200, Math.min(rc.width - 130 - 140, rc.right - ev.clientX)); document.documentElement.style.setProperty("--mdw", w + "px"); };
     const up = () => { g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.classList.remove("on"); try { localStorage.setItem("zp-mdw", getComputedStyle(document.documentElement).getPropertyValue("--mdw").trim()); } catch (err) {} };
     g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up);
   }, true);
@@ -10456,6 +10553,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (b.dataset.addyear != null) { addReihe(+b.dataset.addyear); return; }
     if (b.id === "r-add") { addReihe(U.year); return; }
     if (b.dataset.year != null) { U.year = +b.dataset.year; U.sel = null; renderU(); return; }
+    if (b.id === "r-yp") { yearMenu(b); return; }
+    if (b.id === "r-tmore") { rToolsMenu(b); return; }
     if (b.dataset.sel) { U.sel = b.dataset.sel; renderU(); return; }
     if (b.dataset.move) { moveReihe(+b.dataset.move); return; }
     if (b.id === "u-prio") { UP.prio = !UP.prio; saveUP(); renderU(); return; }
