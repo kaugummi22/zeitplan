@@ -2963,7 +2963,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       <label class="sp-show"><input type="checkbox" id="t-showhol" checked> Ferien anzeigen</label>
       <button type="button" class="btn ghost" id="t-hol">Ferien eintragen</button>
       <button type="button" class="btn ghost" id="t-ser">↻ Regelmässige Termine</button>
-      <button type="button" class="btn ghost" id="t-undo" hidden>↶ Rückgängig</button>
+      <button type="button" class="btn ghost" id="t-undo" disabled title="Noch nichts rückgängig zu machen">↶ Rückgängig</button>
       <button type="button" class="btn ghost" id="t-next" hidden title="Offene To-dos von heute (und den letzten Tagen) auf den nächsten Tag schieben">⇢ To-dos weiterschieben</button>
       <span class="status" id="status"></span>
     </div>
@@ -3150,6 +3150,15 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     timers[key] = setTimeout(() => writeDay(key), delay ?? 700);
   }
   function flush(key) { if (timers[key]) { clearTimeout(timers[key]); writeDay(key); } }
+  // Rückgängig für alle Änderungen an Terminen: Stand beim letzten Speichern bzw. Laden pro Tag (TBASE), jede Speicherung mit Änderung = ein Schritt
+  const TBASE = {}, TSKIP = new Set();
+  const tKey = (d) => (d && !dayEmpty(d) ? JSON.stringify(normDay(d)) : "null");
+  function tUndoNote(key, clean) {
+    const now = tKey(clean), prev = key in TBASE ? TBASE[key] : "null"; TBASE[key] = now;
+    if (TSKIP.delete(key) || prev === now || typeof MV === "undefined") return;
+    MV.undo.push({ snap: { [key]: prev === "null" ? null : normDay(JSON.parse(prev)) }, msg: "Änderung am " + mvName(key, "").replace(/\s+$/, "") }); if (MV.undo.length > 60) MV.undo.shift();
+    mvBtn();
+  }
   function writeDay(key) {
     delete timers[key];
     const d = state.days[key];
@@ -3165,6 +3174,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       if (!clean[s].todo) { delete clean[s].todo; delete clean[s].done; } if (!clean[s].done) delete clean[s].done;
     }
     if (d && !isDefaultW(d.widths)) clean.widths = d.widths.slice();
+    try { tUndoNote(key, clean); } catch (e) { console.error(e); }
     if (state.local) { lsSave(); dirty.delete(key); setStatus("Gespeichert (nur in diesem Browser)"); return; }
     setStatus("Speichert …");
     enqueue("day:" + key, async () => {
@@ -4505,7 +4515,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
           '<button type="button" role="menuitem" data-split="">' + ico("") + "Alle Einträge verbinden</button>") +
       (() => { const i = SPAN_SLOTS.indexOf(slot); if (i < 0) return ""; const w = effW(key), dw = (state.days[key] || {}).widths;
         return (i < 2 && w[i] > 0 && w[i + 1] > 0 && slotEmpty((state.days[key] || {})[SPAN_SLOTS[i + 1]]) ? '<hr><button type="button" role="menuitem" data-wjoin="1">' + ico('<path d="M10 5l3 3-3 3M3 8h10"/>') + "Mit dem Feld rechts verbinden</button>" : "") +
-          (dw && !isDefaultW(dw) ? '<button type="button" role="menuitem" data-wreset="1">' + ico('<path d="M8 2v12"/>') + "Felder wieder trennen</button>" : ""); })();
+          (dw && !isDefaultW(dw) ? '<button type="button" role="menuitem" data-wreset="1">' + ico('<path d="M8 2v12"/>') + "Felder wieder trennen</button>" : ""); })() +
+      (!slotEmpty(xx) ? '<hr><button type="button" role="menuitem" class="cm-danger" data-tdel="1">' + ico('<path d="M5 5l6 6M11 5l-6 6"/>') + (curSplit ? "Ganzes Feld löschen (alle Einträge) …" : "Feld löschen …") + "</button>" : "");
     m.addEventListener("mousedown", (ev) => ev.preventDefault());
     m.addEventListener("click", (ev) => {
       const b = ev.target.closest("button"); if (!b) return;
@@ -4521,6 +4532,12 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         return;
       }
       if (b.dataset.tnext) { tnMove(tnOpen); return; }
+      if (b.dataset.tdel) {
+        const nm = mvName(key, slot), tx = htmlToPlain(richOf(xx, 1) || xx.text || "").trim().split("\n")[0];
+        if (!confirm("Feld «" + nm + "»" + (tx ? " mit «" + (tx.length > 50 ? tx.slice(0, 50) + "…" : tx) + "»" : "") + " löschen?" + (curSplit ? " Alle " + np + " Einträge darin werden gelöscht." : "") + "\n\nMit «↶ Rückgängig» oben lässt es sich zurückholen.")) return;
+        const ae = document.activeElement; if (ae && ae.blur) ae.blur();
+        if (state.days[key]) delete state.days[key][slot]; scheduleSave(key, 0); render(); return;
+      }
       if (b.dataset.todo) { const xx2 = slotOf(key, slot), f = "todo" + sfp; if (xx2[f]) { delete xx2[f]; delete xx2["done" + sfp]; } else xx2[f] = true; scheduleSave(key, 0); const ae = document.activeElement; if (ae && ae.blur) ae.blur(); render(); return; }
       if (b.dataset.split !== undefined) setSplit(key, slot, b.dataset.split);
       else if (b.dataset.psplit) splitPart(key, slot, part);
@@ -4571,7 +4588,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // ---------- Einträge mit der Maus auf einen anderen Tag ziehen (Computer) ----------
   // Leeres Ziel: Eintrag wird verschoben. Besetztes Ziel: die beiden Einträge tauschen den Platz. «↶ Rückgängig» oben und Strg+Z.
   const MV = { undo: [], skipClick: false };
-  function mvBtn() { const b = $("#t-undo"); if (b) { b.hidden = !MV.undo.length; b.title = MV.undo.length ? "Rückgängig: " + MV.undo[MV.undo.length - 1].msg + " (Strg+Z)" : ""; } }
+  function mvBtn() { const b = $("#t-undo"); if (b) { b.disabled = !MV.undo.length; b.title = MV.undo.length ? "Rückgängig: " + MV.undo[MV.undo.length - 1].msg + " (Strg+Z)" : "Noch nichts rückgängig zu machen"; } }
   function mvToast(msg) {
     const old = $("#ln-toast"); if (old) old.remove();
     const t = document.createElement("div"); t.id = "ln-toast"; t.className = "ln-toast"; t.setAttribute("role", "status");
@@ -4589,7 +4606,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     state.days[k2] = state.days[k2] || {}; state.days[k2][s2] = a;
     if (swap) state.days[k1][s1] = b; else delete state.days[k1][s1];
     const msg = (swap ? "Getauscht mit " : "Verschoben auf ") + mvName(k2, s2);
-    MV.undo.push({ snap, msg }); if (MV.undo.length > 30) MV.undo.shift();
+    MV.undo.push({ snap, msg }); if (MV.undo.length > 60) MV.undo.shift();
+    TSKIP.add(k1); TSKIP.add(k2);
     scheduleSave(k1, 0); if (k2 !== k1) scheduleSave(k2, 0);
     const ae = document.activeElement; if (ae && ae.blur && ae.closest && ae.closest("#list")) ae.blur();
     render(); mvBtn(); mvToast(msg + ".");
@@ -4597,7 +4615,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   }
   function mvUndo() {
     const u = MV.undo.pop(); if (!u) return;
-    for (const [k, d] of Object.entries(u.snap)) { if (d) state.days[k] = d; else delete state.days[k]; scheduleSave(k, 0); }
+    for (const [k, d] of Object.entries(u.snap)) { if (d) state.days[k] = d; else delete state.days[k]; TSKIP.add(k); scheduleSave(k, 0); }
     const ae = document.activeElement; if (ae && ae.blur && ae.closest && ae.closest("#list")) ae.blur();
     render(); mvBtn();
     try { tdKick(); } catch (e) {}
@@ -14922,7 +14940,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     let db = null;
     try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
     if (!db) {
-      state.local = true; lsLoad(); render(); renderNotes(); renderU();
+      state.local = true; lsLoad(); for (const k of Object.keys(state.days)) TBASE[k] = tKey(state.days[k]); render(); renderNotes(); renderU();
       setStatus("Gespeichert wird nur in diesem Browser.");
       return;
     }
@@ -14961,6 +14979,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const days = {};
       snap.docs.forEach((doc) => { const v = doc.data(); if (v) days[doc.id] = normDay(v); });
       for (const k of dirty) if (state.days[k]) days[k] = state.days[k];
+      for (const k of Object.keys(TBASE)) if (!dirty.has(k) && !days[k]) TBASE[k] = "null";
+      for (const k of Object.keys(days)) if (!dirty.has(k)) TBASE[k] = tKey(days[k]);
       state.days = days; state.daysIn = true;
       if (!$("#ov")) render();
       tdKick(TD.at ? 6000 : 2500);
