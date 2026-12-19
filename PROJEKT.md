@@ -205,7 +205,7 @@ umfrage/index.html    ← Abstimmungsseite für die Handys der Klasse (eigenstä
   7. Reihe unten (Unterpunkte bis Fuss) in «Weitere Angaben ▸» (`#r-more`, offen/zu in `zp-rmore`).
 - Planung-Vorschläge 8–11 (10.12. bestätigt, 12 «Vorlagen» abgelehnt):
   8. Jahresplan-Karten: Mehrfach-Reihen gestrichelt/blass mit ⧉ (Text «Mehrfach-Reihe aus» ausgeblendet), Unterreihen einzeilig mit « · », leere Füllbalken weg.
-  9. Reihen-Liste: Schuljahr über «1. SJ ▾» (`#r-yp`, `yearMenu()`), Anzahl Reihen daneben, gewählte Reihe hell mit Strich links.
+  9. Reihen-Liste: gewählte Reihe hell mit Strich links. Schuljahr seit 19.12.2026 wieder als Raster in einer Zeile (Wunsch Katharina: alle immer sichtbar, frei hin- und herklicken; keine Aufklapp-Liste): «LZG 1. 2. 3. 4.», «⋯» = Anderes, gestricheltes «L» = Einzellektionen (`.r-ygrid`, `data-year`), darunter voller Name und Anzahl Reihen.
   10. Reihe oben: ✎, Masterreihe, 🖨, ↑↓ im «⋯» (`#r-tmore`, `rToolsMenu()`, Knöpfe `.r-tx` versteckt und per `.click()` ausgelöst); Leitfrage-/Hauptdokumente-Beschriftung nur, wenn leer.
   11. Lektionen-Tabelle: Spalte `--lcw` 136px, ⋮/+ nur beim Darüberfahren (Touch: immer), Phase ausgeblendet, wenn sie gleich der ersten Zeile ist (`.ph.dup`).
 - Kurznotiz der Lektion (`lzParts`/`lzShow`/`lzEditHtml`): erste Zeile = Titel (fett), weitere Zeilen und « · »-Teile = Punkte, angezeigt mit « · ». Nur Anzeige; gespeichert wird der Text. Beim Schreiben: jeder Punkt eine Zeile, Enter = neuer Punkt, zweimal Enter = fertig. Nicht bei Listen/Absätzen (dann unverändert).

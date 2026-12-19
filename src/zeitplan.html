@@ -303,10 +303,18 @@ body .jp-item .jp-kids > span::before, body #r-list .jp-kids > span::before { co
 body .jp-item .jp-kids > span + span::before, body #r-list .jp-kids > span + span::before { content: " · "; color: var(--muted); }
 .jp-item .bar-mini { height: 2px; }
 /* 9 Reihen-Liste */
-.r-ypick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 0 2px; }
-.r-ypick .r-yp { font: inherit; font-weight: 700; font-size: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; color: var(--ink); cursor: pointer; }
-.r-ypick .r-yp:hover { border-color: var(--accent); }
-.r-ypick small { color: var(--muted); font-size: 0.8rem; }
+.r-ypick { display: block; padding: 0 2px; }
+.r-ygrid { display: grid; grid-template-columns: 1.35fr repeat(6, minmax(0, 1fr)); gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.r-ygrid button { font: inherit; font-weight: 700; font-size: 0.9rem; border: 0; background: none; border-radius: 7px; padding: 5px 0; color: var(--muted); cursor: pointer; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.r-ygrid button:hover { background: var(--bg, #f3f5f8); color: var(--ink); }
+.r-ygrid button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.yg-sym { line-height: 1; }
+.yg-and { font-size: 1.15rem; letter-spacing: 0; }
+.yg-ein { font-size: 0.78rem; border: 1.5px dashed currentColor; border-radius: 4px; padding: 1px 4px; }
+.r-ycap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 4px 0; }
+.r-ycap b { font-size: 0.9rem; color: var(--ink); }
+.r-ycap small { color: var(--muted); font-size: 0.8rem; }
+html.phone .r-ygrid button { padding: 8px 0; }
 #r-list { border: 0; background: none; padding: 0; gap: 1px; align-content: start; grid-auto-rows: max-content; }
 #r-list button[data-rid] { padding: 7px 10px; border-radius: 6px; }
 #r-list button[aria-current="true"] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
@@ -8903,16 +8911,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     nb.setAttribute("aria-pressed", String(on)); nb.textContent = !on && nn ? "Notizen (" + nn + ")" : "Notizen"; lay.classList.toggle("no-notes", !on);
   }
 
-  // Reihen-Liste: Schuljahr wählen (10.12.2026)
-  function yearMenu(btn) {
-    if ($("#cmenu") && $("#cmenu").dataset.k === "yp") { closeMenu(); return; }
-    closeMenu();
-    const m = document.createElement("div"); m.className = "cmenu"; m.id = "cmenu"; m.dataset.k = "yp"; m.setAttribute("role", "menu");
-    m.innerHTML = YEARS.map((y) => '<button type="button" role="menuitemradio" aria-checked="' + (y === U.year) + '" data-ym="' + y + '"><span class="ck">' + (y === U.year ? "●" : "") + "</span>" + YEAR_SHORT[y] + "</button>").join("");
-    m.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ym]"); if (!b) return; closeMenu(); U.year = +b.dataset.ym; U.sel = null; renderU(); });
-    document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.left = Math.round(r.left) + "px"; m.style.top = Math.round(r.bottom + 4) + "px";
-    setTimeout(() => { const off = (ev) => { if (!m.isConnected) { document.removeEventListener("mousedown", off, true); return; } if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
-  }
   // Reihe oben: weitere Werkzeuge im «⋯»
   function rToolsMenu(btn) {
     if ($("#cmenu") && $("#cmenu").dataset.k === "rt") { closeMenu(); return; }
@@ -8925,7 +8923,9 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     setTimeout(() => { const off = (ev) => { if (!m.isConnected) { document.removeEventListener("mousedown", off, true); return; } if (!m.contains(ev.target) && ev.target !== btn) { closeMenu(); document.removeEventListener("mousedown", off, true); } }; document.addEventListener("mousedown", off, true); }, 0);
   }
   function renderRSide() {
-    $("#r-years").innerHTML = '<button type="button" class="r-yp" id="r-yp" aria-haspopup="menu" title="Schuljahr wählen">' + YEAR_SHORT[U.year] + ' ▾</button><small id="r-ycount"></small>';
+    // Schuljahr als Raster (19.12.2026): alle immer sichtbar, kurz beschriftet, Anderes/Einzellektionen als Symbol
+    const YG = ["LZG", "1.", "2.", "3.", "4.", '<span class="yg-sym yg-and" aria-hidden="true">⋯</span>', '<span class="yg-sym yg-ein" aria-hidden="true">L</span>'];
+    $("#r-years").innerHTML = '<div class="r-ygrid">' + YEARS.map((y) => '<button type="button" data-year="' + y + '" aria-pressed="' + (y === U.year) + '" title="' + YEAR_SHORT[y] + '" aria-label="' + YEAR_SHORT[y] + '">' + YG[y] + "</button>").join("") + '</div><div class="r-ycap"><b>' + YEAR_SHORT[U.year] + '</b><small id="r-ycount"></small></div>';
     $("#u-cross").setAttribute("aria-pressed", String(UP.cross));
     const y = U.year, rs = dropKids(sideList(y)), act = rs.filter(([, r]) => !isParked(r, y)), pk = rs.filter(([, r]) => isParked(r, y)), pOpen = !!PARK_OPEN[y];
     const row = ([id, r]) => { const sh = subsHtml(id, r); return '<button type="button" draggable="true" data-sel="' + id + '" data-rid="' + id + '" aria-current="' + (id === U.sel) + '" title="Öffnen · Ziehen zum Anordnen"><span>' + msArrow(id) + (r.master ? '<span class="ms-mark">◆ </span>' : "") + litMark(r) + esc(r.title || "Ohne Titel") + sh.after + sh.list + kidsLinks(r) + '</span><span class="n">' + (effL(r) ? effL(r) + " L" : "") + "</span></button>"; };
@@ -10744,7 +10744,6 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     if (b.dataset.addyear != null) { addReihe(+b.dataset.addyear); return; }
     if (b.id === "r-add") { addReihe(U.year); return; }
     if (b.dataset.year != null) { U.year = +b.dataset.year; U.sel = null; renderU(); return; }
-    if (b.id === "r-yp") { yearMenu(b); return; }
     if (b.id === "r-tmore") { rToolsMenu(b); return; }
     if (b.dataset.sel) { U.sel = b.dataset.sel; renderU(); return; }
     if (b.dataset.move) { moveReihe(+b.dataset.move); return; }
