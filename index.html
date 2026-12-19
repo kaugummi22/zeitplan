@@ -1452,11 +1452,22 @@ html.fit body { touch-action: pan-x pan-y; }
 .cmenu button[aria-checked="true"] { font-weight: 700; }
 .cmenu .sq { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); flex: none; }
 .cmenu svg.sq { border: 0; background: none; color: var(--muted); }
+.cmenu .sq.f-gelb { background: var(--c-gelb); } .cmenu .sq.f-gruen { background: var(--c-gruen); } .cmenu .sq.f-rost { background: var(--c-rost); } .cmenu .sq.f-apricot { background: var(--c-apricot); } .cmenu .sq.f-blau { background: var(--c-blau); } .cmenu .sq.f-rosa { background: var(--c-rosa); } .cmenu .sq.f-lila { background: var(--c-lila); } .cmenu .sq.f-grau { background: var(--c-grau); }
 .cmenu.viewmenu { grid-template-columns: auto auto; gap: 0 10px; max-width: calc(100vw - 16px); }
 .viewmenu .vm-col { display: grid; align-content: start; }
 .viewmenu .vm-col + .vm-col { border-left: 1px solid var(--line); padding-left: 10px; }
 @media (max-width: 620px) { .cmenu.viewmenu { grid-template-columns: auto; } .viewmenu .vm-col + .vm-col { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
 .cmenu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 2px; }
+.cmenu .cm-icons { display: flex; gap: 2px; padding: 1px 2px; }
+.cmenu button.cm-ib { padding: 5px; }
+.cmenu button.cm-ib svg.sq { width: 20px; height: 20px; color: var(--text, inherit); }
+.cmenu .cm-sub { position: relative; display: grid; }
+.cmenu .cm-arr { margin-left: auto; padding-left: 16px; color: var(--muted); font-size: 1.1em; line-height: 1; }
+.cmenu .cm-pop { display: none; position: absolute; left: calc(100% - 2px); top: -5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 4px; min-width: 150px; z-index: 1; }
+.cmenu.cm-left .cm-pop { left: auto; right: calc(100% - 2px); }
+.cmenu.cm-up .cm-pop { top: auto; bottom: -5px; }
+.cmenu .cm-sub:hover > .cm-pop, .cmenu .cm-sub.open > .cm-pop { display: grid; }
+.cmenu .cm-sub:hover > button, .cmenu .cm-sub.open > button { background: var(--accent-soft); }
 .more { display: flex; justify-content: center; padding: 8px; border-top: 1px solid var(--line); }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 6px; font-weight: 700; }
 .btn:hover { border-color: var(--accent); }
@@ -4580,23 +4591,32 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const ico = (d) => '<svg class="sq" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/>' + d + "</svg>";
     const xt = xx || {}, sfp = sfx(curSplit ? part : 1);
     const tnOpen = tnOpenOf(key).filter((it) => it.slot === slot && it.part === (curSplit ? part : 1));
-    m.innerHTML = (tnOpen.length ? '<button type="button" role="menuitem" data-tnext="1">' + ico('<path d="M5 8h6M9 5.5L11.5 8 9 10.5"/>') + "Offene To-dos auf den nächsten Tag</button>" : "") + (() => { const hp = tdpHas(richOf(xt, curSplit ? part : 1)) || !!xt["todo" + sfp]; return '<button type="button" role="menuitem" data-tdp="1">' + ico(hp ? '<path d="M5 5l6 6M11 5l-6 6"/>' : '<path d="M4.5 8.5l2.5 2.5 4.5-5"/>') + (hp ? "To-dos entfernen" : "To-do (zum Abhaken)") + "</button>"; })() + "<hr>" +
-      (curSplit ? '<div class="cm-title">Farbe dieses Eintrags</div>' : "") + FARBEN.map(([v, l], i) => (i === 4 ? "<hr>" : "") +
-      '<button type="button" role="menuitemradio" aria-checked="' + (v === pcur) + '" data-color="' + v + '"><span class="sq' + (v ? " f-" + v : "") + '"></span>' + l + "</button>").join("") +
-      "<hr>" +
-      (!curSplit ? '<button type="button" role="menuitem" data-split="v">' + ico('<path d="M8 2v12"/>') + "Teilen: nebeneinander</button>" +
-        '<button type="button" role="menuitem" data-split="h">' + ico('<path d="M2 8h12"/>') + "Teilen: untereinander</button>"
-        : (np < 4 ? '<button type="button" role="menuitem" data-psplit="1">' + ico(curSplit === "v" ? '<path d="M8 2v12"/>' : '<path d="M2 8h12"/>') + "Diesen Eintrag nochmals teilen</button>" : "") +
-          (part < np ? '<button type="button" role="menuitem" data-pjoin="1">' + ico(curSplit === "v" ? '<path d="M6 8h4"/>' : '<path d="M8 6v4"/>') + (curSplit === "v" ? "Mit dem Eintrag rechts verbinden" : "Mit dem Eintrag darunter verbinden") + "</button>" : "") +
-          (part > 1 ? '<button type="button" role="menuitem" data-pdel="1">' + ico('<path d="M6 8h4"/>') + (curSplit === "v" ? "Mit dem Eintrag links verbinden" : "Mit dem Eintrag darüber verbinden") + "</button>" : "") +
-          '<button type="button" role="menuitem" data-split="">' + ico("") + "Alle Einträge verbinden</button>") +
+    // Kompakt: oben eine Symbolzeile (Name erscheint beim Darüberfahren), darunter «Wichtigkeit ▸» und «Farbe ▸» als Untermenüs
+    const ib = (attrs, d, label) => '<button type="button" role="menuitem" class="cm-ib" ' + attrs + ' title="' + label + '" aria-label="' + label + '">' + ico(d) + "</button>";
+    const hp = tdpHas(richOf(xt, curSplit ? part : 1)) || !!xt["todo" + sfp];
+    const icons = ib('data-tdp="1"', hp ? '<path d="M5 5l6 6M11 5l-6 6"/>' : '<path d="M4.5 8.5l2.5 2.5 4.5-5"/>', hp ? "To-dos entfernen" : "To-do (zum Abhaken)") +
+      (!curSplit ? ib('data-split="v"', '<path d="M8 2v12"/>', "Teilen: nebeneinander") + ib('data-split="h"', '<path d="M2 8h12"/>', "Teilen: untereinander")
+        : (np < 4 ? ib('data-psplit="1"', curSplit === "v" ? '<path d="M8 2v12"/>' : '<path d="M2 8h12"/>', "Diesen Eintrag nochmals teilen") : "") +
+          (part > 1 ? ib('data-pdel="1"', curSplit === "v" ? '<path d="M10 5L7 8l3 3"/>' : '<path d="M5 10l3-3 3 3"/>', curSplit === "v" ? "Mit dem Eintrag links verbinden" : "Mit dem Eintrag darüber verbinden") : "") +
+          (part < np ? ib('data-pjoin="1"', curSplit === "v" ? '<path d="M6 5l3 3-3 3"/>' : '<path d="M5 6l3 3 3-3"/>', curSplit === "v" ? "Mit dem Eintrag rechts verbinden" : "Mit dem Eintrag darunter verbinden") : "") +
+          ib('data-split=""', '<path d="M4.5 8h7"/>', "Alle Einträge verbinden")) +
       (() => { const i = SPAN_SLOTS.indexOf(slot); if (i < 0) return ""; const w = effW(key), dw = (state.days[key] || {}).widths;
-        return (i < 2 && w[i] > 0 && w[i + 1] > 0 && slotEmpty((state.days[key] || {})[SPAN_SLOTS[i + 1]]) ? '<hr><button type="button" role="menuitem" data-wjoin="1">' + ico('<path d="M10 5l3 3-3 3M3 8h10"/>') + "Mit dem Feld rechts verbinden</button>" : "") +
-          (dw && !isDefaultW(dw) ? '<button type="button" role="menuitem" data-wreset="1">' + ico('<path d="M8 2v12"/>') + "Felder wieder trennen</button>" : ""); })() +
+        return (i < 2 && w[i] > 0 && w[i + 1] > 0 && slotEmpty((state.days[key] || {})[SPAN_SLOTS[i + 1]]) ? ib('data-wjoin="1"', '<path d="M10 5l3 3-3 3M3 8h10"/>', "Mit dem Feld rechts verbinden") : "") +
+          (dw && !isDefaultW(dw) ? ib('data-wreset="1"', '<path d="M8 2v12"/>', "Felder wieder trennen") : ""); })();
+    const opt = ([v, l]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === pcur) + '" data-color="' + v + '"><span class="sq' + (v ? " f-" + v : "") + '"></span>' + l + "</button>";
+    const sub = (name, items, has) => '<div class="cm-sub"><button type="button" role="menuitem" aria-haspopup="true" data-sub="1"><span class="sq' + (has && pcur ? " f-" + pcur : "") + '"></span>' + name + '<span class="cm-arr">›</span></button><div class="cm-pop" role="menu">' + items.map(opt).join("") + "</div></div>";
+    const isWicht = FARBEN.slice(1, 4).some(([v]) => v === pcur);
+    m.innerHTML = '<div class="cm-icons">' + icons + "</div><hr>" +
+      (curSplit ? '<div class="cm-title">Dieser Eintrag</div>' : "") +
+      sub("Wichtigkeit", FARBEN.slice(0, 4), isWicht) + sub("Farbe", [FARBEN[0]].concat(FARBEN.slice(4)), pcur && !isWicht) +
+      (tnOpen.length ? '<hr><button type="button" role="menuitem" data-tnext="1">' + ico('<path d="M5 8h6M9 5.5L11.5 8 9 10.5"/>') + "Offene To-dos auf den nächsten Tag</button>" : "") +
       (!slotEmpty(xx) ? '<hr><button type="button" role="menuitem" class="cm-danger" data-tdel="1">' + ico('<path d="M5 5l6 6M11 5l-6 6"/>') + (curSplit ? "Ganzes Feld löschen (alle Einträge) …" : "Feld löschen …") + "</button>" : "");
+    m.classList.add("cm-compact");
+    m.addEventListener("mouseover", (ev) => { const sb = ev.target.closest(".cm-sub"); m.querySelectorAll(".cm-sub.open").forEach((o) => { if (o !== sb) o.classList.remove("open"); }); });
     m.addEventListener("mousedown", (ev) => ev.preventDefault());
     m.addEventListener("click", (ev) => {
       const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.sub) { const sb = b.parentNode, was = sb.classList.contains("open"); m.querySelectorAll(".cm-sub.open").forEach((o) => o.classList.remove("open")); if (!was) sb.classList.add("open"); return; }
       closeMenu();
       if (b.dataset.tdp) {
         const x2 = slotOf(key, slot), old = !!x2["todo" + sfp]; tdpFromOld(x2, curSplit ? part : 1);
@@ -4629,6 +4649,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(e.clientX, innerWidth - r.width - 8)) + "px";
     m.style.top = Math.max(8, Math.min(e.clientY, innerHeight - r.height - 8)) + "px";
+    if (m.classList.contains("cm-compact")) { const r2 = m.getBoundingClientRect(); if (r2.right + 190 > innerWidth) m.classList.add("cm-left"); if (r2.top + 260 > innerHeight) m.classList.add("cm-up"); }
   });
   document.addEventListener("mousedown", (e) => { if (!e.target.closest("#cmenu")) closeMenu(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#cmenu")) { e.stopPropagation(); closeMenu(); } }, true);
