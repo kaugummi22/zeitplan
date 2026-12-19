@@ -101,6 +101,17 @@ nav.tabs button[aria-selected="true"], .seg button[aria-pressed="true"] { backgr
 .cal-l { font-size: 0.66rem; border-radius: 4px; padding: 0 4px; }
 .cal-l.skip { text-decoration: line-through; opacity: 0.6; }
 .cal-dayview { display: none; }
+.cal-d { position: relative; }
+.cal-plus { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; }
+.cal-d:hover .cal-plus, .cal-plus:focus-visible { opacity: 1; }
+.cal-plus:hover { background: var(--accent-soft); color: var(--accent); }
+.cad-sub { margin: -6px 0 0; color: var(--muted); }
+.cad-list { display: grid; gap: 8px; }
+.cad-b { display: grid; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.cad-b:hover, .cad-b:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.cad-b span { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.cad-b:not(.used) span { color: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
+.cad-b[disabled] { opacity: 0.5; cursor: default; }
 html.mob .layout { grid-template-columns: minmax(0, 1fr) !important; }
 /* Eingepasste Ansicht (Jahresplan, Termin-Tabelle am Handy): Leisten trotzdem in normaler Grösse */
 html.fit .bar, html.fit .k-vbar { zoom: calc(1 / var(--fitz, 0.33)); flex-wrap: wrap; }
@@ -702,6 +713,7 @@ html.mob .side-rz { display: none !important; }
   .cal-week .cal-e { font-size: 0.95rem; padding: 6px 8px; -webkit-line-clamp: unset; display: block; }
   .cal-week .cal-s { font-size: 0.7rem; }
   .cal-week .cal-l { font-size: 0.8rem; padding: 1px 6px; }
+  .cal-week .cal-plus { opacity: 1; width: 32px; height: 32px; top: 5px; right: 6px; font-size: 1.2rem; color: var(--accent); background: var(--accent-soft); }
   .cal-week .cal-d.empty .cal-n::after { content: "  – frei"; font-weight: 400; color: var(--muted); }
   .cal-month { gap: 3px; }
   .cal-month .cal-h { text-align: center; padding: 0 0 2px; font-size: 0.7rem; }
@@ -3719,7 +3731,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       const k = keyOf(d), day = state.days[k] || {}, wd = d.getDay();
       const out = !week && d.getMonth() !== a.getMonth();
       const hol = spGet().showHol ? holidayOf(k, "termine") : null;
-      let inner = '<button type="button" class="cal-n" data-copen="' + k + '|morgen" title="Tag öffnen">' + (week ? TAGE[wd].slice(0, 2) + " " : "") + d.getDate() + (d.getDate() === 1 && !week ? ". " + MONATE[d.getMonth()].slice(0, 3) : "") + "</button>";
+      let inner = (week ? '<button type="button" class="cal-plus" data-cadd="' + k + '" title="Neuen Eintrag an diesem Tag hinzufügen" aria-label="Neuer Eintrag">＋</button>' : "") + '<button type="button" class="cal-n" data-cadd="' + k + '" title="Neuen Eintrag an diesem Tag hinzufügen">' + (week ? TAGE[wd].slice(0, 2) + " " : "") + d.getDate() + (d.getDate() === 1 && !week ? ". " + MONATE[d.getMonth()].slice(0, 3) : "") + "</button>";
       if (hol) inner += '<span class="cal-hol">' + esc(hol.label || "Ferien") + "</span>";
       if (week && spGet().show) {
         const ls = (curLB[k] || []).filter((x) => !x.hol);
@@ -3747,7 +3759,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         partsOf(x).forEach((pp, i) => { const body = calBody(pp, selK, s, i + 1); if (!body) return; const tt = timeTxt(pp);
           dv += '<button type="button" class="cal-e' + (pp.color ? " f-" + pp.color : "") + '" data-copen="' + selK + "|" + s + "|" + (i + 1) + '"><span class="cal-s">' + SLOT_SHORT[s] + (tt ? " · " + esc(tt) : "") + "</span>" + body + "</button>"; }); });
       if (!any) dv += '<span style="color:var(--muted)">Keine Einträge.</span>';
-      dv += '<button type="button" class="btn ghost cal-add" data-copen="' + selK + '|morgen">＋ Eintrag</button></div>';
+      dv += '<button type="button" class="btn ghost cal-add" data-cadd="' + selK + '">＋ Neuer Eintrag</button></div>';
       h += dv;
     }
     $("#cal").innerHTML = h;
@@ -3764,8 +3776,34 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
       renderCal(); return;
     }
     if (b.dataset.calm) { C.mode = b.dataset.calm; try { localStorage.setItem("zeitplan-calmode", C.mode); } catch (err) {} renderCal(); return; }
+    if (b.dataset.cadd) { calAdd(b.dataset.cadd); return; }
     if (b.dataset.copen) { const [k, s, pn] = b.dataset.copen.split("|"); openDetail(k, s, +pn || 1); }
   });
+  // Neuer Eintrag im Kalender: zuerst wählen, wohin (Morgen/Nachmittag/Abend/Notiz). Ein belegtes Feld bleibt unverändert,
+  // der neue Eintrag kommt darunter dazu (Feld wird geteilt). Wird nichts geschrieben, verschwindet der leere Eintrag wieder.
+  const slotUsed = (x) => !!(x && (slotText(x) || partsOf(x).some((p) => p.todo || p.details || (p.files && p.files.length))));
+  function calAdd(k) {
+    const d = fromKey(k), day = state.days[k] || {};
+    const rows = SLOTS.map(([s, l]) => {
+      const x = day[s], used = slotUsed(x), np = used ? partsOf(x).length : 0, full = np >= 4;
+      const txt = used ? partsOf(x).map((p) => htmlToPlain(p.html || "").replace(/[☐☑]/g, "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ") : "";
+      return '<button type="button" class="cad-b' + (used ? " used" : "") + '" data-cas="' + s + '"' + (full ? " disabled" : "") + '><b>' + l + "</b><span>" +
+        (full ? "schon 4 Einträge – mehr geht hier nicht" : used ? "schon da: «" + esc(txt.length > 60 ? txt.slice(0, 60) + "…" : txt || "Eintrag") + "» – Ihr neuer Eintrag kommt darunter dazu" : "frei") + "</span></button>";
+    }).join("");
+    openModal('<h3>Neuer Eintrag</h3><p class="cad-sub">' + esc(TAGE[d.getDay()] + ", " + fmt(d)) + ' – wohin?</p><div class="cad-list">' + rows + '</div><div class="actions"><div class="right"><button type="button" class="btn" id="cad-x">Abbrechen</button></div></div>', (root) => {
+      root.querySelector("#cad-x").onclick = closeModal;
+      root.querySelector(".cad-list").addEventListener("click", (e) => { const b = e.target.closest("[data-cas]"); if (!b || b.disabled) return; closeModal(); calAddTo(k, b.dataset.cas); });
+      const f = root.querySelector(".cad-b:not(.used):not([disabled])") || root.querySelector(".cad-b:not([disabled])"); if (f) f.focus();
+    });
+  }
+  function calAddTo(k, s) {
+    const x = slotOf(k, s);
+    if (!slotUsed(x)) { openDetail(k, s, 1, true); return; }
+    const parts = partsOf(x); if (parts.length >= 4) return;
+    if (!x.split) x.split = "h";
+    parts.push({ html: "", color: "", from: "", to: "" }); putParts(x, parts);
+    openDetail(k, s, parts.length, true);
+  }
 
   // Notizen erscheinen bei den Terminen und im Jahresplan (dieselben Notizen)
   let noteFilter = "alle";
@@ -3944,7 +3982,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // Das Nachbarfeld wird schmaler; ganz überdeckt wird es nur ausgeblendet, sein Inhalt bleibt.
   const STEP = 0.125, MINW = 0.25;
   list.addEventListener("pointerdown", (e) => {
-    const h = e.target.closest(".rz"); if (!h) return;
+    const h = e.target.closest(".rz"); if (!h || (e.pointerType !== "mouse" && phoneNow())) return;
     e.preventDefault(); e.stopPropagation();
     const cell = h.closest(".cell"), row = cell.closest(".day"), key = row.dataset.key;
     const i = SPAN_SLOTS.indexOf(cell.dataset.slot);
@@ -4154,6 +4192,12 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
   // ---------- Einträge mit der Maus auf einen anderen Tag ziehen (Computer) ----------
   // Leeres Ziel: Eintrag wird verschoben. Besetztes Ziel: die beiden Einträge tauschen den Platz. «↶ Rückgängig» oben und Strg+Z.
   const MV = { undo: [], skipClick: false };
+  // Handy: mit dem Finger wird nichts gezogen oder verschoben (Katharina, 19.12.2026: sonst rutscht beim Scrollen und Tippen leicht etwas weg).
+  // Gilt für schmale Bildschirme (auch quer gehalten); Tablet und Computer bleiben wie bisher.
+  const phoneNow = () => { try { return matchMedia("(max-width: 700px), (max-height: 500px) and (pointer: coarse)").matches; } catch (e) { return false; } };
+  let lastPT = "mouse";
+  document.addEventListener("pointerdown", (e) => { lastPT = e.pointerType || "mouse"; }, true);
+  document.addEventListener("dragstart", (e) => { if (lastPT !== "mouse" && phoneNow()) e.preventDefault(); }, true);
   function mvBtn() { const b = $("#t-undo"); if (b) { b.disabled = !MV.undo.length; b.title = MV.undo.length ? "Rückgängig: " + MV.undo[MV.undo.length - 1].msg + " (Strg+Z)" : "Noch nichts rückgängig zu machen"; } }
   function mvToast(msg) {
     const old = $("#ln-toast"); if (old) old.remove();
@@ -6564,7 +6608,8 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
         pnl.addEventListener("dragover", (e) => { if (!fdrag(e)) return; e.preventDefault(); try { e.dataTransfer.dropEffect = "copy"; } catch (err) {} pnl.classList.add("file-drop"); });
         pnl.addEventListener("dragleave", (e) => { if (!pnl.contains(e.relatedTarget)) pnl.classList.remove("file-drop"); });
         pnl.addEventListener("drop", (e) => { pnl.classList.remove("file-drop"); if (!fdrag(e)) return; e.preventDefault(); try { dIn.files = e.dataTransfer.files; dIn.dispatchEvent(new Event("change")); } catch (err) {} const sec = root.querySelector('[data-dsec="docs"]'), tg = root.querySelector('[data-dtog="docs"]'); if (sec && sec.hidden && tg) tg.click(); });
-        if (tDet) tDet.focus();
+        if (opt.fresh && tText) { tText.focus(); const rg = document.createRange(); rg.selectNodeContents(tText); rg.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); }
+        else if (tDet) tDet.focus();
         if (opt.page && ned) { ned.focus(); const rg = document.createRange(); rg.selectNodeContents(ned); rg.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); }
       });
   }
@@ -7788,7 +7833,7 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     }, true);
     ned.addEventListener("mousedown", (e) => { if (e.target.closest && e.target.closest(".ndoc-badge")) e.stopPropagation(); }, true);
   }
-  function openDetail(key, slot, part) {
+  function openDetail(key, slot, part, isNew) {
     const label = SLOTS.find(([s]) => s === slot)[1];
     const date = fromKey(key);
     const x = slotOf(key, slot);
@@ -7799,9 +7844,15 @@ header.top .codebtn svg { width: calc(16px * var(--hs)); height: calc(16px * var
     const px = v ? { html: v.html, text: htmlToPlain(v.html), color: v.color, from: v.from, to: v.to, details: v.details || "", notesHtml: v.notesHtml, files: (v.files || []).slice(), todo: !!v.todo, done: !!v.done } : x;
     const back = () => { if (!v) return; const ps = partsOf(x); ps[pn - 1] = { html: px.html != null ? px.html : plainToHtml(px.text || ""), color: px.color || "", from: px.from || "", to: px.to || "", details: px.details || "", notesHtml: px.notesHtml, files: px.files || [], todo: !!px.todo, done: !!px.done }; putParts(x, ps); x.pcolors = ps.map((q) => q.color || ""); };
     openDetailBox({
-      title: TAGE[date.getDay()] + ", " + fmt(date), sub: label, x: px, time: slot !== "notiz", todo: true,
+      title: TAGE[date.getDay()] + ", " + fmt(date), sub: label + (isNew ? " · neuer Eintrag" : ""), fresh: !!isNew, x: px, time: slot !== "notiz", todo: true,
       changed: () => { back(); state.days[key] = state.days[key] || {}; state.days[key][slot] = x; scheduleSave(key, 900); },
-      onClose: () => { if (timers[key]) flush(key); else dirty.delete(key); render(); },
+      onClose: () => {
+        if (isNew) { const y = state.days[key] && state.days[key][slot], ps = y ? partsOf(y) : [], p = ps[pn - 1];
+          if (p && !htmlToPlain(p.html || "").trim() && !p.details && !(p.files && p.files.length) && !p.todo && !p.from) {
+            if (ps.length > 1) { ps.splice(pn - 1, 1); putParts(y, ps); if (ps.length === 1) { delete y.split; y.color = ps[0].color || ""; } scheduleSave(key, 0); }
+            else if (slotEmpty({ ...y, color: "" })) { delete state.days[key][slot]; if (timers[key]) scheduleSave(key, 0); }
+          } }
+        if (timers[key]) flush(key); else dirty.delete(key); render(); },
     });
   }
 
