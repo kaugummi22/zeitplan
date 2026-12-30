@@ -307,7 +307,15 @@
       for (const c of COLS) {
         const m = metas[c]; if (!m || (tags[c] && tags[c].c === m.cTag)) continue;
         if (timers[c] || Object.keys(dirty[c]).length) continue; // eigene Änderung wird gerade gespeichert – Abgleich passiert dort
-        await loadCol(c, m); cachePut(c); notify(c);
+        // (30.12.2026) Nur neu aufbauen, wenn ein anderes Gerät wirklich etwas geändert hat. OneDrive ändert den Versionsstand
+        // auch nach dem eigenen Speichern; ist der Inhalt gleich, bleibt die Seite ruhig (kein Neuladen beim Zurückkommen).
+        const was = JSON.stringify(mem[c]);
+        const txt = (await (await download(m)).text()) || "{}";
+        if (timers[c] || Object.keys(dirty[c]).length) continue; // während des Ladens selbst etwas geändert
+        let neu; try { neu = JSON.parse(txt) || {}; } catch (e) { continue; }
+        tags[c] = { e: m.eTag, c: m.cTag };
+        if (JSON.stringify(neu) === was) { cachePut(c); continue; }
+        mem[c] = neu; cachePut(c); notify(c);
       }
     } catch (e) { console.warn(e); } finally { refreshing = false; }
   }

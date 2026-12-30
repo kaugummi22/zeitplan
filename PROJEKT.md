@@ -216,6 +216,8 @@ umfrage/index.html    ← Abstimmungsseite für die Handys der Klasse (eigenstä
 - Notizen wie Word (11.12.2026, Vorschlag 15): `body.ncflow` (Standard, `localStorage zp-ncflow`, Ansicht › «Untereinander»/«Kästchen»). Kästchen bleiben in den Daten (data-w, data-id für ↘), werden aber untereinander ohne Rahmen gezeigt. Klick unter den Text = neue Zeile am Ende (kein neues Kästchen); Rücktaste am Abschnittsanfang springt ans Ende davor; Löschen über mehrere Abschnitte erlaubt. Bilder: `putFig` behält beim Verschieben die Pixelbreite (kein `fitBeside`), an den Absatzrand gezogen = p-l/p-r; neue Bilder ½ (kleine in Originalgrösse); Ecke `.nfig-rs` im Bild-Popup = Grösse ziehen. Punkt ⠿ nur beim Titel (`.nct`). Druck noch mit Kästchen-Raster.
 - `#zl-badge` (Abzeichen unten links) ist jetzt in zeitplan.html gestaltet und nur bei «Offline»/«Nicht gespeichert» sichtbar (vorher erschien es ohne Startfenster ungestaltet am Seitenende).
 
+**Zurückkommen zur App** (30.12.2026, Wunsch: nicht jedes Mal neu laden): `refresh` in cloud.js holt beim Zurückkehren/jede Minute nur Sammlungen mit geändertem cTag und baut die Ansicht nur neu auf, wenn der Inhalt wirklich anders ist (OneDrive ändert den cTag auch nach dem eigenen Speichern). Nur Änderungen von einem anderen Gerät lösen also einen Neuaufbau aus.
+
 ## Testen
 
 Playwright mit installiertem Chromium und einer nachgebauten Graph-Schnittstelle:
